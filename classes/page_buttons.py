@@ -26,13 +26,13 @@ class PageButton(discord.ui.View):
         if self.page-1<0:
             await interaction.response.send_message("This is the first page. Beyond this point there are no secrets!")
             return
-        await self.ctx.invoke(cmd,ctx=self.ctx,name=self.name,page=self.page-1)
+        await self.ctx.invoke(cmd,name=self.name,page=self.page-1)
 
     @discord.ui.button(label="Next page", style=discord.ButtonStyle.grey)
     async def button2(self, interaction: discord.Interaction, button: discord.ui.Button):
         await interaction.response.defer()
         #await interaction.message.delete()
         cmd=self.ctx.bot.get_command("playlist")
-        await self.ctx.invoke(cmd,ctx=self.ctx,name=self.name,page=self.page+1)
+        await self.ctx.invoke(cmd,name=self.name,page=self.page+1)
 
 
