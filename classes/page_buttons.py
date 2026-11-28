@@ -1,0 +1,38 @@
+
+
+
+import discord
+from discord.ext import commands
+
+class PageButton(discord.ui.View):
+    def __init__(self, ctx, name, page):
+        super().__init__(timeout=60)
+        self.ctx=ctx
+        self.author=ctx.author
+        self.name=name
+        self.page=page
+
+    async def interaction_check(self, interaction: discord.Interaction):
+        if interaction.user.id!=self.author.id:
+            await interaction.response.send_message("You can't use these buttons.",ephemeral=True)
+            return False
+        return True
+
+    @discord.ui.button(label="Prev page", style=discord.ButtonStyle.grey)
+    async def button1(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.defer()
+        await interaction.message.delete()
+        cmd=self.ctx.bot.get_command("playlist")
+        if self.page-1<0:
+            await interaction.response.send_message("This is the first page. Beyond this point there are no secrets!")
+            return
+        await self.ctx.invoke(cmd,ctx=self.ctx,name=self.name,page=self.page-1)
+
+    @discord.ui.button(label="Next page", style=discord.ButtonStyle.grey)
+    async def button2(self, interaction: discord.Interaction, button: discord.ui.Button):
+        await interaction.response.defer()
+        await interaction.message.delete()
+        cmd=self.ctx.bot.get_command("playlist")
+        await self.ctx.invoke(cmd,ctx=self.ctx,name=self.name,page=self.page+1)
+
+

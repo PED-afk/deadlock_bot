@@ -11,9 +11,12 @@ import yt_dlp
 from own_utils import chooseFaceFromCategory, canUseCommand
 from constants import MAX_MESSAGE_LEN, MAX_PLAYLIST_PER_USER, MAX_PLAYLIST_PER_USER_HARD
 from constants import SpecialCharacters
+from constants import PLAYLIST_PAGE_LEN
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
+
+from classes.page_buttons import PageButton
 
 #commands to controll playing music/audio in voicechat
 
@@ -100,7 +103,7 @@ class VoiceChat(commands.Cog):
 
     @commands.command()
     async def leave(self,ctx):
-        if not await canUseCommand(ctx,2):
+        if not await canUseCommand(ctx,2) and not await canUseCommand(ctx,0,True,False,False):
             return
         if ctx.voice_client:
             if ctx.author.voice==None:
@@ -224,7 +227,7 @@ class VoiceChat(commands.Cog):
         await ctx.reply(msg)
         
     @commands.command()
-    async def playlist(self,ctx,name:str=None):
+    async def playlist(self,ctx,name:str=None,page:int=0):
         def get_audio_info(url):
             with yt_dlp.YoutubeDL({"format": "bestaudio/best","noplaylist": True,"quiet": True,}) as ydl:
                 return ydl.extract_info(url, download=False)
@@ -246,7 +249,17 @@ class VoiceChat(commands.Cog):
         msg="This playlist has the following videos:"
         plLen=len(self.bot.user_data[str(ctx.author.id)]["playlists"][name])
         extra=f"\n{plLen} video(s) in this playlist."
-        for url in self.bot.user_data[str(ctx.author.id)]["playlists"][name]:
+
+        urls=self.bot.user_data[str(ctx.author.id)]["playlists"][name]
+        rangeEnd=(page+1)*PLAYLIST_PAGE_LEN
+        if rangeEnd>len(urls):
+            rangeEnd=len(urls)
+        rangeStart=page*PLAYLIST_PAGE_LEN
+        while rangeStart>len(urls) or rangeStart==rangeEnd:
+            rangeStart-=PLAYLIST_PAGE_LEN
+        if rangeStart<0:
+            rangeStart=0
+        for url in urls[rangeStart:rangeEnd]:
             info=await asyncio.to_thread(get_audio_info, url)
             title=info.get("title", "Unknown title")
             curMsgLen=len(msg)+len(f"\n{title}")+len(extra)
@@ -255,7 +268,7 @@ class VoiceChat(commands.Cog):
                 break
             msg+=f"\n{title}"
         msg+=extra
-        await ctx.reply(msg)
+        await ctx.reply(msg,ephemeral=True, view=PageButton(ctx,name,page))
         
     @commands.command()
     async def createPL(self,ctx,name:str):
