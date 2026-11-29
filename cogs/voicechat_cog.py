@@ -245,7 +245,8 @@ class VoiceChat(commands.Cog):
         if len(self.bot.user_data[str(ctx.author.id)]["playlists"][name])==0:
             await ctx.reply("This playlist doesn't have any videos.\nAdd videos with `!addtoPL <playlist name> <youtube url>")
             return
-        await ctx.send("Getting video titles...\n-# (This may take a minute.)")
+        
+        msgToDelete=await ctx.send("Getting video titles...\n-# (This may take a minute.)")
         msg="This playlist has the following videos:"
         plLen=len(self.bot.user_data[str(ctx.author.id)]["playlists"][name])
         extra=f"\n{plLen} video(s) in this playlist."
@@ -268,7 +269,8 @@ class VoiceChat(commands.Cog):
                 break
             msg+=f"\n{title}"
         msg+=extra
-        await ctx.reply(msg,ephemeral=True, view=PageButton(ctx,name,page))
+        await ctx.reply(msg,ephemeral=True, view=PageButton(ctx,name,page,[0,len(urls)//PLAYLIST_PAGE_LEN]))
+        await msgToDelete.delete()
         
     @commands.command()
     async def createPL(self,ctx,name:str):
