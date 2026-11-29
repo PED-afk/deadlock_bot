@@ -23,13 +23,13 @@ class PageButton(discord.ui.View):
 
     @discord.ui.button(label="Prev page", style=discord.ButtonStyle.grey)
     async def button1(self, interaction: discord.Interaction, button: discord.ui.Button):
-        await interaction.response.defer()
-        await interaction.message.delete()
-        cmd=self.ctx.bot.get_command(self.command)
         if self.page-1<0:
             printLog("debug","page lower limit reached message")
             await interaction.response.send_message("This is the first page. Beyond this point there are no secrets!")
             return
+        await interaction.response.defer()
+        await interaction.message.delete()
+        cmd=self.ctx.bot.get_command(self.command)
         await self.ctx.invoke(cmd,name=self.name,page=self.page-1)
         printLog("debug","prev page")
 
