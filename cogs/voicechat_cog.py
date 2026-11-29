@@ -249,7 +249,10 @@ class VoiceChat(commands.Cog):
         msgToDelete=await ctx.send("Getting video titles...\n-# (This may take a minute.)")
         msg="This playlist has the following videos:"
         plLen=len(self.bot.user_data[str(ctx.author.id)]["playlists"][name])
-        extra=f"\n{plLen} video(s) in this playlist."
+        if plLen==1:
+            extra=f"\n{plLen} video in this playlist."
+        else:
+            extra=f"\n{plLen} videos in this playlist."
 
         urls=self.bot.user_data[str(ctx.author.id)]["playlists"][name]
         rangeEnd=(page+1)*PLAYLIST_PAGE_LEN
@@ -258,6 +261,7 @@ class VoiceChat(commands.Cog):
         rangeStart=page*PLAYLIST_PAGE_LEN
         while rangeStart>len(urls) or rangeStart==rangeEnd:
             rangeStart-=PLAYLIST_PAGE_LEN
+            page-=1
         if rangeStart<0:
             rangeStart=0
         for url in urls[rangeStart:rangeEnd]:
