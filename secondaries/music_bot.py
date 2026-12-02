@@ -28,7 +28,7 @@ intents.members = True
 intents.guilds = True
 intents.presences = True
 """
-printLog("sub_debug",sys.argv)
+
 bot_id=int(sys.argv[1])
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 

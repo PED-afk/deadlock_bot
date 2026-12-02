@@ -97,7 +97,7 @@ def writeLog(type:str, content:any, fileName:str, addNumber:bool=True, addDate:b
     return
     
 
-def printLog(type:str, content:any, colorAll:bool=False):
+def printLog(type:str, content:any, colorAll:bool=False, depth:int=1):
     """
 
         type can also be the function the print is from
@@ -116,7 +116,14 @@ def printLog(type:str, content:any, colorAll:bool=False):
         extra=Colors.BLUE
     extra+=Colors.BOLD
     #print(extra+f"[{type.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+Colors.END,flush=True)
-    fromFunction = inspect.currentframe().f_back.f_code.co_name
+    fromFunction=""
+    frame=inspect.currentframe()
+    for i in range(max(1,depth)):
+        try:
+            frame=frame.f_back
+            fromFunction=frame.f_code.co_name
+        except Exception as e:
+            break
     print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{type.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
 
 

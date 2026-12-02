@@ -58,7 +58,7 @@ class MyBot(commands.Bot):
             self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
             printLog("debug",f"Started child {name}.")
         else:
-            printLog("warning",f"Child bot named '{name}' was not found.")
+            printLog("warning",f"Child bot named '{name}' was not found.",depth=3)
         
     def stop_other(self,name:str):
         fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt")
@@ -73,6 +73,8 @@ class MyBot(commands.Bot):
                         f.write('1')
                         printLog("debug",f"Stoped child {name}.")
                         self.childIdCounts[name]-=1
+                        if self.childIdCounts[name]<0:
+                            self.childIdCounts[name]=0
                         break
                 except Exception as e:
                     pass
