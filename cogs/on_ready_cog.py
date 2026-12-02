@@ -40,7 +40,8 @@ class Ready(commands.Cog):
             s.close()
             piUser=getpass.getuser()
             user=await self.bot.fetch_user(ME)
-            await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
+            #await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
+            await user.send(f"```ssh {piUser}@{ip}```")
 
             #setup the bot name and profile picture
             guild=self.bot.get_guild(FUNLOCK_SERVER_ID)

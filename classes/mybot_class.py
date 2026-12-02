@@ -19,6 +19,8 @@ from debug import printLog
 
 
 class MyBot(commands.Bot):
+    async def on_message(self, message):
+        pass
     sys.path.insert(0, str(SECOND_BASE))
     async def setup_hook(self):
         await self.load_extension("cogs.auto_for_custom_6v6_cog")
@@ -119,7 +121,7 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.14.16"
+        self.version="0.14.19"
         self.versionSTR=""
 
 

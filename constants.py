@@ -99,6 +99,7 @@ MAX_MESSAGE_LEN=2000
 
 MAX_PLAYLIST_PER_USER=5
 MAX_PLAYLIST_PER_USER_HARD=10
+PLAYLIST_PAGE_LEN=10
 
 TIMER_LENGTH_MINUTE=11
 
@@ -358,6 +359,9 @@ class LOBBY_CODE_FUN_MESSAGES():
     REPEATS="# repeating characters."
     ORDER="consecutive numbers in # order."
     WORD="a # letter word: $"
+    MIRROR="a mirrored part: #."
+    FUNNY_NUM_69="NICE."
+    FUNNY_NUM_420="NICE"
     
     END=" How lucky! ÷"
 
