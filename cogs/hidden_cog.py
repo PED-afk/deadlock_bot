@@ -261,6 +261,17 @@ class Hiddens(commands.Cog):
             self.bot.degenLeaderboard[mention.id]+=1
         await ctx.reply(f"The Degenerate Timer has been reset.\nTime before reset: {format_duration(time.time()-self.bot.degenTimer)}"+extra)
         self.bot.degenTimer=time.time()
+
+    @commands.command()
+    async def reset_the_timer_half(self,ctx, mention:discord.Member=None):
+        if mention==None:
+            await ctx.reply("Mention a user in the command to add a half point to the leaderboard "+chooseFaceFromCategory(Faces.nervous))
+            return
+        else:
+            if mention.id not in self.bot.degenLeaderboard:
+                self.bot.degenLeaderboard[mention.id]=0
+            self.bot.degenLeaderboard[mention.id]+=0.5
+        await ctx.reply(f"The Degenerate Timer has NOT been reset, because we are not sure if it should. But degeneracy was saved to leaderboard with halfed value."+chooseFaceFromCategory(Faces.disgust)+"\nTime before reset would have been: {format_duration(time.time()-self.bot.degenTimer)}")
     
     @commands.command()
     async def the_timer(self,ctx):

@@ -6,7 +6,7 @@ from discord.ext import commands, tasks
 
 from constants import BOT_SECRET_NICKNAMES
 from constants import AUTODELETE_TRESHOLD, MIN_TIME_BETWEEN_SHH_UPDATE_SECONDS
-from constants import DEGEN_TIMER_RESET_MESSAGES, DEGEN_TIMER_ASK_MESSAGES, THANKING_MESSAGES
+from constants import DEGEN_TIMER_RESET_MESSAGES, DEGEN_TIMER_ASK_MESSAGES, THANKING_MESSAGES, DEGEN_TIMER_RESET_MESSAGES_HALF
 from constants import CHANNEL_IDS
 
 from own_utils import chooseFaceFromCategory
@@ -140,6 +140,26 @@ class OnMessage(commands.Cog):
         if greetAmount!=0 and time.time()>=self.bot.user_data[idSTR]["hidden"]["greetMessageCD"]:
             self.bot.user_data[idSTR]["hidden"]["messageCD"]=time.time()+self.bot.greetCD
             await message.reply(botGreets(greetAmount,message.author.mention))
+            return
+
+
+        #add half point to degen board
+        #but don't reset cuz we are not sure
+        #🕰️? or 🕰️ ?
+        if message.content.split(" ")[0].lower() in DEGEN_TIMER_RESET_MESSAGES_HALF:
+            if len(message.content.split(" "))>=2:
+                message.content="!reset_the_timer_half "+" ".join(message.content.split(" ")[1:])
+            else:
+                message.content="!reset_the_timer_half"
+            await self.bot.process_commands(message)
+            return
+
+        if message.content.split(" ")[0].lower()+message.content.split(" ")[1].lower() in DEGEN_TIMER_RESET_MESSAGES_HALF:
+            if len(message.content.split(" "))>=2:
+                message.content="!reset_the_timer_half "+" ".join(message.content.split(" ")[2:])
+            else:
+                message.content="!reset_the_timer_half"
+            await self.bot.process_commands(message)
             return
 
         #reset the "degen" timer
