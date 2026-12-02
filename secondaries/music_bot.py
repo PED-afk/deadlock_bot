@@ -44,6 +44,12 @@ async def on_ready():
     if guild:
         await guild.me.edit(nick=name)
 
+@bot.event
+async def on_message(message):
+    if message.author.bot:
+        return
+    await bot.process_commands(message)
+
 
 load_dotenv()
 bot.run(os.getenv("DISCORD_TOKEN_TEST_REMLING"))

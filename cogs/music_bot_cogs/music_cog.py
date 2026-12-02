@@ -80,6 +80,7 @@ class Music(commands.Cog):
 
     @commands.command()
     async def join(self,ctx,silently:int=0):
+        printLog("sub_debug","Join command in sub bot")
         if not await canUseCommand(ctx,2,True,True):
             return
         time.sleep(self.id*WAIT_BEFORE_JOIN_CHECK)
