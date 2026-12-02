@@ -154,7 +154,7 @@ class OnMessage(commands.Cog):
             await self.bot.process_commands(message)
             return
 
-        if message.content.split(" ")[0].lower()+message.content.split(" ")[1].lower() in DEGEN_TIMER_RESET_MESSAGES_HALF:
+        if len(message.content.split(" "))>1 and message.content.split(" ")[0].lower()+message.content.split(" ")[1].lower() in DEGEN_TIMER_RESET_MESSAGES_HALF:
             if len(message.content.split(" "))>=2:
                 message.content="!reset_the_timer_half "+" ".join(message.content.split(" ")[2:])
             else:
