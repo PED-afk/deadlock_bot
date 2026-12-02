@@ -53,7 +53,7 @@ class MyBot(commands.Bot):
         if Path(fullPath).is_file():
             with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt"),"w") as f:
                 f.write('0')
-            subprocess.Popen([sys.executable, fullPath,self.childIdCounts[name]],start_new_session=True)
+            subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
             self.childIdCounts[name]+=1
             printLog("debug",f"Started child {name}.")
         else:
