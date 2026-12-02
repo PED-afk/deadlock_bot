@@ -84,7 +84,7 @@ class VoiceChat(commands.Cog):
 
     @commands.command()
     async def join(self,ctx,silently:int=0):
-        if not await canUseCommand(ctx,2):
+        if not await canUseCommand(ctx,2,True,True):
             return
         if ctx.guild.voice_client!=None:
             await ctx.reply("Sorry I'm busy in another channel. "+chooseFaceFromCategory("nervous"))
@@ -92,6 +92,7 @@ class VoiceChat(commands.Cog):
             if ctx.author.voice==None:
                 await ctx.reply("You must be in a voice channel so I know which channel to join.")
             else:
+                printLog("debug","Trying to join.")
                 channel=ctx.author.voice.channel
                 await channel.connect()
                 if silently!=0:
