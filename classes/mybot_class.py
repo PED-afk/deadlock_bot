@@ -53,7 +53,8 @@ class MyBot(commands.Bot):
         if Path(fullPath).is_file():
             with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
                 f.write('0')
-            subprocess.Popen([sys.executable, fullPath,1],start_new_session=True)
+            subprocess.Popen([sys.executable, fullPath,self.childIdCounts[name]],start_new_session=True)
+            self.childIdCounts[name]+=1
             printLog("debug",f"Started child {name}.")
         else:
             printLog("warning",f"Child bot named '{name}' was not found.")
@@ -70,6 +71,7 @@ class MyBot(commands.Bot):
                     with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
                         f.write('1')
                         printLog("debug",f"Stoped child {name}.")
+                        self.childIdCounts[name]-=1
                         break
                 except Exception as e:
                     pass
@@ -190,6 +192,12 @@ class MyBot(commands.Bot):
             self.organizedMessageLastMention=(x if x!=-1 else None)
         except:
             self.organizedMessageLastMention=None
+
+        self.childIdCounts={
+            BotPaths.CHILDREN_BOT_PATHS.MUSIC:0
+        }
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+
         
         
         #don't worry about these

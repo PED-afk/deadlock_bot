@@ -38,7 +38,7 @@ class BotPaths():
         PING=Path("voicechat") / "dc_ping.mp3"
         TEST="placeholder.mp3"
         JOIN="join.mp3"
-        JOIN="join_rem.mp3"
+        JOIN_REM="join_rem.mp3"
 
         ELEVATOR0=Path("voicechat") / "elevator_music0.mp3"
         ELEVATOR1=Path("voicechat") / "elevator_music1.mp3"
@@ -66,7 +66,7 @@ class BotPaths():
     class CHILDREN_BOT_PATHS():
         COMS_FOLDER= BASE / "secondaries" / "coms"
         CHILD_BASE=BASE / "secondaries"
-        TEST="test_bot.py"
+        MUSIC="music_bot" #.py this not needed where we use it
 
 
 
