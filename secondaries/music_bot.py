@@ -15,21 +15,22 @@ from discord.ext import commands, tasks
 from classes.child_bot_classes import Music
 from debug import printLog
 from constants import CHANNEL_IDS
-from constants import FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
+from constants import FUNLOCK_SERVER_ID, REMLING_NAMES
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()
 intents.messages = True
 intents.message_content = True
-"""
 intents.voice_states = True
-intents.reactions = True
 intents.members = True
+"""
+intents.reactions = True
 intents.guilds = True
 intents.presences = True
 """
 
-bot_id=int(sys.argv[1])
+bot_id=0
+#bot_id=int(sys.argv[1])
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
 @bot.event
@@ -39,7 +40,7 @@ async def on_ready():
     await channel.send(message)
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
-    name=BOT_SERVER_SPEC_NAME[f"M{bot_id}"][FUNLOCK_SERVER_ID]
+    name=REMLING_NAMES[f"M{bot_id}"][FUNLOCK_SERVER_ID]
     printLog("sub_debug",name)
     if guild:
         await guild.me.edit(nick=name)

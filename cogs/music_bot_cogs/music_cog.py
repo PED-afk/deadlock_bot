@@ -83,15 +83,15 @@ class Music(commands.Cog):
         printLog("sub_debug","Join command in sub bot")
         if not await canUseCommand(ctx,2,True,True):
             return
-        time.sleep(self.id*WAIT_BEFORE_JOIN_CHECK)
+        #await asyncio.sleep(self.bot.id*WAIT_BEFORE_JOIN_CHECK)
+        channel=ctx.author.voice.channel
         bots=[
             member for member in channel.members
-            if member.bot and member.id != self.bot.user.id
+            if member.bot and member.id!=self.bot.user.id
         ]
         if bots:
             return
         if ctx.guild.voice_client==None:
-            channel=ctx.author.voice.channel
             await channel.connect()
             if silently!=0:
                 return

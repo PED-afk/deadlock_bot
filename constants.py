@@ -135,13 +135,13 @@ BOT_SERVER_SPEC_NAME={
 BOT_SECRET_NICKNAMES=["Remling"]
 
 REMLING_NAMES={
-    "M1":{
+    "M0":{
         FUNLOCK_SERVER_ID:"Musical Remling"
     },
-    "M2":{
+    "M1":{
         FUNLOCK_SERVER_ID:"Musician Remling"
     },
-    "M3":{
+    "M2":{
         FUNLOCK_SERVER_ID:"Music Remling"
     }
 }

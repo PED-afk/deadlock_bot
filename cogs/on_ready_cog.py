@@ -177,9 +177,11 @@ class Ready(commands.Cog):
                 a+=s+"\n"
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
             #exit()
-        
-        
-        self.bot.start_other("test_bot")
+            
+
+
+
+            
         #this is last in on_ready()
         printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
         
