@@ -121,7 +121,7 @@ def printLog(type:str, content:any, colorAll:bool=False, depth:int=1):
     for i in range(max(1,depth)):
         try:
             frame=frame.f_back
-            fromFunction=frame.f_code.co_name
+            fromFunction+=frame.f_code.co_name
         except Exception as e:
             break
     print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{type.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
