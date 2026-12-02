@@ -461,5 +461,3 @@ async def tick():
 load_dotenv()
 bot.run(os.getenv("DISCORD_TOKEN"))
 
-
-

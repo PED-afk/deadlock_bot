@@ -66,7 +66,7 @@ class Ready(commands.Cog):
                         await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
                         rgb=[200,0,200]
                     color=discord.Color.from_rgb(*rgb)
-                    await botRole.edit(color=color)
+                    await botRole.edit(color=color) #,name="NEW_NAME" to rename
                     printLog("info","Changed role color.")
             else:
                 printLog("error",f"No .jpg files found in {BotPaths.pfp_folder}")
@@ -176,7 +176,9 @@ class Ready(commands.Cog):
                 a+=s+"\n"
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
             #exit()
-            
+        
+        
+        self.bot.start_other("test_bot")
         #this is last in on_ready()
         printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
         
