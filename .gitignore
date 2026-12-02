@@ -4,6 +4,7 @@ pycache/
 *.pyc
 delete_me.py
 com_files/
+coms/
 debug/
 user_data.json
 degen_timer.txt

@@ -51,10 +51,11 @@ class MyBot(commands.Bot):
         "name is just the name of the bot file without extention.\nThe path will be constructred in this function"
         fullPath=BotPaths.CHILDREN_BOT_PATHS.CHILD_BASE / (name+".py")
         if Path(fullPath).is_file():
-            with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt"),"w") as f:
+            with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"w") as f:
                 f.write('0')
             subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
             self.childIdCounts[name]+=1
+            self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
             printLog("debug",f"Started child {name}.")
         else:
             printLog("warning",f"Child bot named '{name}' was not found.")
@@ -196,6 +197,8 @@ class MyBot(commands.Bot):
         self.childIdCounts={
             BotPaths.CHILDREN_BOT_PATHS.MUSIC:0
         }
+        self.childExists=[]
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
 
         

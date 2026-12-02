@@ -35,7 +35,7 @@ bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 @bot.event
 async def on_ready():
     channel=bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-    message=f"I have awakened.\n\nSubbot version: {bot.version}\n\t{bot.versionSTR}"
+    message=f"I have awakened!\n\nSubbot version: {bot.version}\n\t{bot.versionSTR}"
     await channel.send(message)
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)

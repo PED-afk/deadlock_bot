@@ -28,6 +28,26 @@ class Power(commands.Cog):
                 await ctx.reply("Shuting down.\nGood night!\nᴗ˳ᴗ",delete_after=10)
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("0")
+                    f.write("h") #halt
+                await self.bot.close()
+        else:
+            me=await self.bot.fetch_user(ME)
+            await ctx.send("Sorry only `"+str(me)+"` can shut me down.\n(Because then he knows I'm not running.)",delete_after=10)
+    
+    @commands.command()
+    async def reboot(self,ctx):
+        if await canUseCommand(ctx,0):
+            if activeTimerExists(self.bot):
+                ctx.reply("Sorry, I can't reboot now, there is at least 1 active timer.")
+            else:
+                if ctx.guild.voice_client:
+                    await ctx.guild.voice_client.disconnect()
+                self.bot.saveAll()
+                message="Rebooting.\nOoh new shoes!\n"+chooseFaceFromCategory(Faces.excited)
+                await ctx.reply(message,delete_after=10)
+                with open(BotPaths.restart_file,"w") as f:
+                    f.write("0")
+                    f.write("r") #reboot
                 await self.bot.close()
         else:
             me=await self.bot.fetch_user(ME)

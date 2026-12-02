@@ -170,6 +170,7 @@ while True:
             pauseEnd=int(f.readline().strip())
         with open(BotPaths.restart_file,"r") as f:
             shouldrestart=int(f.readline().strip())
+            shouldrestartType=f.readline().strip()
         if shouldrestart==2 and pauseStart<=datetime.now(ZoneInfo("Europe/Berlin")).hour<=pauseEnd:
             time.sleep(1*60) #1 minute
         else:
@@ -213,7 +214,10 @@ while True:
                 if lindistr==None:
                     exit()
                 else:
-                    subprocess.run(["sudo","shutdown","-h","now"])
+                    if shouldrestartType=="h":
+                        subprocess.run(["sudo","shutdown","-h","now"])
+                    elif shouldrestartType=="r":
+                        subprocess.run(["sudo", "shutdown", "-r", "now"])
 
 
     time.sleep(1)
