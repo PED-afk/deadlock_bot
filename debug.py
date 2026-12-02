@@ -106,7 +106,7 @@ def printLog(type:str, content:any, colorAll:bool=False):
     extra=''
     if type=="warning" or type=="error":
         extra=Colors.RED
-    elif type=="debug":
+    elif type=="debug" or type=="sub_debug":
         extra=Colors.YELLOW
     elif type=="debug2":
         extra=Colors.BROWN

@@ -13,6 +13,7 @@ import discord
 from discord.ext import commands, tasks
 
 from classes.child_bot_classes import Music
+from debug import printLog
 from constants import CHANNEL_IDS
 from constants import FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
 
@@ -27,16 +28,19 @@ intents.members = True
 intents.guilds = True
 intents.presences = True
 """
+printLog("sub_debug",sys.argv)
 bot_id=int(sys.argv[1])
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
 @bot.event
 async def on_ready():
     channel=bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-    await channel.send("I have awakened.")
+    message=f"I have awakened.\n\nSubbot version: {bot.version}\n\t{bot.versionSTR}"
+    await channel.send(message)
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
     name=BOT_SERVER_SPEC_NAME[f"M{bot_id}"][FUNLOCK_SERVER_ID]
+    printLog("sub_debug",name)
     if guild:
         await guild.me.edit(nick=name)
 
