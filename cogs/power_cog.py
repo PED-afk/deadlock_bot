@@ -6,6 +6,7 @@ import asyncio
 from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand
 from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt
 from constants import ME
+from debug import printLog
 
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
@@ -84,6 +85,7 @@ class Power(commands.Cog):
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("1")
                 await ctx.reply("Shuting down.\nBe right back!\n"+chooseFaceFromCategory("blush_happy")+("\n-# Warning! I will not look for updates from any source! (use `!update`)" if tryUpdate!=1 else ""),delete_after=20)
+                printLog("debug","Closing bot.")
                 await self.bot.close()
     
     @commands.command()
