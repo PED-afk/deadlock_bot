@@ -3,14 +3,8 @@ token.txt
 pycache/
 *.pyc
 delete_me.py
-update_check.txt
-help.txt
-hotboot.txt
-restart.txt
+com_files/
 debug/
 user_data.json
-update.txt
 degen_timer.txt
 send_these_at_time_gitignored.json
-a.txt
-exception.txt

@@ -3,30 +3,32 @@ from constants import BASE
 from pathlib import Path
 
 class BotPaths():
-    hotboot_file = BASE / "hotBoot.txt"
-    restart_file = BASE / "restart.txt"
-    update_check_file= BASE / "update_check.txt"
+    hotboot_file = BASE / "com_files" / "hotBoot.txt"
+    restart_file = BASE / "com_files" / "restart.txt"
+    update_check_file= BASE / "com_files" / "update_check.txt"
+    lookForUpdates=BASE / "com_files" / "update.txt"
+
     
     user_data_file = "user_data.json"
-    user_data_path = BASE / user_data_file
+    user_data_path = BASE / "data" / user_data_file
+    brain_sync_file="bSync.txt"
 
-    pause_file = BASE / "pauseTimes.txt"
+    pause_file = BASE / "data" / "pauseTimes.txt"
+
+    face_file = BASE / "data" / "faces.json"
 
     degen_timer_file="degen_timer.txt"
-    degen_timer_path=BASE / degen_timer_file
+    degen_timer_path=BASE / "data" / "degen" / degen_timer_file
 
     degen_leaderboard_file="degen_leaderboard.json"
-    degen_leaderboard_path=BASE / degen_leaderboard_file
+    degen_leaderboard_path=BASE / "data" / "degen" / degen_leaderboard_file
 
+    characters_file_json = BASE / "data" / "from_game" / "characters.json"
+    items_file = BASE / "data" / "from_game" / "items.txt"
+    map_graph_file = BASE / "data" / "from_game" / "map_graph.json"
+    ranks_file=BASE / "data" / "from_game" / "ranks.json"
 
-    characters_file_json = BASE / "characters.json"
-    items_file = BASE / "items.txt"
-    map_graph_file = BASE / "map_graph.json"
-
-    face_file = BASE / "faces.json"
-    ranks_file=BASE / "ranks.json"
-
-    sounds_folder=BASE / "sounds"
+    sounds_folder=BASE / "data" / "sounds"
     class vcSounds():
         SILLY=Path("voicechat") / "silly.mp3"
         SILLYER=Path("voicechat") / "silly2.mp3"
@@ -45,11 +47,10 @@ class BotPaths():
 
         SILENCE=Path("voicechat") / "silence.mp3"
 
-    pfp_folder=BASE / "images" / "pfp"
+    pfp_folder=BASE / "data" / "images" / "pfp"
 
     credits_file=BASE / "data" / "3rd_party_credits.json"
 
-    lookForUpdates=BASE / "update.txt"
     
     autoMessage_file=BASE / "data" / "send_these_at_time.json"
     autoMessage_file_gitignored=BASE / "data" / "send_these_at_time_gitignored.json"
@@ -58,7 +59,6 @@ class BotPaths():
     autoOrgID_file="autoOrgID.txt"
     autoOrgLastMentionDate_file="autoOrgLastMention.txt"
     
-    exception_file=BASE / "exception.txt"
+    exception_file=BASE / "debug" / "exception.txt"
 
-    brain_sync_file="bSync.txt"
     
