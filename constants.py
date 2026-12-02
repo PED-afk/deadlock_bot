@@ -112,8 +112,14 @@ FUNLOCK_SERVER_ID=1510049699695165471
 #bot owner
 ME=616710497378631709
 
-#bot id
+#bot id(s)
 BOT_ID=1322673965633638511
+
+class MUSIC_BOT_IDS():
+    M1=1577287820266049720
+
+WAIT_BEFORE_JOIN_CHECK=3
+
 
 #can use funlock bot role id
 BOT_ROLE=1516075439347470437
@@ -127,6 +133,18 @@ BOT_SERVER_SPEC_NAME={
     FUNLOCK_SERVER_ID:"Operator Rem"
 }
 BOT_SECRET_NICKNAMES=["Remling"]
+
+REMLING_NAMES={
+    "M1":{
+        FUNLOCK_SERVER_ID:"Musical Remling"
+    },
+    "M2":{
+        FUNLOCK_SERVER_ID:"Musician Remling"
+    },
+    "M3":{
+        FUNLOCK_SERVER_ID:"Music Remling"
+    }
+}
 
 
 #greets and responses
@@ -371,10 +389,6 @@ class LOBBY_CODE_FUN_MESSAGES():
 MAX_MONEY_SECURE_AFTER_GAME=500
 
 
-class CHILDREN_BOT_PATHS():
-    COMS_FOLDER= BASE / "secondaries" / "coms"
-    CHILD_BASE=BASE / "secondaries"
-    TEST="test_bot.py"
 
 
 

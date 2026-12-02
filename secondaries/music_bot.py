@@ -12,9 +12,9 @@ from dotenv import load_dotenv
 import discord
 from discord.ext import commands, tasks
 
-from classes.child_bot_classes import Test
+from classes.child_bot_classes import Music
 from constants import CHANNEL_IDS
-
+from constants import FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()
@@ -27,12 +27,18 @@ intents.members = True
 intents.guilds = True
 intents.presences = True
 """
+bot_id=int(sys.argv[1])
+bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
-bot=Test(command_prefix='?', intents=intents,help_command=None)
 @bot.event
 async def on_ready():
     channel=bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
     await channel.send("I have awakened.")
+    
+    guild=bot.get_guild(FUNLOCK_SERVER_ID)
+    name=BOT_SERVER_SPEC_NAME[f"M{bot_id}"][FUNLOCK_SERVER_ID]
+    if guild:
+        await guild.me.edit(nick=name)
 
 
 load_dotenv()

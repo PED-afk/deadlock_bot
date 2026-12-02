@@ -14,7 +14,6 @@ from classes.item import DeadlockItem
 from data_manage import load_json, save_json, deep_load_txt, deep_load_json, load_txt, deep_save_json, deep_save_txt
 from constants import GREET_CD, MESSAGE_CD, SECOND_BASE, TIMER_LENGTH_MINUTE
 from constants import APP_NAME
-from constants import CHILDREN_BOT_PATHS
 from debug import printLog
 
 
@@ -50,25 +49,25 @@ class MyBot(commands.Bot):
     
     def start_other(self,name:str):
         "name is just the name of the bot file without extention.\nThe path will be constructred in this function"
-        fullPath=CHILDREN_BOT_PATHS.CHILD_BASE / name+".py"
+        fullPath=BotPaths.CHILDREN_BOT_PATHS.CHILD_BASE / name+".py"
         if Path(fullPath).is_file():
-            with open(CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
+            with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
                 f.write('0')
-            subprocess.Popen([sys.executable, fullPath],start_new_session=True)
+            subprocess.Popen([sys.executable, fullPath,1],start_new_session=True)
             printLog("debug",f"Started child {name}.")
         else:
             printLog("warning",f"Child bot named '{name}' was not found.")
         
     def stop_other(self,name:str):
-        fullPath=CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt"
+        fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt"
         if Path(fullPath).is_file():
             while True:
                 try:
-                    with open(CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","r") as f:
+                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","r") as f:
                         if f.readline().strip()=="1":
                             printLog("warning",f"Child '{name}' was already stopped.")
                             break
-                    with open(CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
+                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / name+".txt","w") as f:
                         f.write('1')
                         printLog("debug",f"Stoped child {name}.")
                         break
@@ -121,8 +120,8 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.14.19"
-        self.versionSTR=""
+        self.version="0.15.0"
+        self.versionSTR="Multiply"
 
 
 
