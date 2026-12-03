@@ -212,10 +212,6 @@ class Unorganized(commands.Cog):
                     "`!gettimer`: Tells you the timer lenght.",
                     "`!remaining:` Tells you how much time remains on the timer.",
                     ""
-                    "Voice channel commands:"
-                    "`!join`: I will join you in a voice chat.",
-                    "`!leave`: I will leave the voice chat. (will contionue counting for the timer)",
-                    ""
                     "Music commands:"
                     "### New users may not have access to these commands.",
                     "`!join`: I will join you in a voice chat.",
@@ -239,28 +235,19 @@ class Unorganized(commands.Cog):
                     "`!ping`: I will send 'Pong!' if I'm alive.",
                     "`!status`: The state of the machine I'm running on and my own. (Bot version, OS and hardware)",
                     "`!version`: Current bot version.",
-                    "`!check_cog`: Check if a cog is loaded.",
-                    "`!get_logs`: I send you certain logs.",
-                    "`!dumpAutoMes`: Sends the auto messages file into the debug channel",
                     "`!save <deep>`: Save from variable to a file. (will save automaticaly on shutdown and restart). (<deep> can be left empty; set it to `deep` to save data to appdata folder)",
                     "`!sleep`: I will sleep until a certain hour to save on energy and hardware integrity. (the bot is unavailable during sleep but will automatically start at* the designated hour)",
                     "`!restart` or `!reload`: I will restart.",
                     "`!update`: I will restart and apply changes to my code.",
                     "`!clear_loaded`: I forget stuff so I don't save incorrect data.",
-                    "`!clear_user_data`: Clears user_data.json",
                     "`!shutdown`: This kills me (Only use in emergency no alternative)",
                     ""
                     "Data manipulation:",
+                    "`!my_data`: I will tell you what I know about you.",
+                    "`!remove_me`: I will remove your data from the \"database\"",
                     "## The following are currently not really used.",
                     "`!set_main`: Set this to your most played character so others can know.",
                     "`!set_rank`: Manually set your rank if the API can't fetch it.",
-                    "`!my_data`: I will tell you what I know about you.",
-                    "`!remove_me`: I will remove your data from the \"database\"",
-                    "## The following are currently disabled",
-                    "### And will remain disabled until determined date.",
-                    "~~`!set_steam_id <steamid64>`: Add your Steam ID64 — your rank will be fetched automatically from the Deadlock API and your Discord role will be assigned.~~",
-                    "~~`!profile`: Show your deadlock steam profile.~~",
-                    "~~`!update_rank`: Refresh your rank from the Deadlock API (use after ranking up/down).~~",
                     ""
                     "Unorganized commands:",
                     "`!gl`: Wish good luck to people.",
@@ -277,8 +264,6 @@ class Unorganized(commands.Cog):
                     f"`!countdown <countdown name> | <date in {tz}(*)>`: I will send multiple reminder before the countdown expires.",
                     '`!countdownRemainingTime <countdown name> | <time remaining(*)>`: I will send multiple reminder before the countdown expires but instead of a date you can define the time until the countdown finishes.'
                     f"\n\n-# (*) The date/time format: {DATE_FORMAT}"
-                    "## The following are currently disfunctional/not in use",
-                    "`!people_at_rank <rank> <radius> <online>`: Give you the names of people who have ranks around `<rank>`(±`<radius>` (if present)). If `<online>` is present and is set to `1`, will only search from people currently online. If `<rank>` is omited I will use your rank as base.",
                     ""
                     "shh commands.",
                     "`!shh`: Tell me if a user is misbehaving and if enough people do it I will mute them for a bit.\nUse ```!help shh``` to learn more!",
@@ -288,7 +273,6 @@ class Unorganized(commands.Cog):
                     "`!shh clear`: Use this in a reply to a user to clear their \"votes\". -# Moderators only!",
                     ""
                     "Commands we don't speak about:",
-                    "`!reset_the_timer`: When someone said something 'bad'. You can also trigger this command by sending a clock emoji.",
                     "`!the_timer`: I tell you how much time has passed since the last timer reset.",
                     "`!degen_board <top>`: I tell you who are the top degenerate(s)... <top> can be left out to default to <top=10>"
                 ]
