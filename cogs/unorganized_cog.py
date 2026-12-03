@@ -286,10 +286,10 @@ class Unorganized(commands.Cog):
                     if len(botcommands)!=0:
                         await ctx.reply('\n'.join(botcommands))
                 else:
-                    await ctx.reply('\n'.join(botcommands[0:len(botcommands)//4]))
-                    await ctx.reply('\n'.join(botcommands[len(botcommands)//4:len(botcommands)//4*2]))
-                    await ctx.reply('\n'.join(botcommands[len(botcommands)//4*2:len(botcommands)//4*3]))
-                    await ctx.reply('\n'.join(botcommands[len(botcommands)//4*3:]))
+                    await ctx.send('\n'.join(botcommands[0:len(botcommands)//4]))
+                    await ctx.send('\n'.join(botcommands[len(botcommands)//4:len(botcommands)//4*2]))
+                    await ctx.send('\n'.join(botcommands[len(botcommands)//4*2:len(botcommands)//4*3]))
+                    await ctx.send('\n'.join(botcommands[len(botcommands)//4*3:]))
             else:
                 await ctx.reply("You are not allowed to view these commands.")
 
