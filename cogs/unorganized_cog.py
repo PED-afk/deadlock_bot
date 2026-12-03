@@ -88,8 +88,8 @@ class Unorganized(commands.Cog):
                 anyView=True
                 botcommands=[
                     "`!start`: Start an x minute timer. When the timer ends I put everyone into the `Deadlock [#]` channel (from lane channels).\n(Timer lenght is configureable)",
-                    "`!pause`: Pauses the timer for the voice channel."
-                    "`!unpause`: Resumes the timer for the voice channel."
+                    "`!pause`: Pauses the timer for the voice channel.",
+                    "`!unpause`: Resumes the timer for the voice channel.",
                     "`!end`: Ends the timer and moves everyone immediately.",
                     "`!endit`: Ends the timer without sending people to the `Deadlock [#]` channel.",
                     "`!settimer x`: Set the timer lenght to x minutes.",
@@ -188,13 +188,106 @@ class Unorganized(commands.Cog):
                 anyView=True
                 botcommands=[
                     "`!shh`: I will give you a list of predefined user names and their ids to choose from.",
-                    "`!shh <Discord user id>`: You tell me that the user with this is is misbehaving; I will remember that!"
+                    "`!shh <Discord user id>`: You tell me that the user with this is is misbehaving; I will remember that!",
                     "`!shh`: If you use `!shh` as a reply to the message I will know that that message's author was misbehaving.",
                     "`!shh clear`: Use this in a reply to a user to clear their \"votes\". -# Moderators only!"
                 ]
             elif section=="regret":
                 anyView=True
                 botcommands=[
+                    "`!reset_the_timer`: When someone said something 'bad'. You can also trigger this command by sending a clock emoji.",
+                    "`!the_timer`: I tell you how much time has passed since the last timer reset.",
+                    "`!degen_board <top>`: I tell you who are the top degenerate(s)... <top> can be left out to default to <top=10>"
+                ]
+            elif section=="all":
+                anyView=False
+                botcommands=[
+                    "Timer commands:",
+                    "`!start`: Start an x minute timer. When the timer ends I put everyone into the `Deadlock [#]` channel (from lane channels).\n(Timer lenght is configureable)",
+                    "`!pause`: Pauses the timer for the voice channel.",
+                    "`!unpause`: Resumes the timer for the voice channel.",
+                    "`!end`: Ends the timer and moves everyone immediately.",
+                    "`!endit`: Ends the timer without sending people to the `Deadlock [#]` channel.",
+                    "`!settimer x`: Set the timer lenght to x minutes.",
+                    "`!gettimer`: Tells you the timer lenght.",
+                    "`!remaining:` Tells you how much time remains on the timer.",
+                    ""
+                    "Voice channel commands:"
+                    "`!join`: I will join you in a voice chat.",
+                    "`!leave`: I will leave the voice chat. (will contionue counting for the timer)",
+                    ""
+                    "Music commands:"
+                    "### New users may not have access to these commands.",
+                    "`!join`: I will join you in a voice chat.",
+                    "`!leave`: I will leave the voice chat.",
+                    "`!volume`: Set my loudnes in voice chat. (between 0 and 100)",
+                    "`!stops`: Stop all/any sound curently playing",
+                    "`!play <youtube url>`: I will play the sound from any youtube video.",
+                    "`!playlists`: I will list all your playlists.",
+                    "`!playlist <playlist name> <start point>`: I will list all videos in a playlist. <start point> is at witch url to start at.(1 is the first)",
+                    "`!createPL <playlist name>`: I will create a playlist for you with the given name.",
+                    "`!deletePL <playlist name>`: I will delete the playlist with the given name.",
+                    "`!renamePL <old name> <new name>`: Rename a playlist.",
+                    "`!playPL <playlist name>`: I will start playing the playlist.",
+                    "`!stopPL`: I will stop the playback of the curently active playlist.",
+                    "`!playNEXT` and `!playPREV`: Play the next or previous video in the playlist.",
+                    "`!addtoPL <playlist name> <youtube url>`: Add url to the given playlist.",
+                    "`!removeFromPL <playlist name> <youtube url or title:<video title>>`: I will remove the given url or video with the name (format must be \"title:<exact video title>\") from the playlist.",
+                    "`!removeFromPL_id <playlist name> <video number>`: I will remove the video at index <video number> from the playlist. (first video in the list is index 1)",
+                    ""
+                    "Admin commands:"
+                    "`!ping`: I will send 'Pong!' if I'm alive.",
+                    "`!status`: The state of the machine I'm running on and my own. (Bot version, OS and hardware)",
+                    "`!version`: Current bot version.",
+                    "`!check_cog`: Check if a cog is loaded.",
+                    "`!get_logs`: I send you certain logs.",
+                    "`!dumpAutoMes`: Sends the auto messages file into the debug channel",
+                    "`!save <deep>`: Save from variable to a file. (will save automaticaly on shutdown and restart). (<deep> can be left empty; set it to `deep` to save data to appdata folder)",
+                    "`!sleep`: I will sleep until a certain hour to save on energy and hardware integrity. (the bot is unavailable during sleep but will automatically start at* the designated hour)",
+                    "`!restart` or `!reload`: I will restart.",
+                    "`!update`: I will restart and apply changes to my code.",
+                    "`!clear_loaded`: I forget stuff so I don't save incorrect data.",
+                    "`!clear_user_data`: Clears user_data.json",
+                    "`!shutdown`: This kills me "+face1+" (Only use in emergency no alternative "+face2+")",
+                    ""
+                    "Data manipulation:",
+                    "## The following are currently not really used.",
+                    "`!set_main`: Set this to your most played character so others can know.",
+                    "`!set_rank`: Manually set your rank if the API can't fetch it.",
+                    "`!my_data`: I will tell you what I know about you.",
+                    "`!remove_me`: I will remove your data from the \"database\"",
+                    "## The following are currently disabled",
+                    "### And will remain disabled until determined date.",
+                    "~~`!set_steam_id <steamid64>`: Add your Steam ID64 — your rank will be fetched automatically from the Deadlock API and your Discord role will be assigned.~~",
+                    "~~`!profile`: Show your deadlock steam profile.~~",
+                    "~~`!update_rank`: Refresh your rank from the Deadlock API (use after ranking up/down).~~",
+                    ""
+                    "Unorganized commands:",
+                    "`!gl`: Wish good luck to people.",
+                    "`!braincell`: When 2 or more people synced their brainwaves.",
+                    "`!minigames`: Play some games while you wait for matchmaking. (W.I.P.)",
+                    "`!shop`: Buy items for our minigames.",
+                    "`!source`: Lobotomy (source code).",
+                    "`!credit`: Give credit to people we use the works of.",
+                    ""
+                    "Tools:"
+                    f"`!onlines`: Ping peopple who selected the \"ping me if I'm online\" role in {self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID).mention}"
+                    "`!rand`: All sorts of randomly given stuff. (use `!rand` to learn more)",
+                    "`!remind @<person_to_be_reminded> <number of> <minute/hour/day later> <reminder text>`: I will send a message after the specified amount of time, to remind someone about something.",
+                    f"`!countdown <countdown name> | <date in {tz}(*)>`: I will send multiple reminder before the countdown expires.",
+                    '`!countdownRemainingTime <countdown name> | <time remaining(*)>`: I will send multiple reminder before the countdown expires but instead of a date you can define the time until the countdown finishes.'
+                    f"\n\n-# (*) The date/time format: {DATE_FORMAT}"
+                    "## The following are currently disfunctional/not in use",
+                    "`!people_at_rank <rank> <radius> <online>`: Give you the names of people who have ranks around `<rank>`(±`<radius>` (if present)). If `<online>` is present and is set to `1`, will only search from people currently online. If `<rank>` is omited I will use your rank as base.",
+                    ""
+                    "shh commands.",
+                    "`!shh`: Tell me if a user is misbehaving and if enough people do it I will mute them for a bit.\nUse ```!help shh``` to learn more!",
+                    "`!shh`: I will give you a list of predefined user names and their ids to choose from.",
+                    "`!shh <Discord user id>`: You tell me that the user with this is is misbehaving; I will remember that!",
+                    "`!shh`: If you use `!shh` as a reply to the message I will know that that message's author was misbehaving.",
+                    "`!shh clear`: Use this in a reply to a user to clear their \"votes\". -# Moderators only!",
+                    ""
+                    "Commands we don't speak about:",
                     "`!reset_the_timer`: When someone said something 'bad'. You can also trigger this command by sending a clock emoji.",
                     "`!the_timer`: I tell you how much time has passed since the last timer reset.",
                     "`!degen_board <top>`: I tell you who are the top degenerate(s)... <top> can be left out to default to <top=10>"
