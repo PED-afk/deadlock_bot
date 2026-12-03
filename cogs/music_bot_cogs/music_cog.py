@@ -28,7 +28,7 @@ class PlayList():
 class Music(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
-        self.volume=0.5
+        self.volume=0.02
         self.curentPlayList=PlayList()
 
 
@@ -55,18 +55,18 @@ class Music(commands.Cog):
         def after_playing(error):
             elapsed=time.monotonic()-start_time
             if error:
-                printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
+                printLog("sub_error",f"Playback error after {elapsed:.2f}s: {error!r}")
             else:
-                printLog("debug",f"Playback finished after {elapsed:.2f}s")
+                printLog("sub_debug",f"Playback finished after {elapsed:.2f}s")
             loop.call_soon_threadsafe(finished.set)
         source=None
         try:
             source=discord.PCMVolumeTransformer(discord.FFmpegPCMAudio(path,before_options="-nostdin",options="-loglevel warning",),volume=max(0.0, min(2.0, volume)))
             vc.play(source, after=after_playing)
-            printLog("debug", f"Started playback: {path}")
+            printLog("sub_debug", f"Started playback: {path}")
             await finished.wait()
         except Exception as e:
-            printLog("error",f"Could not play {path}: {e!r}")
+            printLog("sub_error",f"Could not play {path}: {e!r}")
             raise
         finally:
             if source is not None:
@@ -83,7 +83,7 @@ class Music(commands.Cog):
         printLog("sub_debug","Join command in sub bot")
         if not await canUseCommand(ctx,2,True,True):
             return
-        #await asyncio.sleep(self.bot.id*WAIT_BEFORE_JOIN_CHECK)
+        await asyncio.sleep(self.bot.id*WAIT_BEFORE_JOIN_CHECK)
         channel=ctx.author.voice.channel
         bots=[
             member for member in channel.members
@@ -92,10 +92,13 @@ class Music(commands.Cog):
         if bots:
             return
         if ctx.guild.voice_client==None:
-            await channel.connect()
-            if silently!=0:
-                return
-            await self.play_sound(ctx,str(BotPaths.sounds_folder / BotPaths.vcSounds.JOIN_REM),volume=0.4)
+            try:
+                await channel.connect()
+                if silently!=0:
+                    return
+                await self.play_sound(ctx,str(BotPaths.sounds_folder / BotPaths.vcSounds.JOIN_REM),volume=0.2)
+            except asyncio.TimeoutError:
+                printLog("sub_error","Sub bot join timeout")
 
     @commands.command()
     async def leave(self,ctx):
@@ -144,7 +147,7 @@ class Music(commands.Cog):
         
         def after_playing(error):
             if error:
-                printLog("error",f"Playback error: {error}")
+                printLog("sub_error",f"Playback error: {error}")
             
             if self.curentPlayList.supressLastAfterPlay or self.bot.dangerousPlayAfterOverride:
                 printLog("info","Supressed or dangerous overode.")
@@ -220,28 +223,28 @@ class Music(commands.Cog):
         if not (ctx.voice_client and ctx.author.voice.channel == ctx.voice_client.channel):
             return
 
-        if "playlists" not in self.bot.user_data[str(ctx.author.id)]:
+        if "playlists" not in self.bot.user_playlists[str(ctx.author.id)]:
             await ctx.reply("You don't have any playlists.\nCreate one with `!createPL <playlist name>`!")
             return
         if name is None:
             await ctx.reply("Give me the name of the playlist you want to play.\nYou can view your playlists with `!playlists`!")
             return
-        if name not in self.bot.user_data[str(ctx.author.id)]["playlists"]:
+        if name not in self.bot.user_playlists[str(ctx.author.id)]["playlists"]:
             await ctx.reply("You don't have a playlist with that name.\nCreate one with `!createPL <playlist name>`!\nSee your playlists with `!playlists`!")
             return
         if self.curentPlayList.queue!=None and not await canUseCommand(ctx,1,tellReason=False):
             await ctx.reply("There is a playlist already playing somewhere.\nUse `!stopPL` to stop it if it's yours!")
             return
-        if len(self.bot.user_data[str(ctx.author.id)]["playlists"][name])==0:
+        if len(self.bot.user_playlists[str(ctx.author.id)]["playlists"][name])==0:
             await ctx.reply("This playlist is empty.\nUse `!addtoPL <youtube link/URL>` to add more links to it!")
             return
         self.curentPlayList.supressLastAfterPlay=False
         self.curentPlayList.curIDX=idx-1
         self.curentPlayList.userID=ctx.author.id
-        self.curentPlayList.queue=list(self.bot.user_data[str(ctx.author.id)]["playlists"][name])
+        self.curentPlayList.queue=list(self.bot.user_playlists[str(ctx.author.id)]["playlists"][name])
         self.curentPlayList.PL_name=name
         await ctx.reply(f"Playing playlist {name}")
-        await ctx.invoke(self.bot.get_command("play"),url=self.bot.user_data[str(ctx.author.id)]["playlists"][name][idx-1])
+        await ctx.invoke(self.bot.get_command("play"),url=self.bot.user_playlists[str(ctx.author.id)]["playlists"][name][idx-1])
         
     @commands.command()
     async def stopPL(self,ctx):

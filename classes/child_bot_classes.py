@@ -66,9 +66,13 @@ class Music(commands.Bot):
 
         def keep_playlists(data:dict):
             for id in data:
-                data[id] = {"playlist": data[id].get("playlist", [])}
+                data[id] = {"playlists": data[id].get("playlists", [])}
             return data
         self.user_playlists=keep_playlists(deep_load_json(BotPaths.user_data_file))
+        #printLog("sub_debug",deep_load_json(BotPaths.user_data_file))
+        #printLog("sub_debug",self.user_playlists)
+
+        self.dangerousPlayAfterOverride=False
 
         
     def saveAll(self):
