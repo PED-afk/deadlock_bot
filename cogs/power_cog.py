@@ -3,7 +3,7 @@ import discord
 from discord.ext import commands, tasks
 import asyncio
 
-from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand
+from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand, stopActiveChildren
 from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt
 from constants import ME
 from debug import printLog
@@ -78,6 +78,7 @@ class Power(commands.Cog):
             if activeTimerExists(self.bot):
                 await ctx.reply("Sorry, I can't restart now, there is at least 1 active timer.")
             else:
+                stopActiveChildren(self.bot)
                 if ctx.guild.voice_client:
                     await ctx.guild.voice_client.disconnect()
                 if save=="save":

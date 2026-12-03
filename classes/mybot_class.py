@@ -69,7 +69,7 @@ class MyBot(commands.Bot):
                         if f.readline().strip()=="1":
                             printLog("warning",f"Child '{name}' was already stopped.")
                             break
-                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt"),"w") as f:
+                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"w") as f:
                         f.write('1')
                         printLog("debug",f"Stoped child {name}.")
                         self.childIdCounts[name]-=1
@@ -125,7 +125,7 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.15.1"
+        self.version="0.15.2"
         self.versionSTR="Multiply"
 
 

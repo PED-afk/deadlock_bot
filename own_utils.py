@@ -26,6 +26,12 @@ def activeTimerExists(bot:commands.Bot):
             return True
     return False
 
+def stopActiveChildren(bot:commands.Bot):
+    for name in bot.childIdCounts:
+        if bot.childIdCounts[name]>0:
+            for i in range(bot.childIdCounts[name]):
+                bot.stop_other(name)
+
 def getShhValue(id:int,data) -> float:
     finValue=0
     if str(id) in data:
