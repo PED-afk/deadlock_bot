@@ -248,7 +248,7 @@ class Unorganized(commands.Cog):
                     "`!update`: I will restart and apply changes to my code.",
                     "`!clear_loaded`: I forget stuff so I don't save incorrect data.",
                     "`!clear_user_data`: Clears user_data.json",
-                    "`!shutdown`: This kills me "+face1+" (Only use in emergency no alternative "+face2+")",
+                    "`!shutdown`: This kills me (Only use in emergency no alternative)",
                     ""
                     "Data manipulation:",
                     "## The following are currently not really used.",
