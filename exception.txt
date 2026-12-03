@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "d:\python\deadlock_bot\cogs\auto_for_custom_6v6_cog.py", line 121, in tick
+    original_message=await c.fetch_message(self.bot.organizedMessageID)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\.venv\Lib\site-packages\discord\abc.py", line 1772, in fetch_message
+    data = await self._state.http.get_message(channel.id, id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\python\.venv\Lib\site-packages\discord\http.py", line 774, in request
+    raise NotFound(response, data)
+discord.errors.NotFound: 404 Not Found (error code: 10008): Unknown Message
