@@ -282,8 +282,12 @@ class Unorganized(commands.Cog):
                 return
 
             if (senderID==ME or any(role.id == BOT_ROLE for role in ctx.author.roles)) or anyView:
-                if len(botcommands)!=0:
-                    await ctx.reply('\n'.join(botcommands))
+                if section!="all":
+                    if len(botcommands)!=0:
+                        await ctx.reply('\n'.join(botcommands))
+                else:
+                    await ctx.reply('\n'.join(botcommands[0:len(botcommands//2)]))
+                    await ctx.reply('\n'.join(botcommands[len(botcommands//2):]))
             else:
                 await ctx.reply("You are not allowed to view these commands.")
 
