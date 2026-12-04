@@ -68,16 +68,19 @@ class Power(commands.Cog):
         if versionNumWasUpdated==None:
             await ctx.reply("Aren't you forgetting something?\n\n-# Did you update the version number?\n-# Use `!update yes` if you did."+chooseFaceFromCategory(Faces.wink))
         else:
+            printLog("debug","Starting restart from update.")
             await self.restartFunc(ctx,"save",1)
 
     async def restartFunc(self,ctx,save:str="save",tryUpdate:int=0):
         if await canUseCommand(ctx,2):
+            printLog("debug","Writing if we should update.")
             with open(BotPaths.lookForUpdates,"w") as f:
                 f.write(str(tryUpdate))
             
             if activeTimerExists(self.bot):
                 await ctx.reply("Sorry, I can't restart now, there is at least 1 active timer.")
             else:
+                printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 if ctx.guild.voice_client:
                     await ctx.guild.voice_client.disconnect()
