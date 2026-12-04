@@ -78,7 +78,7 @@ class Music(commands.Cog):
 
     @commands.command()
     async def status(self,ctx):
-        ctx.reply("Present")
+        await ctx.reply("Present")
 
     @commands.command()
     async def join(self,ctx,silently:int=0):

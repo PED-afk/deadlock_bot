@@ -45,6 +45,7 @@ class Test(commands.Bot):
 class Music(commands.Bot):
     async def setup_hook(self):
         await self.load_extension("cogs.music_bot_cogs.music_cog")
+        await self.load_extension("cogs.show_errors_cog")
     
     def __init__(self, id, *args, **kwargs):
         super().__init__(*args, **kwargs)
