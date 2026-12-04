@@ -29,8 +29,7 @@ intents.guilds = True
 intents.presences = True
 """
 
-bot_id=0
-#bot_id=int(sys.argv[1])
+bot_id=int(sys.argv[1])
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
 @bot.event
@@ -53,5 +52,5 @@ async def on_message(message):
 
 
 load_dotenv()
-bot.run(os.getenv("DISCORD_TOKEN_TEST_REMLING"))
+bot.run(os.getenv(f"DISCORD_TOKEN_M{bot_id}_REMLING"))
 
