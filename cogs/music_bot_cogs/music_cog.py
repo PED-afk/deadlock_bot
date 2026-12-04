@@ -9,7 +9,7 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from constants import SpecialCharacters
+from constants import SpecialCharacters, BOT_MESSAGES
 from constants import WAIT_BEFORE_JOIN_CHECK
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
@@ -78,7 +78,7 @@ class Music(commands.Cog):
 
     @commands.command()
     async def status(self,ctx):
-        await ctx.reply("Present")
+        await ctx.reply(BOT_MESSAGES.MUSIC.STATUS[f"M{self.bot.id}"])
 
     @commands.command()
     async def join(self,ctx,silently:int=0):

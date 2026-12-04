@@ -373,16 +373,24 @@ CUSTOM_MATCH_REMINDER_MESSAGE_BORDER=[SpecialCharacters.EMPTY,"\n","\n","\n","\n
 
 
 
-class BOT_STARTUP_MESSAGES():
+class BOT_MESSAGES():
     MAIN={
         "HOT":"Back online! ",
         "COLD":"I'm awake!\nGood morning!\n"
     }
-    MUSIC={
-        "M0":"I have awakened!\n-#\tSubbot version: ",
-        "M1":"🎶Here I am!🎶\n-#\tVersion: ",
-        "M2":"I'm up!\n-#\tMy subbot version: "
-    }
+    class MUSIC():
+        START={
+            "M0":"🎶So wake me up!🎶\n-#\tSubbot version: ",
+            "M1":"🎶Here I am!🎶\n-#\tVersion: ",
+            "M2":"🎶We like to party🎶\n🎶We like, we like to party!🎶\n-#\tMy subbot version: ",
+            #extras
+            "M3":"🎶Look out 'cause here I come!🎶\n-#\tMy subbot version: "
+        }
+        STATUS={
+            "M0":"🎶And the feelin' goes on...🎶",
+            "M1":"🎶I'm still standing after all this time!🎶",
+            "M2":"🎶We live, we love, we lie!🎶"
+        }
 
 
 class LOBBY_CODE_FUN_MESSAGES():

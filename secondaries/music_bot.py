@@ -16,7 +16,7 @@ from classes.child_bot_classes import Music
 from debug import printLog
 from constants import CHANNEL_IDS
 from constants import FUNLOCK_SERVER_ID, REMLING_NAMES
-from constants import BOT_STARTUP_MESSAGES
+from constants import BOT_MESSAGES
 from classes.file_paths import BotPaths
 
 #Set up the bot with a command prefix
@@ -40,7 +40,7 @@ bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 @bot.event
 async def on_ready():
     channel=bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-    message=BOT_STARTUP_MESSAGES.MUSIC[f"M{bot.id}"]+f"{bot.version}\n\t\t{bot.versionSTR}"
+    message=BOT_MESSAGES.MUSIC.START[f"M{bot.id}"]+f"{bot.version}\n\t\t{bot.versionSTR}"
     await channel.send(message)
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
