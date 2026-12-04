@@ -105,7 +105,7 @@ def getPrintColor(logType:str)->str:
         return Colors.BROWN
     elif logType=="log":
         return Colors.CYAN
-    elif logType=="info":
+    elif logType in ["info","sub_info"]:
         return Colors.BLUE
     return ""
 

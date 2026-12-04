@@ -16,6 +16,7 @@ from classes.child_bot_classes import Music
 from debug import printLog
 from constants import CHANNEL_IDS
 from constants import FUNLOCK_SERVER_ID, REMLING_NAMES
+from classes.file_paths import BotPaths
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()
@@ -42,7 +43,7 @@ async def on_ready():
     await channel.send(message)
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
-    name=REMLING_NAMES[f"M{bot_id}"][FUNLOCK_SERVER_ID]
+    name=REMLING_NAMES[f"M{bot.id}"][FUNLOCK_SERVER_ID]
     printLog("sub_debug",name)
     if guild:
         await guild.me.edit(nick=name)
@@ -52,6 +53,14 @@ async def on_message(message):
     if message.author.bot:
         return
     await bot.process_commands(message)
+
+@tasks.loop(seconds=1)
+async def tick():
+    name=BotPaths.CHILDREN_BOT_PATHS.MUSIC
+    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(bot.id)+".txt"),"r") as f:
+        if f.readline().strip()=='1':
+            printLog("sub_info","Sub stop request recieved. Stopping!")
+            await bot.close()
 
 
 load_dotenv()
