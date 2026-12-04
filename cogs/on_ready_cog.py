@@ -68,8 +68,11 @@ class Ready(commands.Cog):
                         await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
                         rgb=[200,0,200]
                     color=discord.Color.from_rgb(*rgb)
+                    printLog("debug","Changing role color.")
                     await botRole.edit(color=color) #,name="NEW_NAME" to rename
                     printLog("info","Changed role color.")
+                else:
+                    printLog("error","Couldn't find bot role.")
             else:
                 printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
 
