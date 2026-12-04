@@ -52,16 +52,17 @@ class Ready(commands.Cog):
             pfp_files=list(BotPaths.pfp_folder.glob("*.jpg"))
             if pfp_files:
                 pfp_path=random.choice(pfp_files)
-                printLog("info",f"Chosen pfp: {pfp_path}")
+                printLog("info",f"Chosen PFP: `{pfp_path}`.")
                 with pfp_path.open("rb") as f:
                     await self.bot.user.edit(avatar=f.read())
-                printLog("info",f"Changed PFP to {pfp_path.name}")
+                printLog("info",f"Changed PFP to `{pfp_path.name}`.")
                 
                 #change name(role) color accordingly
                 botRole=guild.get_role(ROLES.BOT_ROLE_NOT_AUTO_CREATED)
                 if botRole is not None:
                     find=pfp_path.name.lower()
                     rgb=next((self.bot.characters[i]["color"] for i in self.bot.characters if i.lower().removeprefix("the ").split(" ")[0] in find),None)
+                    printLog("debug","rgb variable assigned.")
                     if rgb is None:
                         printLog("error",f"Couldn't find color to match profile picture {pfp_path.name}.")
                         await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
@@ -70,7 +71,7 @@ class Ready(commands.Cog):
                     await botRole.edit(color=color) #,name="NEW_NAME" to rename
                     printLog("info","Changed role color.")
             else:
-                printLog("error",f"No .jpg files found in {BotPaths.pfp_folder}")
+                printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
 
 
         printLog("info",f"Bot connected as {self.bot.user}")
