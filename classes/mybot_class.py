@@ -125,7 +125,7 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.15.2"
+        self.version="0.15.3"
         self.versionSTR="Multiply"
 
 
