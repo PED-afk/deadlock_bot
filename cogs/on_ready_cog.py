@@ -183,7 +183,10 @@ class Ready(commands.Cog):
                 a+=s+"\n"
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
             #exit()
-            
+        
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
 
 
 
