@@ -379,9 +379,9 @@ class BOT_STARTUP_MESSAGES():
         "COLD":"I'm awake!\nGood morning!\n"
     }
     MUSIC={
-        "M0":"I have awakened!-#\n\tSubbot version: ",
-        "M1":"🎶Here I am!🎶-#\n\tVersion: ",
-        "M2":"I'm up!-#\n\tMy subbot version: "
+        "M0":"I have awakened!\n-#\tSubbot version: ",
+        "M1":"🎶Here I am!🎶\n-#\tVersion: ",
+        "M2":"I'm up!\n-#\tMy subbot version: "
     }
 
 
