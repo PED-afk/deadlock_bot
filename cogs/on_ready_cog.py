@@ -84,41 +84,51 @@ class Ready(commands.Cog):
         guild = self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).guild
         self.bot.tree.copy_global_to(guild=guild)
         await self.bot.tree.sync(guild=guild)
+        printLog("debug","Synced tree.")
 
         if self.bot.opSys: #skip these running on windows (same as before)
             face=chooseFaceFromCategory("big_eyes")
+            hotboot_data=0
             with open(BotPaths.hotboot_file,"r") as f:
-                channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-                if channel:
-                    if int(f.readline().strip())==0:
-                        await channel.send(BOT_MESSAGES.MAIN["COLD"]+face)
-                    else:
-                        await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
-                await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
+                hotboot_data=int(f.readline().strip())
+            
+            channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
+            if channel:
+                if hotboot_data==0:
+                    await channel.send(BOT_MESSAGES.MAIN["COLD"]+face)
+                else:
+                    await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
+            await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
 
 
         #print debug about updates
         #something is broken here
         #nothing seems to be sent
+        """
         tempData=load_txt(BotPaths.update_check_file)
         if len(tempData)!=0:
             await printLogToDc(self.bot,"info",tempData[0])
+        """
 
 
         #edit bot created messages
+        printLog("debug","Updating bot messages.")
         channel=self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID)
         message=await channel.fetch_message(COLOR_CHOOSER_MESSAGE_ID)
         await message.edit(content=COLOR_CHOOSER_MESSAGE_CONTENT)
         for i in COLORED_ROLES:
             await message.add_reaction(COLORED_ROLES[i]["emoji"])
+        printLog("debug","Colors updated.")
 
         message=await channel.fetch_message(IAM_MESSAGE_ID)
         await message.edit(content=IAM_MESSAGE_CONTENT)
         for i in WHO_AM_I_ROLES:
             await message.add_reaction(WHO_AM_I_ROLES[i]["emoji"])
+        printLog("debug","WhoamI updated.")
 
         message=await channel.fetch_message(WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID)
         await message.edit(content=WARNING_MESSAGE_IN_NAMETAG_CHANNEL.replace("@",self.bot.user.mention).replace(" #",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention))
+        printLog("debug","Warning updated.")
 
         channel=self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID)
         message=await channel.fetch_message(FLOOR_PLAN_MESSAGE_ID)
@@ -137,10 +147,12 @@ class Ready(commands.Cog):
         cont=cont.replace("#1#",self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID).mention)
         cont=cont.replace("#0#",self.bot.get_channel(CHANNEL_IDS.JUST_ZIPLINE_ID).mention)
         await message.edit(content=cont)
+        printLog("debug","Floorplan updated.")
         
         channel=self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID)
         message=await channel.fetch_message(RULES_MESSAGE_ID)
         await message.edit(content=RULES_MESSAGE)
+        printLog("debug","Rules updated.")
 
         #need a message in a channel? use this:
         """channel=self.bot.get_channel(1524176375903420466)
@@ -170,6 +182,7 @@ class Ready(commands.Cog):
         tick_cog=self.bot.get_cog("tick_cog")
         if tick_cog and not tick_cog.tick.is_running():
             tick_cog.tick.start()
+        printLog("debug","Tick cog checked.")
         
         #if not tick.is_running():
             #tick.start()
@@ -184,9 +197,11 @@ class Ready(commands.Cog):
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
             #exit()
         
-        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        printLog("debug","Starting children.")
+        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        printLog("debug","Started children.")
 
 
 
