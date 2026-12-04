@@ -373,6 +373,18 @@ CUSTOM_MATCH_REMINDER_MESSAGE_BORDER=[SpecialCharacters.EMPTY,"\n","\n","\n","\n
 
 
 
+class BOT_STARTUP_MESSAGES():
+    MAIN={
+        "HOT":"Back online! ",
+        "COLD":"I'm awake!\nGood morning!\n"
+    }
+    MUSIC={
+        "M0":"I have awakened!\n\t-# Subbot version: ",
+        "M1":"🎶Here I am!🎶\n\t-# Version: ",
+        "M2":"I'm up!\n\t-# My subbot version: "
+    }
+
+
 class LOBBY_CODE_FUN_MESSAGES():
     START="Your lobby code contanins "
     

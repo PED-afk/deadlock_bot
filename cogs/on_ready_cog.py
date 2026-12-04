@@ -13,6 +13,7 @@ from constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_IN_
 from constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
 from constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
 from constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
+from constants import BOT_STARTUP_MESSAGES
 from classes.file_paths import BotPaths
 
 
@@ -90,9 +91,9 @@ class Ready(commands.Cog):
                 channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
                 if channel:
                     if int(f.readline().strip())==0:
-                        await channel.send("I'm awake!\nGood morning!\n"+face)
+                        await channel.send(BOT_STARTUP_MESSAGES.MAIN["COLD"]+face)
                     else:
-                        await channel.send("Back online! "+face)
+                        await channel.send(BOT_STARTUP_MESSAGES.MAIN["HOT"]+face)
                 await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
 
 

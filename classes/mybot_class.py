@@ -125,7 +125,7 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.15.3"
+        self.version="0.15.4"
         self.versionSTR="Multiply"
 
 
@@ -203,7 +203,7 @@ class MyBot(commands.Bot):
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        
+
         self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)

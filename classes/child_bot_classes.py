@@ -58,7 +58,7 @@ class Music(commands.Bot):
             return True
         
         self.bootTime=time.time()//1
-        self.version="0.0.0"
+        self.version="0.0.1"
         self.versionSTR=""
         self.id=id
         

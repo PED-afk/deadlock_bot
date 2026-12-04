@@ -76,7 +76,9 @@ class Music(commands.Cog):
             if beforeChannel!=None:
                 await vc.move_to(beforeChannel)
 
-
+    @commands.command()
+    async def status(self,ctx):
+        ctx.reply("Present")
 
     @commands.command()
     async def join(self,ctx,silently:int=0):
