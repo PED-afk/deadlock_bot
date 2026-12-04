@@ -30,9 +30,9 @@ def setupFolders():
     folder=ROOT_PATH / "debug" / "logs" / "log_errors"
     folder.mkdir(parents=True, exist_ok=True)
 
-def writeLog(type:str, content:any, fileName:str, addNumber:bool=True, addDate:bool=True, writeType:str="w", fromFile:str="UNKNOWN", fromFunc:str="UNKNOWN", special:bool=False):
+def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDate:bool=True, writeType:str="w", fromFile:str="UNKNOWN", fromFunc:str="UNKNOWN", special:bool=False):
     """
-        type: "crash"/"error", "log" ("log_e" is not for you)\n
+        logType: "crash"/"error", "log" ("log_e" is not for you)\n
         content: what to write into the file (may be anything, if not supported: will be)\n
         fileName: the name of the file !!!Without the extention!!!\n
         addNumber: add 0,1,2,3,.. to end of file (can only write; can't append) (can only add number or date)\n
@@ -48,17 +48,17 @@ def writeLog(type:str, content:any, fileName:str, addNumber:bool=True, addDate:b
     ROOT_PATH=os.path.dirname(os.path.abspath(__file__))
     folderPath=Path(ROOT_PATH)
     fileExtention="txt"
-    if type=="crash" or type=="error":
+    if logType=="crash" or logType=="error":
         folderPath=folderPath / "debug" / "crash_reports"
         fileExtention="txt"
-    elif type=="log":
+    elif logType=="log":
         folderPath=folderPath / "debug" / "logs"
         fileExtention="log"
-    elif type=="log_e":
+    elif logType=="log_e":
         folderPath=folderPath / "debug" / "logs" / "log_errors"
         fileExtention="log"
     else:
-        writeLog("log_e",f"Log with unknown type from: {fromFile}; {fromFunc}\nWith type: {type}","LogError",True,False,"w","debug.py","writeLog")
+        writeLog("log_e",f"Log with unknown logType from: {fromFile}; {fromFunc}\nWith logType: {logType}","LogError",True,False,"w","debug.py","writeLog")
         return
 
 
@@ -95,27 +95,27 @@ def writeLog(type:str, content:any, fileName:str, addNumber:bool=True, addDate:b
         f.write("\n\n")
         f.write(content)
     return
-    
 
-def printLog(type:str, content:any, colorAll:bool=False, depth:int=1):
+def getPrintColor(logType:str)->str:
+    if logType in ["warning","error","sub_error"]:
+        return Colors.RED
+    elif logType in ["debug","sub_debug"]:
+        return Colors.YELLOW
+    elif logType=="debug2":
+        return Colors.BROWN
+    elif logType=="log":
+        return Colors.CYAN
+    elif logType=="info":
+        return Colors.BLUE
+    return ""
+
+def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1):
     """
-
-        type can also be the function the print is from
     """
     from own_utils import formatedCurTime
-    extra=''
-    if type=="warning" or type=="error":
-        extra=Colors.RED
-    elif type=="debug" or type=="sub_debug":
-        extra=Colors.YELLOW
-    elif type=="debug2":
-        extra=Colors.BROWN
-    elif type=="log":
-        extra=Colors.CYAN
-    elif type=="info":
-        extra=Colors.BLUE
+    extra=getPrintColor(logType)
     extra+=Colors.BOLD
-    #print(extra+f"[{type.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+Colors.END,flush=True)
+    #print(extra+f"[{logType.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+Colors.END,flush=True)
     fromFunction=""
     frame=inspect.currentframe()
     for i in range(max(1,depth)):
@@ -124,28 +124,15 @@ def printLog(type:str, content:any, colorAll:bool=False, depth:int=1):
             fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
         except Exception as e:
             break
-    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{type.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
+    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
 
 
-async def printLogToDc(bot:commands.Bot,type:str, content:str, file:str=None,fileName:str=None):
+async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):
     """
-
-        type can also be the function the print is from
     """
     from own_utils import colorTextForDc
     
-    extra=''
-    if type=="warning" or type=="error":
-        extra=Colors.RED
-    elif type=="debug":
-        extra=Colors.YELLOW
-    elif type=="debug2":
-        extra=Colors.BROWN
-    elif type=="log":
-        extra=Colors.CYAN
-    elif type=="info":
-        extra=Colors.BLUE
-    extra+=Colors.BOLD
+    extra=getPrintColor(logType)
     
     fromFunction = inspect.currentframe().f_back.f_code.co_name
     
@@ -156,12 +143,12 @@ async def printLogToDc(bot:commands.Bot,type:str, content:str, file:str=None,fil
             oldFileExtention=oldFileName.split(".")[-1]
             if fileName!=None:
                 sendFile.filename=fileName+"."+oldFileExtention
-            await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{type.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
+            await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
         except Exception as e:
             printLog("error",e)
             await printLogToDc(bot,"error",e)
     else:
-        await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{type.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")
+        await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")
 
 def readback(what:str="all",deleteAfter:bool=False)->str:
     """

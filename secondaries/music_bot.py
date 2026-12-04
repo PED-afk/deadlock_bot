@@ -30,6 +30,9 @@ intents.presences = True
 """
 
 bot_id=int(sys.argv[1])
+if 2<bot_id or bot_id<0:
+    printLog("sub_error",f"ID out of range: {bot_id}")
+    exit()
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
 @bot.event

@@ -201,6 +201,10 @@ class MyBot(commands.Bot):
         }
         self.childExists=[]
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
 
         
