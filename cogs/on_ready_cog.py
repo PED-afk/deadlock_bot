@@ -69,7 +69,8 @@ class Ready(commands.Cog):
                         rgb=[200,0,200]
                     color=discord.Color.from_rgb(*rgb)
                     printLog("debug","Changing role color.")
-                    await botRole.edit(color=color) #,name="NEW_NAME" to rename
+                    await botRole.edit(color=color)
+                    #,name="NEW_NAME" to rename
                     printLog("info","Changed role color.")
                 else:
                     printLog("error","Couldn't find bot role.")
