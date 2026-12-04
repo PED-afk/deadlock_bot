@@ -65,7 +65,7 @@ class MyBot(commands.Bot):
         if Path(fullPath).is_file():
             while True:
                 try:
-                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt"),"r") as f:
+                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"r") as f:
                         if f.readline().strip()=="1":
                             printLog("warning",f"Child '{name}' was already stopped.")
                             break
