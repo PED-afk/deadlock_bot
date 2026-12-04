@@ -30,6 +30,8 @@ class Power(commands.Cog):
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("0")
                     f.write("h") #halt
+                printLog("debug","Stoping children.")
+                stopActiveChildren(self.bot)
                 await self.bot.close()
         else:
             me=await self.bot.fetch_user(ME)
@@ -49,6 +51,8 @@ class Power(commands.Cog):
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("0")
                     f.write("r") #reboot
+                printLog("debug","Stoping children.")
+                stopActiveChildren(self.bot)
                 await self.bot.close()
         else:
             me=await self.bot.fetch_user(ME)
