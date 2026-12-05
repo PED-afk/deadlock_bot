@@ -82,7 +82,7 @@ class MyBot(commands.Bot):
                     self.childIdCounts[name]-=1
                     break
                 except Exception as e:
-                    printLog("warning",f"Exception when stoping child: {e}")
+                    printLog("warning",f"Exception when stoping child: {type(e).__name__}")
             return
         printLog("warning",f"No child with name '{name+str(self.childIdCounts[name]-1)}' is running.")
     

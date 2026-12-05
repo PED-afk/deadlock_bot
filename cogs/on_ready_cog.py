@@ -55,9 +55,12 @@ class Ready(commands.Cog):
                 if pfp_files:
                     pfp_path=random.choice(pfp_files)
                     printLog("info",f"Chosen PFP: `{pfp_path}`.")
-                    with pfp_path.open("rb") as f:
-                        await self.bot.user.edit(avatar=f.read())
-                    printLog("info",f"Changed PFP to `{pfp_path.name}`.")
+                    try:
+                        with pfp_path.open("rb") as f:
+                            await self.bot.user.edit(avatar=f.read())
+                        printLog("info",f"Changed PFP to `{pfp_path.name}`.")
+                    except Exception as e:
+                        printLog("error",f"Exception {type(e).__name__} when changing profile picture.")
                     
                     #change name(role) color accordingly
                     botRole=guild.get_role(ROLES.BOT_ROLE_NOT_AUTO_CREATED)
@@ -71,9 +74,11 @@ class Ready(commands.Cog):
                             rgb=[200,0,200]
                         color=discord.Color.from_rgb(*rgb)
                         printLog("debug","Changing role color.")
-                        await botRole.edit(color=color)
-                        #,name="NEW_NAME" to rename
-                        printLog("info","Changed role color.")
+                        try:
+                            await botRole.edit(color=color)
+                            printLog("info","Changed role color.")
+                        except Exception as e:
+                            printLog("error",f"Exception {type(e).__name__} when changing role color.")
                     else:
                         printLog("error","Couldn't find bot role.")
                 else:

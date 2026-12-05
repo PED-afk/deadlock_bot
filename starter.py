@@ -22,11 +22,11 @@ print(module.test())"""
 setupFolders()
 
 
-process = None
+process=None
 shouldrestart=1
 fromrestart=0
-BASE = Path(__file__).parent
-bot_file = BASE / "discord_deadlock_bot.py"
+BASE=Path(__file__).parent
+bot_file=BASE / "discord_deadlock_bot.py"
 
 
 raspberry_update_name="deadlock_bot_update"

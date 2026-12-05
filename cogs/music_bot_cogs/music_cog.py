@@ -66,7 +66,7 @@ class Music(commands.Cog):
             printLog("sub_debug", f"Started playback: {path}")
             await finished.wait()
         except Exception as e:
-            printLog("sub_error",f"Could not play {path}: {e!r}")
+            printLog("sub_error",f"Could not play {path}: {type(e).__name__}{e!r}")
             raise
         finally:
             if source is not None:
@@ -208,7 +208,7 @@ class Music(commands.Cog):
             await ctx.send(f"Now playing: **{title}**")
 
         except Exception as e:
-            await ctx.send(f"Could not play audio: {e}")
+            await ctx.send(f"Could not play audio: {type(e).__name__}")
 
 
 
