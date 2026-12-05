@@ -44,10 +44,12 @@ pauseStart=4
 pauseEnd=12
 
 def install_requirements():
-    printLog("info","Installing requirements...")
+    printLog("info","Installing and updating requirements...")
     req_file = BASE / "requirements.txt"
     if req_file.exists():
-        subprocess.run([sys.executable, "-m", "pip", "install", "-r", str(req_file)],capture_output=True)
+        subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "-r", str(req_file)],capture_output=True)
+    else:
+        printLog("warning","requirements file does not exist. This should never happen.")
     printLog("info","Installed requirements!")
 
 def enable_ssh():
