@@ -56,9 +56,9 @@ class MyBot(commands.Bot):
             subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
             self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
             self.childIdCounts[name]+=1
-            printLog("debug",f"Started child {name}.")
+            printLog("debug",f"Started child {name+str(self.childIdCounts[name]-1)}.")
         else:
-            printLog("warning",f"Child bot named '{name}' was not found.",depth=3)
+            printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name]-1)}' was not found.")
         
     def stop_other(self,name:str):
         printLog("debug",f"Stopping child: '{name}'")
@@ -68,11 +68,11 @@ class MyBot(commands.Bot):
                 try:
                     with open(fullPath,"r") as f:
                         if f.readline().strip()=="1":
-                            printLog("warning",f"Child '{name}' was already stopped.")
+                            printLog("warning",f"Child '{name+str(self.childIdCounts[name]-1)}' was already stopped.")
                             break
                     with open(fullPath,"w") as f:
                         f.write('1')
-                        printLog("debug",f"Stoped child {name}.")
+                        printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
                         self.childIdCounts[name]-=1
                         if self.childIdCounts[name]<0:
                             self.childIdCounts[name]=0
@@ -80,7 +80,7 @@ class MyBot(commands.Bot):
                 except Exception as e:
                     printLog("warning",f"Exception when stoping child: {e}")
             return
-        printLog("warning",f"No child with name '{name}' is running.")
+        printLog("warning",f"No child with name '{name+str(self.childIdCounts[name]-1)}' is running.")
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
