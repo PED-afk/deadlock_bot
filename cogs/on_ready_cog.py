@@ -78,6 +78,7 @@ class Ready(commands.Cog):
                         printLog("error","Couldn't find bot role.")
                 else:
                     printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
+                printLog("debug","PFP update done.")
             
             changeTask=asyncio.create_task(changePFP())
 
@@ -156,6 +157,8 @@ class Ready(commands.Cog):
             message=await channel.fetch_message(RULES_MESSAGE_ID)
             await message.edit(content=RULES_MESSAGE)
             printLog("debug","Rules updated.")
+            printLog("debug","Message updates done.")
+        
         editMesTask=asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
