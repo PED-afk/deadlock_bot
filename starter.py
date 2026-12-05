@@ -47,7 +47,9 @@ def install_requirements():
     printLog("info","Installing and updating requirements...")
     req_file = BASE / "requirements.txt"
     if req_file.exists():
-        subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "-r", str(req_file)],capture_output=True)
+        result=subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "-r", str(req_file)],capture_output=True,text=True)
+        printLog("info",result.stdout)
+        printLog("info",result.stderr)
     else:
         printLog("warning","requirements file does not exist. This should never happen.")
     printLog("info","Installed requirements!")
