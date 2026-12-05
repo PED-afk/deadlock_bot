@@ -10,9 +10,7 @@ python-dateutil
 davey
 pydub
 numpy
-
 yt_dlp
-
 Pillow
-
 cmudict
+psutil
