@@ -54,23 +54,23 @@ class MyBot(commands.Bot):
             with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"w") as f:
                 f.write('0')
             subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
-            self.childIdCounts[name]+=1
             self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
+            self.childIdCounts[name]+=1
             printLog("debug",f"Started child {name}.")
         else:
             printLog("warning",f"Child bot named '{name}' was not found.",depth=3)
         
     def stop_other(self,name:str):
         printLog("debug",f"Stopping child: '{name}'")
-        fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt")
+        fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name]-1)+".txt")
         if Path(fullPath).is_file():
             while True:
                 try:
-                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"r") as f:
+                    with open(fullPath,"r") as f:
                         if f.readline().strip()=="1":
                             printLog("warning",f"Child '{name}' was already stopped.")
                             break
-                    with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"w") as f:
+                    with open(fullPath,"w") as f:
                         f.write('1')
                         printLog("debug",f"Stoped child {name}.")
                         self.childIdCounts[name]-=1
