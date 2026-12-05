@@ -79,7 +79,7 @@ class Ready(commands.Cog):
                 else:
                     printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
             
-            asyncio.create_task(changePFP())
+            changeTask=asyncio.create_task(changePFP())
 
 
         printLog("info",f"Bot connected as {self.bot.user}")
@@ -156,7 +156,7 @@ class Ready(commands.Cog):
             message=await channel.fetch_message(RULES_MESSAGE_ID)
             await message.edit(content=RULES_MESSAGE)
             printLog("debug","Rules updated.")
-        asyncio.create_task(editBotMessages())
+        editMesTask=asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
         """channel=self.bot.get_channel(1524176375903420466)
@@ -208,7 +208,7 @@ class Ready(commands.Cog):
         printLog("debug","Started children.")
 
 
-
+        await asyncio.gather(changeTask, editMesTask)
             
         #this is last in on_ready()
         printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
