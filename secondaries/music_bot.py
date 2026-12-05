@@ -59,7 +59,7 @@ async def on_message(message):
 @tasks.loop(seconds=1)
 async def tick():
     name=BotPaths.CHILDREN_BOT_PATHS.MUSIC
-    printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
+    #printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
     with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(bot.id)+".txt"),"r") as f:
         if f.readline().strip()=='1':
             printLog("sub_info","Sub stop request recieved. Stopping!")
