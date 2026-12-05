@@ -63,7 +63,7 @@ class MyBot(commands.Bot):
             printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name])}' was not found.")
         
     def stop_other(self,name:str):
-        printLog("debug",f"Stopping child: '{name}'")
+        printLog("debug",f"Stopping child: '{name+str(self.childIdCounts[name]-1)}'")
         fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name]-1)+".txt")
         if Path(fullPath).is_file():
             while True:
