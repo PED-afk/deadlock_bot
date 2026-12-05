@@ -197,13 +197,21 @@ class MyBot(commands.Bot):
         except:
             self.organizedMessageLastMention=None
 
+        self.childExists=[]
+
+        #assume everyone is active
+        self.childIdCounts={
+            BotPaths.CHILDREN_BOT_PATHS.MUSIC:3
+        }
+        #stop everyone
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+
+        #remove assumption
         self.childIdCounts={
             BotPaths.CHILDREN_BOT_PATHS.MUSIC:0
-        }
-        self.childExists=[]
-        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)        
+        }       
         
         #don't worry about these
         

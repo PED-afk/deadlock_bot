@@ -90,21 +90,6 @@ class Ready(commands.Cog):
         await self.bot.tree.sync(guild=guild)
         printLog("debug","Synced tree.")
 
-        if self.bot.opSys: #skip these running on windows (same as before)
-            face=chooseFaceFromCategory("big_eyes")
-            hotboot_data=0
-            with open(BotPaths.hotboot_file,"r") as f:
-                hotboot_data=int(f.readline().strip())
-            
-            channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-            if channel:
-                if hotboot_data==0:
-                    await channel.send(BOT_MESSAGES.MAIN["COLD"]+face)
-                else:
-                    await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
-            await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
-
-
         #print debug about updates
         #something is broken here
         #nothing seems to be sent
@@ -212,6 +197,24 @@ class Ready(commands.Cog):
 
 
         await asyncio.gather(changeTask, editMesTask)
+
+
+        if self.bot.opSys: #skip these running on windows (same as before)
+            face=chooseFaceFromCategory("big_eyes")
+            hotboot_data=0
+            with open(BotPaths.hotboot_file,"r") as f:
+                hotboot_data=int(f.readline().strip())
+            
+            channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
+            if channel:
+                if hotboot_data==0:
+                    await channel.send(BOT_MESSAGES.MAIN["COLD"]+face)
+                else:
+                    await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
+            await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
+
+
+
             
         #this is last in on_ready()
         printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
