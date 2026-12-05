@@ -29,7 +29,7 @@ class Power(commands.Cog):
                 await ctx.reply("Shuting down.\nGood night!\nᴗ˳ᴗ",delete_after=10)
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("0")
-                    f.write("h") #halt
+                    f.write("\nh") #halt
                 printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
@@ -50,7 +50,7 @@ class Power(commands.Cog):
                 await ctx.reply(message,delete_after=10)
                 with open(BotPaths.restart_file,"w") as f:
                     f.write("0")
-                    f.write("r") #reboot
+                    f.write("\nr") #reboot
                 printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
