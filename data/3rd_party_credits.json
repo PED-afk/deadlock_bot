@@ -1,4 +1,6 @@
 {
-  "Bot profile pictures":{"[`@thecrunchywater` on (Instagram) Threads.](<https://www.threads.com/@thecrunchywater>)":""},
-  "Server profile picture":{"credit":"<@797174079169495090>","note":"This user is not an artist just a hobbyist."}
+  "Main (only) bot developer":{"Creator":"<@616710497378631709>","NOTE":"Makes questionable programming decisions."},
+  "Other people who worked on the bot":{"<@189338818418180096>":"Helped set up the github and the raspberry pi5. Helped look for suitable API for Deadlock. Added some code with questionable origin.","<@263004627325157377>":"Helped debug the bot and look for suitable API for Deadlock","<@674177700545560606>":"Helped work on the \"new player help\" function (scrapped).","<@302022540539461643>":"Added bot faces."},
+  "Bot (Operator Rem) profile pictures":{"Artist":"[`@thecrunchywater` on (Instagram) Threads.](<https://www.threads.com/@thecrunchywater>)"},
+  "Server ~~and Remling~~ profile pictures":{"Artist":"<@797174079169495090>","NOTE":"This user is not an artist just a hobbyist."}
 }
