@@ -48,6 +48,7 @@ async def on_ready():
     printLog("sub_debug",name)
     if guild:
         await guild.me.edit(nick=name)
+    tick.start()
 
 @bot.event
 async def on_message(message):
