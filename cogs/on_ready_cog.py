@@ -50,33 +50,36 @@ class Ready(commands.Cog):
             if guild:
                 await guild.me.edit(nick=name)
 
-            pfp_files=list(BotPaths.pfp_folder.glob("*.jpg"))
-            if pfp_files:
-                pfp_path=random.choice(pfp_files)
-                printLog("info",f"Chosen PFP: `{pfp_path}`.")
-                with pfp_path.open("rb") as f:
-                    await self.bot.user.edit(avatar=f.read())
-                printLog("info",f"Changed PFP to `{pfp_path.name}`.")
-                
-                #change name(role) color accordingly
-                botRole=guild.get_role(ROLES.BOT_ROLE_NOT_AUTO_CREATED)
-                if botRole is not None:
-                    find=pfp_path.name.lower()
-                    rgb=next((self.bot.characters[i]["color"] for i in self.bot.characters if i.lower().removeprefix("the ").split(" ")[0] in find),None)
-                    printLog("debug","rgb variable assigned.")
-                    if rgb is None:
-                        printLog("error",f"Couldn't find color to match profile picture {pfp_path.name}.")
-                        await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
-                        rgb=[200,0,200]
-                    color=discord.Color.from_rgb(*rgb)
-                    printLog("debug","Changing role color.")
-                    await botRole.edit(color=color)
-                    #,name="NEW_NAME" to rename
-                    printLog("info","Changed role color.")
+            async def changePFP():
+                pfp_files=list(BotPaths.pfp_folder.glob("*.jpg"))
+                if pfp_files:
+                    pfp_path=random.choice(pfp_files)
+                    printLog("info",f"Chosen PFP: `{pfp_path}`.")
+                    with pfp_path.open("rb") as f:
+                        await self.bot.user.edit(avatar=f.read())
+                    printLog("info",f"Changed PFP to `{pfp_path.name}`.")
+                    
+                    #change name(role) color accordingly
+                    botRole=guild.get_role(ROLES.BOT_ROLE_NOT_AUTO_CREATED)
+                    if botRole is not None:
+                        find=pfp_path.name.lower()
+                        rgb=next((self.bot.characters[i]["color"] for i in self.bot.characters if i.lower().removeprefix("the ").split(" ")[0] in find),None)
+                        printLog("debug","rgb variable assigned.")
+                        if rgb is None:
+                            printLog("error",f"Couldn't find color to match profile picture {pfp_path.name}.")
+                            await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
+                            rgb=[200,0,200]
+                        color=discord.Color.from_rgb(*rgb)
+                        printLog("debug","Changing role color.")
+                        await botRole.edit(color=color)
+                        #,name="NEW_NAME" to rename
+                        printLog("info","Changed role color.")
+                    else:
+                        printLog("error","Couldn't find bot role.")
                 else:
-                    printLog("error","Couldn't find bot role.")
-            else:
-                printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
+                    printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
+            
+            asyncio.create_task(changePFP())
 
 
         printLog("info",f"Bot connected as {self.bot.user}")
@@ -110,49 +113,50 @@ class Ready(commands.Cog):
             await printLogToDc(self.bot,"info",tempData[0])
         """
 
+        async def editBotMessages():
+            #edit bot created messages
+            printLog("debug","Updating bot messages.")
+            channel=self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID)
+            message=await channel.fetch_message(COLOR_CHOOSER_MESSAGE_ID)
+            await message.edit(content=COLOR_CHOOSER_MESSAGE_CONTENT)
+            for i in COLORED_ROLES:
+                await message.add_reaction(COLORED_ROLES[i]["emoji"])
+            printLog("debug","Colors updated.")
 
-        #edit bot created messages
-        printLog("debug","Updating bot messages.")
-        channel=self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID)
-        message=await channel.fetch_message(COLOR_CHOOSER_MESSAGE_ID)
-        await message.edit(content=COLOR_CHOOSER_MESSAGE_CONTENT)
-        for i in COLORED_ROLES:
-            await message.add_reaction(COLORED_ROLES[i]["emoji"])
-        printLog("debug","Colors updated.")
+            message=await channel.fetch_message(IAM_MESSAGE_ID)
+            await message.edit(content=IAM_MESSAGE_CONTENT)
+            for i in WHO_AM_I_ROLES:
+                await message.add_reaction(WHO_AM_I_ROLES[i]["emoji"])
+            printLog("debug","WhoamI updated.")
 
-        message=await channel.fetch_message(IAM_MESSAGE_ID)
-        await message.edit(content=IAM_MESSAGE_CONTENT)
-        for i in WHO_AM_I_ROLES:
-            await message.add_reaction(WHO_AM_I_ROLES[i]["emoji"])
-        printLog("debug","WhoamI updated.")
+            message=await channel.fetch_message(WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID)
+            await message.edit(content=WARNING_MESSAGE_IN_NAMETAG_CHANNEL.replace("@",self.bot.user.mention).replace(" #",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention))
+            printLog("debug","Warning updated.")
 
-        message=await channel.fetch_message(WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID)
-        await message.edit(content=WARNING_MESSAGE_IN_NAMETAG_CHANNEL.replace("@",self.bot.user.mention).replace(" #",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention))
-        printLog("debug","Warning updated.")
-
-        channel=self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID)
-        message=await channel.fetch_message(FLOOR_PLAN_MESSAGE_ID)
-        cont=FLOOR_PLAN_MESSAGE.replace("#13#",self.bot.get_channel(CHANNEL_IDS.STAT_TRACKER_CHANNEL_ID).mention)
-        cont=cont.replace("#12#",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention)
-        cont=cont.replace("#11#",self.bot.get_channel(CHANNEL_IDS.SUGGESTIONS_CHANNEL_ID).mention)
-        cont=cont.replace("#10#",self.bot.get_channel(CHANNEL_IDS.PROJECT_SHARE).mention)
-        cont=cont.replace("#9#",self.bot.get_channel(CHANNEL_IDS.PROJECTOR_ID).mention)
-        cont=cont.replace("#8#",self.bot.get_channel(CHANNEL_IDS.SEMINAR_ROOM_ID).mention)
-        cont=cont.replace("#7#",self.bot.get_channel(CHANNEL_IDS.CURIOSITY_ID).mention)
-        cont=cont.replace("#6#",self.bot.get_channel(CHANNEL_IDS.LOBBY_CODES_ID).mention)
-        cont=cont.replace("#5#",self.bot.get_channel(CHANNEL_IDS.LOUNGE_CHANNEL_ID).mention)
-        cont=cont.replace("#4#",self.bot.get_channel(CHANNEL_IDS.PA_ID).mention)
-        cont=cont.replace("#3#",self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID).mention)
-        cont=cont.replace("#2#",self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID).mention)
-        cont=cont.replace("#1#",self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID).mention)
-        cont=cont.replace("#0#",self.bot.get_channel(CHANNEL_IDS.JUST_ZIPLINE_ID).mention)
-        await message.edit(content=cont)
-        printLog("debug","Floorplan updated.")
-        
-        channel=self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID)
-        message=await channel.fetch_message(RULES_MESSAGE_ID)
-        await message.edit(content=RULES_MESSAGE)
-        printLog("debug","Rules updated.")
+            channel=self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID)
+            message=await channel.fetch_message(FLOOR_PLAN_MESSAGE_ID)
+            cont=FLOOR_PLAN_MESSAGE.replace("#13#",self.bot.get_channel(CHANNEL_IDS.STAT_TRACKER_CHANNEL_ID).mention)
+            cont=cont.replace("#12#",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention)
+            cont=cont.replace("#11#",self.bot.get_channel(CHANNEL_IDS.SUGGESTIONS_CHANNEL_ID).mention)
+            cont=cont.replace("#10#",self.bot.get_channel(CHANNEL_IDS.PROJECT_SHARE).mention)
+            cont=cont.replace("#9#",self.bot.get_channel(CHANNEL_IDS.PROJECTOR_ID).mention)
+            cont=cont.replace("#8#",self.bot.get_channel(CHANNEL_IDS.SEMINAR_ROOM_ID).mention)
+            cont=cont.replace("#7#",self.bot.get_channel(CHANNEL_IDS.CURIOSITY_ID).mention)
+            cont=cont.replace("#6#",self.bot.get_channel(CHANNEL_IDS.LOBBY_CODES_ID).mention)
+            cont=cont.replace("#5#",self.bot.get_channel(CHANNEL_IDS.LOUNGE_CHANNEL_ID).mention)
+            cont=cont.replace("#4#",self.bot.get_channel(CHANNEL_IDS.PA_ID).mention)
+            cont=cont.replace("#3#",self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID).mention)
+            cont=cont.replace("#2#",self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID).mention)
+            cont=cont.replace("#1#",self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID).mention)
+            cont=cont.replace("#0#",self.bot.get_channel(CHANNEL_IDS.JUST_ZIPLINE_ID).mention)
+            await message.edit(content=cont)
+            printLog("debug","Floorplan updated.")
+            
+            channel=self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID)
+            message=await channel.fetch_message(RULES_MESSAGE_ID)
+            await message.edit(content=RULES_MESSAGE)
+            printLog("debug","Rules updated.")
+        asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
         """channel=self.bot.get_channel(1524176375903420466)
