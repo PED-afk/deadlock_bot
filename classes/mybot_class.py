@@ -48,17 +48,19 @@ class MyBot(commands.Bot):
         await self.load_extension("external_cogs.debug_cog")
     
     def start_other(self,name:str):
-        "name is just the name of the bot file without extention.\nThe path will be constructred in this function"
+        """
+        name is just the name of the bot file without extention.\nThe path will be constructred in this function
+        """
         fullPath=BotPaths.CHILDREN_BOT_PATHS.CHILD_BASE / (name+".py")
         if Path(fullPath).is_file():
             with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"),"w") as f:
                 f.write('0')
             subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
             self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
+            printLog("debug",f"Started child {name+str(self.childIdCounts[name])}.")
             self.childIdCounts[name]+=1
-            printLog("debug",f"Started child {name+str(self.childIdCounts[name]-1)}.")
         else:
-            printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name]-1)}' was not found.")
+            printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name])}' was not found.")
         
     def stop_other(self,name:str):
         printLog("debug",f"Stopping child: '{name}'")
