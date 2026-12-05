@@ -75,10 +75,10 @@ class MyBot(commands.Bot):
                     with open(fullPath,"w") as f:
                         f.write('1')
                         printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
-                        self.childIdCounts[name]-=1
                         if self.childIdCounts[name]<0:
                             self.childIdCounts[name]=0
                         break
+                    self.childIdCounts[name]-=1
                 except Exception as e:
                     printLog("warning",f"Exception when stoping child: {e}")
             return
@@ -201,11 +201,10 @@ class MyBot(commands.Bot):
 
         self.childExists=[]
 
-        #assume everyone is active
+        #assume everyone is active and stop them
         self.childIdCounts={
             BotPaths.CHILDREN_BOT_PATHS.MUSIC:3
         }
-        #stop everyone
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
         self.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
@@ -214,6 +213,9 @@ class MyBot(commands.Bot):
         self.childIdCounts={
             BotPaths.CHILDREN_BOT_PATHS.MUSIC:0
         }       
+
+
+
         
         #don't worry about these
         
