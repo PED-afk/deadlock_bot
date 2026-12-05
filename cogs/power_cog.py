@@ -70,10 +70,10 @@ class Power(commands.Cog):
     @commands.command()
     async def update(self,ctx,versionNumWasUpdated:str=None):
         if versionNumWasUpdated==None:
-            await ctx.reply("Aren't you forgetting something?\n\n-# Did you update the version number?\n-# Use `!update yes` if you did."+chooseFaceFromCategory(Faces.wink))
+            await ctx.reply("-# Did you update the version number?")
         else:
             printLog("debug","Starting restart from update.")
-            await self.restartFunc(ctx,"save",1)
+        await self.restartFunc(ctx,"save",1)
 
     async def restartFunc(self,ctx,save:str="save",tryUpdate:int=0):
         if await canUseCommand(ctx,2):
