@@ -68,17 +68,19 @@ class MyBot(commands.Bot):
         if Path(fullPath).is_file():
             while True:
                 try:
+                    skip=False
                     with open(fullPath,"r") as f:
                         if f.readline().strip()=="1":
                             printLog("warning",f"Child '{name+str(self.childIdCounts[name]-1)}' was already stopped.")
-                            break
-                    with open(fullPath,"w") as f:
-                        f.write('1')
-                        printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
-                        if self.childIdCounts[name]<0:
-                            self.childIdCounts[name]=0
-                        break
+                            skip=True
+                    if not skip:
+                        with open(fullPath,"w") as f:
+                            f.write('1')
+                            printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
+                            if self.childIdCounts[name]<0:
+                                self.childIdCounts[name]=0
                     self.childIdCounts[name]-=1
+                    break
                 except Exception as e:
                     printLog("warning",f"Exception when stoping child: {e}")
             return
