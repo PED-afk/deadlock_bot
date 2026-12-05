@@ -61,6 +61,7 @@ class MyBot(commands.Bot):
             printLog("warning",f"Child bot named '{name}' was not found.",depth=3)
         
     def stop_other(self,name:str):
+        printLog("debug",f"Stopping child: '{name}'")
         fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+".txt")
         if Path(fullPath).is_file():
             while True:
@@ -77,7 +78,7 @@ class MyBot(commands.Bot):
                             self.childIdCounts[name]=0
                         break
                 except Exception as e:
-                    pass
+                    printLog("warning",f"Exception when stoping child: {e}")
             return
         printLog("warning",f"No child with name '{name}' is running.")
     
