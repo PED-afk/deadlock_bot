@@ -15,6 +15,7 @@ from debug import printLog
 def save_json(path:str,data:dict):
     with open(path,"w", encoding="utf-8") as f:
         return json.dump(data,f,indent=4,ensure_ascii=False)
+    printLog("debug",f"Saved json: {path}")
     
 def load_json(filePath:str):
     with open(filePath,"r", encoding="utf-8") as f:
@@ -25,6 +26,7 @@ def deep_save_json(name:str,data:dict):
     data_dir.mkdir(parents=True, exist_ok=True)
     file_path = data_dir / name
     file_path.write_text(json.dumps(data), encoding="utf-8")
+    printLog("debug",f"Deep saved json: {name}")
 
 def deep_load_json(fileName:str):
     data_dir = Path(user_data_dir(APP_NAME))
@@ -85,6 +87,7 @@ def deep_save_txt(name:str,data:str,appName:str=""):
     data_dir.mkdir(parents=True, exist_ok=True)
     file_path = data_dir / name
     file_path.write_text(data, encoding="utf-8")
+    printLog("debug",f"Deep saved txt: {name}")
 
     
 
