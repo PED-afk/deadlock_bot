@@ -193,18 +193,18 @@ class Ready(commands.Cog):
                 a+=s+"\n"
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
             #exit()
-        
-        printLog("debug","Starting children.")
-        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-        printLog("debug","Started children.")
-
-
-        await asyncio.gather(changeTask, editMesTask)
 
 
         if self.bot.opSys: #skip these running on windows (same as before)
+            await asyncio.gather(changeTask, editMesTask)
+
+            printLog("debug","Starting children.")
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            printLog("debug","Started children.")
+
+
             face=chooseFaceFromCategory("big_eyes")
             hotboot_data=0
             with open(BotPaths.hotboot_file,"r") as f:
@@ -217,6 +217,8 @@ class Ready(commands.Cog):
                 else:
                     await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
             await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
+        else:
+            await asyncio.gather(editMesTask)
 
 
 
