@@ -3,10 +3,12 @@ from constants import BASE
 from pathlib import Path
 
 class BotPaths():
-    hotboot_file = BASE / "com_files" / "hotBoot.txt"
-    restart_file = BASE / "com_files" / "restart.txt"
+    #hotboot_file = BASE / "com_files" / "hotBoot.txt"
+    #restart_file = BASE / "com_files" / "restart.txt"
+    #lookForUpdates=BASE / "com_files" / "update.txt"
+    flagsFile="flags.json"
+    
     update_check_file= BASE / "com_files" / "update_check.txt"
-    lookForUpdates=BASE / "com_files" / "update.txt"
 
     
     user_data_file = "user_data.json"

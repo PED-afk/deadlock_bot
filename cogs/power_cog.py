@@ -4,8 +4,8 @@ from discord.ext import commands, tasks
 import asyncio
 
 from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand, stopActiveChildren
-from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt
-from constants import ME
+from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt, deep_load_json
+from constants import ME, BOT_FLAGS
 from debug import printLog
 
 from classes.file_paths import BotPaths
@@ -27,9 +27,13 @@ class Power(commands.Cog):
                     await ctx.guild.voice_client.disconnect()
                 self.bot.saveAll()
                 await ctx.reply("Shuting down.\nGood night!\nᴗ˳ᴗ",delete_after=10)
-                with open(BotPaths.restart_file,"w") as f:
-                    f.write("0")
-                    f.write("\nh") #halt
+                #with open(BotPaths.restart_file,"w") as f:
+                    #f.write("0")
+                    #f.write("\nh") #halt
+                flags=deep_load_json(BotPaths.flagsFile)
+                flags[BOT_FLAGS.RESTART]=0
+                flags[BOT_FLAGS.RESTARTTYPE]="h"
+                deep_save_json(BotPaths.flagsFile,flags)
                 printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
@@ -48,9 +52,13 @@ class Power(commands.Cog):
                 self.bot.saveAll()
                 message="Rebooting.\nOoh new shoes!\n"+chooseFaceFromCategory(Faces.excited)
                 await ctx.reply(message,delete_after=10)
-                with open(BotPaths.restart_file,"w") as f:
-                    f.write("0")
-                    f.write("\nr") #reboot
+                #with open(BotPaths.restart_file,"w") as f:
+                    #f.write("0")
+                    #f.write("\nr") #reboot
+                flags=deep_load_json(BotPaths.flagsFile)
+                flags[BOT_FLAGS.RESTART]=0
+                flags[BOT_FLAGS.RESTARTTYPE]="r"
+                deep_save_json(BotPaths.flagsFile,flags)
                 printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
@@ -78,8 +86,11 @@ class Power(commands.Cog):
     async def restartFunc(self,ctx,save:str="save",tryUpdate:int=0):
         if await canUseCommand(ctx,2):
             printLog("debug","Writing if we should update.")
-            with open(BotPaths.lookForUpdates,"w") as f:
-                f.write(str(tryUpdate))
+            #with open(BotPaths.lookForUpdates,"w") as f:
+                #f.write(str(tryUpdate))
+            flags=deep_load_json(BotPaths.flagsFile)
+            flags[BOT_FLAGS.LOOKFORUPDATES]=tryUpdate
+            deep_save_json(BotPaths.flagsFile,flags)
             
             if activeTimerExists(self.bot):
                 await ctx.reply("Sorry, I can't restart now, there is at least 1 active timer.")
@@ -90,8 +101,11 @@ class Power(commands.Cog):
                     await ctx.guild.voice_client.disconnect()
                 if save=="save":
                     self.bot.saveAll()
-                with open(BotPaths.restart_file,"w") as f:
-                    f.write("1")
+                #with open(BotPaths.restart_file,"w") as f:
+                    #f.write("1")
+                flags=deep_load_json(BotPaths.flagsFile)
+                flags[BOT_FLAGS.RESTART]=1
+                deep_save_json(BotPaths.flagsFile,flags)
                 await ctx.reply("Shuting down.\nBe right back!\n"+chooseFaceFromCategory("blush_happy")+("\n-# Warning! I will not look for updates from any source! (use `!update`)" if tryUpdate!=1 else ""),delete_after=20)
                 printLog("debug","Closing bot.")
                 await self.bot.close()
@@ -107,8 +121,11 @@ class Power(commands.Cog):
                 if save=="save":
                     self.bot.saveAll()
                 
-                with open(BotPaths.restart_file,"w") as f:
-                    f.write("2")
+                #with open(BotPaths.restart_file,"w") as f:
+                    #f.write("2")
+                flags=deep_load_json(BotPaths.flagsFile)
+                flags[BOT_FLAGS.RESTART]=2
+                deep_save_json(BotPaths.flagsFile,flags)
                 with open(BotPaths.pause_file,"r") as f:
                     pauseStart=f.readline().strip()
                     pauseEnd=f.readline().strip()

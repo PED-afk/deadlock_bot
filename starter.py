@@ -11,7 +11,9 @@ from pathlib import Path
 
 from debug import setupFolders, writeLog, printLog, clean, readback
 from classes.file_paths import BotPaths
-from constants import SECOND_BASE
+from constants import SECOND_BASE, BOT_FLAGS
+
+from data_manage import deep_save_json, deep_load_json
 
 import importlib.util
 """spec = importlib.util.spec_from_file_location("second", SECOND_BASE / "second_main.py")
@@ -30,7 +32,7 @@ bot_file=BASE / "discord_deadlock_bot.py"
 
 
 raspberry_update_name="deadlock_bot_update"
-
+"""
 with open(BotPaths.restart_file,"w") as f:
     f.write("1")
 
@@ -39,6 +41,16 @@ with open(BotPaths.lookForUpdates,"w") as f:
 
 with open(BotPaths.update_check_file,"w") as f:
     f.write("")
+"""
+
+flags=deep_load_json(BotPaths.flagsFile)
+flags[BOT_FLAGS.RESTART]=1
+flags[BOT_FLAGS.RESTARTTYPE]="h"
+flags[BOT_FLAGS.LOOKFORUPDATES]=1
+#flags[BOT_FLAGS.UPDATECHECK]=""
+deep_save_json(BotPaths.flagsFile,flags)
+
+
 
 pauseStart=4
 pauseEnd=12
@@ -64,6 +76,7 @@ def enable_ssh():
         printLog("info", "SSH is already enabled and running.")
         with open(BotPaths.update_check_file, "a") as f:
             f.write("\nSSH was already enabled and running.")
+        
         return
 
     subprocess.run(["sudo", "systemctl", "enable", "--now", "ssh"],check=True)
@@ -174,9 +187,12 @@ while True:
         with open(BotPaths.pause_file,"r") as f:
             pauseStart=int(f.readline().strip())
             pauseEnd=int(f.readline().strip())
-        with open(BotPaths.restart_file,"r") as f:
-            shouldrestart=int(f.readline().strip())
-            shouldrestartType=f.readline().strip()
+        #with open(BotPaths.restart_file,"r") as f:
+            #shouldrestart=int(f.readline().strip())
+            #shouldrestartType=f.readline().strip()
+        flags=deep_load_json(BotPaths.flagsFile)
+        shouldrestart=flags[BOT_FLAGS.RESTART]
+        shouldrestartType=flags[BOT_FLAGS.RESTARTTYPE]
         if shouldrestart==2 and pauseStart<=datetime.now(ZoneInfo("Europe/Berlin")).hour<=pauseEnd:
             time.sleep(1*60) #1 minute
         else:
@@ -186,8 +202,11 @@ while True:
                 lindistr=None
             
             if shouldrestart:
-                with open(BotPaths.hotboot_file,"w") as f:
-                    f.write(str(fromrestart))
+                #with open(BotPaths.hotboot_file,"w") as f:
+                    #f.write(str(fromrestart))
+                flags=deep_load_json(BotPaths.flagsFile)
+                flags[BOT_FLAGS.HOTBOOT]=fromrestart
+                deep_save_json(BotPaths.flagsFile,flags)
                 
                 if lindistr==None:
                     #runs on windows
@@ -195,8 +214,10 @@ while True:
                 else:
                     #runs on linux
                     printLog("info","Running on Linux")
-                    with open(BotPaths.lookForUpdates,"r") as f:
-                        tryUpdate=int(f.readline().strip())
+                    #with open(BotPaths.lookForUpdates,"r") as f:
+                        #tryUpdate=int(f.readline().strip())
+                    tryUpdate=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.LOOKFORUPDATES]
+
                     if tryUpdate==1:
                         update()
                     install_requirements()

@@ -118,6 +118,14 @@ BOT_ID=1322673965633638511
 class MUSIC_BOT_IDS():
     M1=1577287820266049720
 
+class BOT_FLAGS():
+    HOTBOOT="hotBoot"
+    RESTART="restart"
+    RESTARTTYPE="restartType"
+    LOOKFORUPDATES="lookForUpdates"
+    #UPDATECHECK="updateCheck"
+
+
 WAIT_BEFORE_JOIN_CHECK=3
 
 

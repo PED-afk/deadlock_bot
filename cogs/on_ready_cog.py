@@ -7,13 +7,13 @@ from discord.ext import commands, tasks
 from debug import printLog, printLogToDc, writeLog
 from constants import CHANNEL_IDS
 from own_utils import chooseFaceFromCategory, cleanChannel
-from data_manage import load_txt
+from data_manage import load_txt, deep_save_json, deep_load_json
 from constants import ME
 from constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_IN_NAMETAG_CHANNEL
 from constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
 from constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
 from constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
-from constants import BOT_MESSAGES
+from constants import BOT_MESSAGES, BOT_FLAGS
 from classes.file_paths import BotPaths
 
 
@@ -207,8 +207,9 @@ class Ready(commands.Cog):
 
             face=chooseFaceFromCategory("big_eyes")
             hotboot_data=0
-            with open(BotPaths.hotboot_file,"r") as f:
-                hotboot_data=int(f.readline().strip())
+            #with open(BotPaths.hotboot_file,"r") as f:
+                #hotboot_data=int(f.readline().strip())
+            hotboot_data=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.HOTBOOT]
             
             channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
             if channel:
