@@ -47,8 +47,13 @@ class ChildStarter(commands.Cog):
         async def botInVoice(guild:discord.Guild, botId:int) -> bool:
             member=guild.get_member(botId)
             if member is None:
-                return False
-            return member.voice is not None
+                try:
+                    member=await guild.fetch_member(botId)
+                except discord.NotFound:
+                    return False
+                except discord.HTTPException:
+                    return False
+            return member.voice is not None and member.voice.channel is not None
 
         if self.guild==None:
             try:
