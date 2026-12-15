@@ -53,6 +53,7 @@ class ChildStarter(commands.Cog):
 
         #start new bot if prev is busy
         if botInVoice(self.guild,BOT_ID):
+            printLog("debug","Main in voice.")
             if not botInVoice(self.guild,MUSIC_BOT_IDS.M0):
                 printLog("debug","Starting 1st music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
