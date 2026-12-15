@@ -45,7 +45,7 @@ class ChildStarter(commands.Cog):
     @tasks.loop(seconds=1)
     async def tick(self):
         async def botInVoice(guild:discord.Guild, botId:int) -> bool:
-            member=await guild.fetch_member(botId)
+            member=guild.get_member(botId)
             if member is None:
                 return False
             return member.voice is not None and member.voice.channel is not None
