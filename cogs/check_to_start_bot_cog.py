@@ -17,10 +17,7 @@ class ChildStarter(commands.Cog):
         self.autoUpdate=True
 
     async def cog_load(self):
-        await self.bot.wait_until_ready()
-        self.guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
-        if self.guild is None:
-            self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
+        #await self.bot.wait_until_ready()
         self.tick.start()
 
     async def cog_unload(self):
@@ -48,11 +45,18 @@ class ChildStarter(commands.Cog):
     @tasks.loop(seconds=1)
     async def tick(self):
         def botInVoice(guild:discord.Guild, botId:int) -> bool:
-            member=guild.get_member(botId)
+            member=guild.fetch_member(botId)
             if member is None:
                 return False
             return member.voice is not None and member.voice.channel is not None
 
+        if self.guild==None:
+            try:
+                self.guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
+                if self.guild is None:
+                    self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
+            except Exception as e:
+                return
         if not self.autoUpdate:
             return
 
