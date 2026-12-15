@@ -37,7 +37,7 @@ class TickTick(commands.Cog):
     @tasks.loop(seconds=1)
     async def tick(self):
         if not self.bot.opSys:
-            if module.main({"b":self.bot,"d":"r"})["r"] and not self.Disable:
+            if module.main({"b":self.bot,"d":"r"})["r"] and not self.Disabled:
                 module.main({"b":self.bot,"d":"t"})
                 if self.bot.tsnskwii==-1:
                     ret=module.main({"s":self.bot.tsnskwii})

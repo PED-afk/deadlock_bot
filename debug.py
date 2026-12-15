@@ -136,6 +136,10 @@ async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,
     
     fromFunction = inspect.currentframe().f_back.f_code.co_name
     
+    channel=bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL)
+    if channel is None:
+        channel=await bot.fetch_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL)
+    
     if file!=None:
         try:
             sendFile=discord.File(file)
@@ -143,12 +147,12 @@ async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,
             oldFileExtention=oldFileName.split(".")[-1]
             if fileName!=None:
                 sendFile.filename=fileName+"."+oldFileExtention
-            await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
+            await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
         except Exception as e:
             printLog("error",e)
             await printLogToDc(bot,"error",e)
     else:
-        await bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL).send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")
+        await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")
 
 def readback(what:str="all",deleteAfter:bool=False)->str:
     """

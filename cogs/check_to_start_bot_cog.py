@@ -5,7 +5,7 @@ from discord.ext import commands, tasks
 
 from constants import MUSIC_BOT_IDS, FUNLOCK_SERVER_ID, BOT_ID
 from classes.file_paths import BotPaths
-from own_utils import canUseCommand
+from own_utils import canUseCommand, getUserById
 from debug import printLog, printLogToDc
 
 
@@ -44,8 +44,8 @@ class ChildStarter(commands.Cog):
     
     @tasks.loop(seconds=1)
     async def tick(self):
-        def botInVoice(guild:discord.Guild, botId:int) -> bool:
-            member=guild.fetch_member(botId)
+        async def botInVoice(guild:discord.Guild, botId:int) -> bool:
+            member=await guild.fetch_member(botId)
             if member is None:
                 return False
             return member.voice is not None and member.voice.channel is not None
@@ -62,32 +62,29 @@ class ChildStarter(commands.Cog):
             return
 
         #start new bot if prev is busy
-        if botInVoice(self.guild,BOT_ID):
-            printLog("debug","Main in voice.")
-            if not botInVoice(self.guild,MUSIC_BOT_IDS.M0):
+        if await botInVoice(self.guild,BOT_ID):
+            if not await botInVoice(self.guild,MUSIC_BOT_IDS.M0):
                 printLog("debug","Starting 1st music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][0]=1
-            if botInVoice(self.guild,MUSIC_BOT_IDS.M0) and not botInVoice(self.guild,MUSIC_BOT_IDS.M1):
+            if await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M1):
                 printLog("debug","Starting 2nd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][1]=1
-            if botInVoice(self.guild,MUSIC_BOT_IDS.M0) and botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not botInVoice(self.guild,MUSIC_BOT_IDS.M2):
+            if await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and await botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M2):
                 printLog("debug","Starting 3rd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][2]=1
-        else:
-            printLog("debug","Main not in voice.")
         
         if False:
             #stop them if not needed
-            if not botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not botInVoice(self.guild,MUSIC_BOT_IDS.M2) and self.running["M"][2]==1:
+            if not await botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M2) and self.running["M"][2]==1:
                 self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][2]=0
-            if not botInVoice(self.guild,MUSIC_BOT_IDS.M0) and not botInVoice(self.guild,MUSIC_BOT_IDS.M1) and self.running["M"][1]==1:
+            if not await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M1) and self.running["M"][1]==1:
                 self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][1]=0
-            if not botInVoice(self.guild,BOT_ID) and not botInVoice(self.guild,MUSIC_BOT_IDS.M0) and self.running["M"][0]==1:
+            if not await botInVoice(self.guild,BOT_ID) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and self.running["M"][0]==1:
                 self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][0]=0
 
