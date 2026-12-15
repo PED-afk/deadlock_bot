@@ -9,7 +9,7 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from constants import SpecialCharacters, BOT_MESSAGES
+from constants import BOT_MESSAGES
 from constants import WAIT_BEFORE_JOIN_CHECK
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths

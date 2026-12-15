@@ -25,14 +25,15 @@ class MyBot(commands.Bot):
         await self.load_extension("cogs.auto_for_custom_6v6_cog")
         await self.load_extension("cogs.debug_cog")
         await self.load_extension("cogs.funones_cog")
+        await self.load_extension("cogs.funpolice_cog")
         await self.load_extension("cogs.games_cog")
         await self.load_extension("cogs.hidden_cog")
         await self.load_extension("cogs.member_join_cog")
         await self.load_extension("cogs.moderator_cog")
         await self.load_extension("cogs.on_ready_cog")
         await self.load_extension("cogs.on_message_cog")
+        await self.load_extension("cogs.on_reaction_add_cog")
         await self.load_extension("cogs.power_cog")
-        await self.load_extension("cogs.reactions_cog")
         await self.load_extension("cogs.show_errors_cog")
         await self.load_extension("cogs.thread_cog")
         await self.load_extension("cogs.tick_cog")
@@ -140,6 +141,8 @@ class MyBot(commands.Bot):
         self.greetCD=GREET_CD
         self.degenTimer=int(float(deep_load_txt(BotPaths.degen_timer_file)))
         self.degenLeaderboard=deep_load_json(BotPaths.degen_leaderboard_file)
+
+        self.poorTasteLeaderboard=deep_load_json(BotPaths.poor_taste_leaderboard_file)
 
         self.brainSyncCounter=int(deep_load_txt(BotPaths.brain_sync_file,APP_NAME))
         if self.brainSyncCounter==-1:

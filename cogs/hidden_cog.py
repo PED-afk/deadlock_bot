@@ -9,7 +9,7 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand, format_duration, cleanChannel, getUserById
-from constants import CHANNEL_IDS
+from constants import CHANNEL_IDS, SPECIALCHARACTERS
 from user_bot_interaction import interact, getInteractValue, getGlobalInteractValue
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
@@ -248,8 +248,7 @@ class Hiddens(commands.Cog):
 
     @commands.command()
     async def reset_the_timer(self,ctx, mention:discord.Member=None):
-        guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
-        clever=guild.get_member(USER_CLEVER)
+        clever=await getUserById(self.bot,USER_CLEVER)
         extra=""
         if clever and clever.voice and clever.voice.channel and mention is None:
             extra=f"\n<@{USER_CLEVER}> was here. "+chooseFaceFromCategory(Faces.FaceBigCategory.clever)
@@ -284,7 +283,7 @@ class Hiddens(commands.Cog):
         allMsg=""
         if not real:
             user=await getUserById(self.bot,USER_CLEVER)
-            allMsg+="\n"+user.display_name+":\t∞"
+            allMsg+="\n"+user.display_name+":\t"+SPECIALCHARACTERS.INF
         for userId in dict(sorted(self.bot.degenLeaderboard.items(), key=lambda item: item[1], reverse=True)[:top]):
             userId=int(userId)
             user=await getUserById(self.bot,userId)

@@ -343,6 +343,11 @@ async def getUserById(bot:commands.Bot, user_id:int):
     """
     return await bot.fetch_user(user_id)
 
+async def userHasRoleById(user:discord.User,roleId:int):
+    if any(role.id==roleId for role in user.roles):
+        return True
+    return False
+
 async def removeRoleFromEveryone(bot:commands.Bot,roleID:int,guildID:int=FUNLOCK_SERVER_ID):
     guild=bot.get_guild(guildID)
     if guild is None:

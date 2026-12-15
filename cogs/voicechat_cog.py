@@ -10,7 +10,7 @@ import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand
 from constants import MAX_MESSAGE_LEN, MAX_PLAYLIST_PER_USER, MAX_PLAYLIST_PER_USER_HARD
-from constants import SpecialCharacters
+from constants import SPECIALCHARACTERS
 from constants import PLAYLIST_PAGE_LEN
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
@@ -97,7 +97,7 @@ class VoiceChat(commands.Cog):
                 await channel.connect()
                 if silently!=0:
                     return
-                message=await channel.send(SpecialCharacters.EMPTY)
+                message=await channel.send(SPECIALCHARACTERS.EMPTY)
                 ctx2=await self.bot.get_context(message)
                 await message.delete()
                 await ctx2.invoke(self.bot.get_command("join_vc_bot"))

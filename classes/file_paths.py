@@ -24,6 +24,9 @@ class BotPaths():
 
     degen_leaderboard_file="degen_leaderboard.json"
     degen_leaderboard_path=BASE / "data" / "degen" / degen_leaderboard_file
+    
+    poor_taste_leaderboard_file="poor_taste.json"
+    
 
     characters_file_json = BASE / "data" / "from_game" / "characters.json"
     items_file = BASE / "data" / "from_game" / "items.txt"

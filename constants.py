@@ -38,8 +38,9 @@ HERO_ID_MAP = {
 
 
 
-class SpecialCharacters():
+class SPECIALCHARACTERS():
     EMPTY="‎ "
+    INF="∞"
 
 
 class ROLES():
@@ -66,6 +67,7 @@ class ROLES():
         RED=1543686317228167311
         BLACK=1557696742420512811
         WHITE=1557696656990801971
+    FUN_POLICE=1582453785425617086
 
 class CHANNEL_IDS():
     FLOOR_PLAN_CHANNEL_ID=1554145604840456222
@@ -116,9 +118,9 @@ ME=616710497378631709
 BOT_ID=1322673965633638511
 
 class MUSIC_BOT_IDS():
-    M1=1577287820266049720
-    M2=1578382255255191623
-    M3=1578397146645012512
+    M0=1577287820266049720
+    M1=1578382255255191623
+    M2=1578397146645012512
 
 class BOT_FLAGS():
     HOTBOOT="hotBoot"
@@ -169,12 +171,12 @@ COLOR_CHOOSER_MESSAGE_ID=1543703073992745011
 COLOR_CHOOSER_MESSAGE_CONTENT="React to this message to set your name's color.\n You can only have 1."
 COLORED_ROLES={
     "purple":{"id":ROLES.COLORS.PURPLE,"emoji":"🟣"},
-    "blue":{"id":ROLES.COLORS.BLUE,"emoji":"🔵"},
-    "green":{"id":ROLES.COLORS.GREEN,"emoji":"🟢"},
-    "pink":{"id":ROLES.COLORS.PINK,"emoji":"🩷"},
-    "yellow":{"id":ROLES.COLORS.YELLOW,"emoji":"🟡"},
-    "orange":{"id":ROLES.COLORS.ORANGE,"emoji":"🟠"},
     "red":{"id":ROLES.COLORS.RED,"emoji":"🔴"},
+    "orange":{"id":ROLES.COLORS.ORANGE,"emoji":"🟠"},
+    "yellow":{"id":ROLES.COLORS.YELLOW,"emoji":"🟡"},
+    "green":{"id":ROLES.COLORS.GREEN,"emoji":"🟢"},
+    "blue":{"id":ROLES.COLORS.BLUE,"emoji":"🔵"},
+    "pink":{"id":ROLES.COLORS.PINK,"emoji":"🩷"},
     "black":{"id":ROLES.COLORS.BLACK,"emoji":"⚫"},
     "white":{"id":ROLES.COLORS.WHITE,"emoji":"⚪"}
 }
@@ -201,10 +203,6 @@ IAM_MESSAGE_CONTENT=(
     )
 
 WHO_AM_I_ROLES={
-    "programer":{
-        "id":ROLES.PROGRAMMER,
-        "emoji":"⌨️"
-    },
     "regular_gamer":{
         "id":ROLES.REGULAR,
         "emoji":"🎮"
@@ -213,21 +211,25 @@ WHO_AM_I_ROLES={
         "id":ROLES.IFONLINE,
         "emoji":"👻"
     },
-    "bot_coder_wannabe":{
-        "id":ROLES.BOT_PROGRAMMER_APLICANT,
-        "emoji":"🤖"
+    "custom_match":{
+        "id":ROLES.CUSTOM_MATCH,
+        "emoji":"🎭"
     },
     "announcements":{
         "id":ROLES.ANNOUNCEMENTS,
         "emoji":"📢"
     },
-    "custom_match":{
-        "id":ROLES.CUSTOM_MATCH,
-        "emoji":"🎭"
-    },
     "dl_moder":{
         "id":ROLES.MODER,
         "emoji":"⚙️"
+    },
+    "programer":{
+        "id":ROLES.PROGRAMMER,
+        "emoji":"⌨️"
+    },
+    "bot_coder_wannabe":{
+        "id":ROLES.BOT_PROGRAMMER_APLICANT,
+        "emoji":"🤖"
     }
 }
 
@@ -310,6 +312,12 @@ DEGEN_TIMER_RESET_MESSAGES_HALF=["reset the timer?","reset timer?","!reset_the_t
 #,"🕰️ ❓","⏰ ❓","🕐 ❓","🕙 ❓","🕥 ❓","🕚 ❓","🕦 ❓","🕛 ❓","🕧 ❓","🕜 ❓","🕑 ❓","🕝 ❓","🕒 ❓","🕞 ❓","🕓 ❓","🕟 ❓","🕔 ❓","🕠 ❓","🕕 ❓","🕡 ❓","🕖 ❓","🕢 ❓","🕗 ❓","🕣 ❓","🕘 ❓","🕤 ❓","⏱️ ❓","⏲️ ❓","⌚ ❓"
 DEGEN_TIMER_ASK_MESSAGES=["the timer","what's the time","!the_timer"]
 
+
+FUN_POLICE_MESSAGES=["🔨"]
+
+
+
+
 THANKING_MESSAGES=["thank you!","thank you","thanks!","thanks"]
 
 
@@ -379,7 +387,7 @@ CUSTOM_MATCH_ORGANIZE_MESSAGE=(
     )
 
 CUSTOM_MATCH_REMINDER_MESSAGE="If you haven't done so check out the custom match we are organising at <t:÷:F>:"
-CUSTOM_MATCH_REMINDER_MESSAGE_BORDER=[SpecialCharacters.EMPTY,"\n","\n","\n","\n","================================","\n"]
+CUSTOM_MATCH_REMINDER_MESSAGE_BORDER=[SPECIALCHARACTERS.EMPTY,"\n","\n","\n","\n","================================","\n"]
 
 
 

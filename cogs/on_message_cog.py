@@ -7,10 +7,10 @@ from discord.ext import commands, tasks
 from constants import BOT_SECRET_NICKNAMES
 from constants import AUTODELETE_TRESHOLD, MIN_TIME_BETWEEN_SHH_UPDATE_SECONDS
 from constants import DEGEN_TIMER_RESET_MESSAGES, DEGEN_TIMER_ASK_MESSAGES, THANKING_MESSAGES, DEGEN_TIMER_RESET_MESSAGES_HALF
-from constants import CHANNEL_IDS
+from constants import FUN_POLICE_MESSAGES
+from constants import CHANNEL_IDS, ROLES
 
-from own_utils import chooseFaceFromCategory
-from own_utils import chooseFaceFromCategory, canUseCommand, getShhValue, updateShh
+from own_utils import chooseFaceFromCategory, canUseCommand, getShhValue, updateShh, userHasRoleById
 from user_bot_interaction import interact, getGlobalInteractValue, getInteractValue, wasGreeted, botGreets
 
 
@@ -102,7 +102,7 @@ class OnMessage(commands.Cog):
 
         #if it's a message with content
         #and user haven't recieved "souls" for talking give them some
-        #later "souls" will be used as currency in other functionalities
+        #later "souls" will be used as currency in other stuff
         if message.content:
             if message.content[0]!="!" and time.time()>=self.bot.user_data[idSTR]["hidden"]["messageCD"]:
                 self.bot.user_data[idSTR]["hidden"]["messageCD"]=time.time()+self.bot.messageCD
@@ -177,6 +177,20 @@ class OnMessage(commands.Cog):
             message.content="!the_timer"
             await self.bot.process_commands(message)
             return
+
+
+        #funpolice
+        #(hammer emoji)
+        if message.content.split(" ")[0].lower() in FUN_POLICE_MESSAGES:
+            if await userHasRoleById(message.author,ROLES.FUN_POLICE):
+                if len(message.content.split(" "))>=2:
+                    message.content="!poor_taste "+" ".join(message.content.split(" ")[1:])
+                else:
+                    message.content="!poor_taste"
+                await self.bot.process_commands(message)
+                return
+
+        
 
         #allow some users to execute multiple commands in 1 message
         if await canUseCommand(message,0,tellReason=False) and message.content.count("!")>1:
