@@ -235,6 +235,8 @@ class MyBot(commands.Bot):
         deep_save_txt(BotPaths.degen_timer_file,str(self.degenTimer))
         deep_save_json(BotPaths.degen_leaderboard_file,self.degenLeaderboard)
 
+        deep_save_json(BotPaths.poor_taste_leaderboard_file,self.poorTasteLeaderboard)
+        
         deep_save_txt(BotPaths.brain_sync_file,str(self.brainSyncCounter))
 
 
