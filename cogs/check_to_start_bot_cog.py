@@ -8,7 +8,7 @@ from classes.file_paths import BotPaths
 from own_utils import canUseCommand
 
 
-class Hiddens(commands.Cog):
+class ChildStarter(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
         self.guild=bot.get_guild(FUNLOCK_SERVER_ID)
@@ -59,4 +59,4 @@ class Hiddens(commands.Cog):
             self.running["M"][0]=0
 
 async def setup(bot):
-    await bot.add_cog(Hiddens(bot))
+    await bot.add_cog(ChildStarter(bot))
