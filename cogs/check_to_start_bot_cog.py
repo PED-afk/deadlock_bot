@@ -12,7 +12,7 @@ from debug import printLog, printLogToDc
 class ChildStarter(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
-        self.guild=bot.get_guild(FUNLOCK_SERVER_ID)
+        self.guild=bot.fetch_guild(FUNLOCK_SERVER_ID)
         self.running={"M":(0,0,0)}
         self.autoUpdate=True
 
