@@ -15,6 +15,12 @@ class ChildStarter(commands.Cog):
         self.guild=bot.get_guild(FUNLOCK_SERVER_ID)
         self.running={"M":(0,0,0)}
         self.autoUpdate=True
+
+    async def cog_load(self):
+        self.tick.start()
+
+    async def cog_unload(self):
+        self.tick.cancel()
     
     @commands.command()
     async def setAutoChildren(self,ctx, to:int):
@@ -47,7 +53,6 @@ class ChildStarter(commands.Cog):
 
         #start new bot if prev is busy
         if botInVoice(self.guild,BOT_ID):
-            printLog("debug","Main bot in voice.")
             if not botInVoice(self.guild,MUSIC_BOT_IDS.M0):
                 printLog("debug","Starting 1st music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)

@@ -28,6 +28,12 @@ class TickTick(commands.Cog):
         self.bot=bot
         self.Disabled=True
 
+    async def cog_load(self):
+        self.tick.start()
+
+    async def cog_unload(self):
+        self.tick.cancel()
+
     @tasks.loop(seconds=1)
     async def tick(self):
         if not self.bot.opSys:

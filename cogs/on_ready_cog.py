@@ -176,13 +176,10 @@ class Ready(commands.Cog):
         
         #start the tick task
         #ticks every 1s
-        tick_cog=self.bot.get_cog("tick_cog")
-        if tick_cog and not tick_cog.tick.is_running():
-            tick_cog.tick.start()
+        cog=self.bot.get_cog("tick_cog")
+        if cog and not cog.tick.is_running():
+            cog.tick.start()
         printLog("debug","Tick cog checked.")
-        
-        #if not tick.is_running():
-            #tick.start()
         
         if not self.bot.opSys: #skip this on linux (we want this when testing)
             a=""
