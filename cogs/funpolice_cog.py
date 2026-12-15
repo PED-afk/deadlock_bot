@@ -37,7 +37,7 @@ class FunPolice(commands.Cog):
     @commands.command()
     async def poor_taste_board(self,ctx,top:int=10,real:int=0):
         real=(False if real==0 else True)
-        specialUsers=[USER_CLEVER]
+        specialUsers=[]
         allMsg=""
         if not real:
             for id in specialUsers:
