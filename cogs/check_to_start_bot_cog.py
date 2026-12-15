@@ -38,7 +38,7 @@ class ChildStarter(commands.Cog):
         if not await canUseCommand(ctx,0):
             return
         printLogToDc(self.bot,"debug",self.autoUpdate)
-        ctx.delete()
+        ctx.message.delete()
 
     @tasks.loop(seconds=1)
     async def tick(self):
@@ -66,6 +66,8 @@ class ChildStarter(commands.Cog):
                 printLog("debug","Starting 3rd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][2]=1
+        else:
+            printLog("debug","Main not in voice.")
         
         if False:
             #stop them if not needed

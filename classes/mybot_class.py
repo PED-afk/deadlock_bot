@@ -23,6 +23,7 @@ class MyBot(commands.Bot):
     sys.path.insert(0, str(SECOND_BASE))
     async def setup_hook(self):
         await self.load_extension("cogs.auto_for_custom_6v6_cog")
+        await self.load_extension("cogs.check_to_start_bot_cog")
         await self.load_extension("cogs.debug_cog")
         await self.load_extension("cogs.funones_cog")
         await self.load_extension("cogs.funpolice_cog")
@@ -41,7 +42,6 @@ class MyBot(commands.Bot):
         await self.load_extension("cogs.tool_cog")
         await self.load_extension("cogs.unorganized_cog")
         await self.load_extension("cogs.voicechat_cog")
-        await self.load_extension("cogs.check_to_start_bot_cog")
 
         #do not reenable
         #await self.load_extension("cogs.spok_cog")
