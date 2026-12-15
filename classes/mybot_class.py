@@ -40,6 +40,7 @@ class MyBot(commands.Bot):
         await self.load_extension("cogs.tool_cog")
         await self.load_extension("cogs.unorganized_cog")
         await self.load_extension("cogs.voicechat_cog")
+        await self.load_extension("cogs.check_to_start_bot_cog")
 
         #do not reenable
         #await self.load_extension("cogs.spok_cog")
@@ -130,7 +131,7 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.15.5"
+        self.version="0.15.6"
         self.versionSTR="Multiply"
 
 

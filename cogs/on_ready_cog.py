@@ -198,11 +198,13 @@ class Ready(commands.Cog):
         if self.bot.opSys: #skip these running on windows (same as before)
             await asyncio.gather(changeTask, editMesTask)
 
+            """
             printLog("debug","Starting children.")
             self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
             self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
             self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
             printLog("debug","Started children.")
+            """
 
 
             face=chooseFaceFromCategory("big_eyes")

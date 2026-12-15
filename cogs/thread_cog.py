@@ -33,7 +33,7 @@ class ThreadMod(commands.Cog):
 
         try:
             await thread.edit(applied_tags=[*thread.applied_tags, tag])
-            printLog("info",f"Applied tag {tag.name} to {thread.name}")
+            printLog("info",f"Applied tag: '{tag.name}' to: {(thread.name if len(thread.name)<20 else thread.name[:20]+"...")}")
         except discord.Forbidden:
             printLog("error","Bot does not have permission to edit the post.")
             printLogToDc(self.bot,"error","Bot does not have permission to edit the post.")
@@ -58,7 +58,7 @@ class ThreadMod(commands.Cog):
         more_detail=SuggestionForum.SuggestionTags.MORE_DETAIL_PLS in after_tags
 
         #nothing relevant was added
-        if not (acc or rej or cant):
+        if not (acc or rej or cant or rej_light or more_detail):
             return
 
         #detect newly added important tags
@@ -88,6 +88,8 @@ class ThreadMod(commands.Cog):
             new_tags=[tag for tag in new_tags if tag.id != SuggestionForum.SuggestionTags.CANT]
             #remove rejected lightly tag if accepted or rejected
             new_tags=[tag for tag in new_tags if tag.id != SuggestionForum.SuggestionTags.REJ_LIGHT]
+            #remove more info tag if accepted or rejected
+            new_tags=[tag for tag in new_tags if tag.id != SuggestionForum.SuggestionTags.MORE_DETAIL_PLS]
 
         if acc_added:
             await after.send(SuggestionForum.ACCEPTED_MESSAGE)

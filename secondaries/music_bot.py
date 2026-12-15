@@ -13,7 +13,7 @@ import discord
 from discord.ext import commands, tasks
 
 from classes.child_bot_classes import Music
-from debug import printLog
+from debug import printLog, printLogToDc
 from constants import CHANNEL_IDS
 from constants import FUNLOCK_SERVER_ID, REMLING_NAMES
 from constants import BOT_MESSAGES
@@ -41,7 +41,8 @@ bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 async def on_ready():
     channel=bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
     message=BOT_MESSAGES.MUSIC.START[f"M{bot.id}"]+f"{bot.version}\n\t\t{bot.versionSTR}"
-    await channel.send(message)
+    #await channel.send(message)
+    printLogToDc(bot,"sub_debug","Music child started.")
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
     name=REMLING_NAMES[f"M{bot.id}"][FUNLOCK_SERVER_ID]
@@ -63,6 +64,7 @@ async def tick():
     with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(bot.id)+".txt"),"r") as f:
         if f.readline().strip()=='1':
             printLog("sub_info","Sub stop request recieved. Stopping!")
+            printLogToDc(bot,"sub_debug","Music child stoped.")
             await bot.close()
 
 

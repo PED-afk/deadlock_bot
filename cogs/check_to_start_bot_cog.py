@@ -1,0 +1,62 @@
+
+
+import discord
+from discord.ext import commands, tasks
+
+from constants import MUSIC_BOT_IDS, FUNLOCK_SERVER_ID, BOT_ID
+from classes.file_paths import BotPaths
+from own_utils import canUseCommand
+
+
+class Hiddens(commands.Cog):
+    def __init__(self,bot):
+        self.bot=bot
+        self.guild=bot.get_guild(FUNLOCK_SERVER_ID)
+        self.running={"M":(0,0,0)}
+        self.autoUpdate=True
+    
+    async def setAutoUpdateChildren(self,ctx, to:int):
+        if not await canUseCommand(ctx,0):
+            return
+        if to==0:
+            self.autoUpdate=False
+            ctx.reply("Disabled auto child start/stop.")
+        else:
+            self.autoUpdate=True
+            ctx.reply("Enabled auto child start/stop.")
+
+    @tasks.loop(seconds=1)
+    async def tick(self):
+        def botInVoice(guild:discord.Guild, botId:int) -> bool:
+            member=guild.get_member(botId)
+            if member is None:
+                return False
+            return member.voice is not None and member.voice.channel is not None
+
+        if not self.autoUpdate:
+            return
+
+        #start new bot if prev is busy
+        if botInVoice(self.guild,BOT_ID) and not botInVoice(self.guild,MUSIC_BOT_IDS.M1):
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][0]=1
+        elif botInVoice(self.guild,BOT_ID) and botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not botInVoice(self.guild,MUSIC_BOT_IDS.M2):
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][1]=1
+        elif botInVoice(self.guild,BOT_ID) and botInVoice(self.guild,MUSIC_BOT_IDS.M1) and botInVoice(self.guild,MUSIC_BOT_IDS.M2) and not botInVoice(self.guild,MUSIC_BOT_IDS.M3):
+            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][2]=1
+
+        #stop them if not needed
+        if not botInVoice(self.guild,MUSIC_BOT_IDS.M2) and not botInVoice(self.guild,MUSIC_BOT_IDS.M3) and self.running["M"][2]==1:
+            self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][2]=0
+        if not botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not botInVoice(self.guild,MUSIC_BOT_IDS.M2) and self.running["M"][1]==1:
+            self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][1]=0
+        if not botInVoice(self.guild,BOT_ID) and not botInVoice(self.guild,MUSIC_BOT_IDS.M1) and self.running["M"][0]==1:
+            self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
+            self.running["M"][0]=0
+
+async def setup(bot):
+    await bot.add_cog(Hiddens(bot))
