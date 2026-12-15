@@ -12,11 +12,15 @@ from debug import printLog, printLogToDc
 class ChildStarter(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
-        self.guild=bot.fetch_guild(FUNLOCK_SERVER_ID)
+        self.guild=None
         self.running={"M":(0,0,0)}
         self.autoUpdate=True
 
     async def cog_load(self):
+        await self.bot.wait_until_ready()
+        self.guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
+        if self.guild is None:
+            self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
         self.tick.start()
 
     async def cog_unload(self):
@@ -37,7 +41,8 @@ class ChildStarter(commands.Cog):
     async def getAutoChildren(self,ctx):
         if not await canUseCommand(ctx,0):
             return
-        printLogToDc(self.bot,"debug",self.autoUpdate)
+        printLogToDc(self.bot,"debug",str(self.autoUpdate))
+        printLog("debug",str(self.autoUpdate))
         await ctx.message.delete()
     
     @tasks.loop(seconds=1)
