@@ -245,7 +245,7 @@ WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID=1553357812409704489
 
 class SuggestionForum():
     ACCEPTED_MESSAGE=(
-        "Your suggestion was **accepted**!"
+        "Your suggestion was **accepted** and have been **implemented**!"
         "\n"
         "\nIf your suggestion concerns a server channel, it should already be implemented."
         "\nIf your suggestion concerns the bot, work on it will begin soon and will be completed based on its complexity "
