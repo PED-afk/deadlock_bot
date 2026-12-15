@@ -81,8 +81,6 @@ class ChildStarter(commands.Cog):
                 printLog("debug","Starting 3rd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][2]=1
-        else:
-            printLog("debug","Main not in voice.")
         
         if False:
             #stop them if not needed
