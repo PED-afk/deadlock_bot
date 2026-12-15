@@ -28,18 +28,18 @@ class ChildStarter(commands.Cog):
             return
         if to==0:
             self.autoUpdate=False
-            ctx.reply("Disabled auto child start/stop.")
+            await ctx.reply("Disabled auto child start/stop.")
         else:
             self.autoUpdate=True
-            ctx.reply("Enabled auto child start/stop.")
+            await ctx.reply("Enabled auto child start/stop.")
 
     @commands.command()
     async def getAutoChildren(self,ctx):
         if not await canUseCommand(ctx,0):
             return
         printLogToDc(self.bot,"debug",self.autoUpdate)
-        ctx.message.delete()
-
+        await ctx.message.delete()
+    
     @tasks.loop(seconds=1)
     async def tick(self):
         def botInVoice(guild:discord.Guild, botId:int) -> bool:
