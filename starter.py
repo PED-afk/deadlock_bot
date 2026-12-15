@@ -210,6 +210,7 @@ while True:
                 flags[BOT_FLAGS.HOTBOOT]=fromrestart
                 deep_save_json(BotPaths.flagsFile,flags)
                 
+                printLog("info","Starting bot...")
                 if lindistr==None:
                     #runs on windows
                     process = subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
@@ -227,7 +228,7 @@ while True:
                     #start ssh so can acces from other machines to fix errors
                     enable_ssh()
 
-                    process = subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
+                    process=subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
 
 
                 stdout, stderr = process.communicate()
