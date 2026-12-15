@@ -38,7 +38,7 @@ class ChildStarter(commands.Cog):
     async def getAutoChildren(self,ctx):
         if not await canUseCommand(ctx,0):
             return
-        printLogToDc(self.bot,"debug",str(self.autoUpdate))
+        await printLogToDc(self.bot,"debug",str(self.autoUpdate))
         printLog("debug",str(self.autoUpdate))
         await ctx.message.delete()
     
@@ -56,6 +56,7 @@ class ChildStarter(commands.Cog):
                 if self.guild is None:
                     self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
             except Exception as e:
+                printLog("warning","Could not get guild.")
                 return
         if not self.autoUpdate:
             return
