@@ -48,7 +48,7 @@ class ChildStarter(commands.Cog):
             member=guild.get_member(botId)
             if member is None:
                 return False
-            return member.voice is not None and member.voice.channel is not None
+            return member.voice is not None
 
         if self.guild==None:
             try:
