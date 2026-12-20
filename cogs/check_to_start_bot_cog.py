@@ -57,7 +57,7 @@ class ChildStarter(commands.Cog):
         async def botInVoice(guild: discord.Guild, botId: int) -> bool:
             member=guild.get_member(botId)
             if member is None:
-                member=guild.fetch_member(botId)
+                member=await guild.fetch_member(botId)
             printLog("debug",member)
             if member is None:
                 printLog("warning", f"Member {botId} not found in guild cache.")
