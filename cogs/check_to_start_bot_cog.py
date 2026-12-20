@@ -13,7 +13,7 @@ class ChildStarter(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
         self.guild=None
-        self.running={"M":(0,0,0)}
+        self.running={"M":[0,0,0]}
         self.autoUpdate=True
 
     async def cog_load(self):
