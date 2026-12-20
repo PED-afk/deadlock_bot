@@ -44,7 +44,7 @@ class ChildStarter(commands.Cog):
     
     @tasks.loop(seconds=1)
     async def tick(self):
-        async def botInVoice(guild:discord.Guild, botId:int) -> bool:
+        """async def botInVoice(guild:discord.Guild, botId:int) -> bool:
             member=guild.get_member(botId)
             if member is None:
                 try:
@@ -53,7 +53,22 @@ class ChildStarter(commands.Cog):
                     return False
                 except discord.HTTPException:
                     return False
-            return member.voice is not None and member.voice.channel is not None
+            return member.voice is not None and member.voice.channel is not None"""
+        async def botInVoice(guild: discord.Guild, botId: int) -> bool:
+            member=guild.get_member(botId)
+            printLog("debug",member)
+            if member is None:
+                printLog("warning", f"Member {botId} not found in guild cache.")
+                return False
+            if member.voice is None:
+                printLog("debug", f"Member {botId} has no voice state.")
+                return False
+            if member.voice.channel is None:
+                printLog("debug", f"Member {botId} is not in a voice channel.")
+                return False
+
+            printLog("debug",f"Member {botId} is in voice channel {member.voice.channel.name}")
+            return True
 
         if self.guild==None:
             try:
