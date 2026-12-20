@@ -44,43 +44,31 @@ class ChildStarter(commands.Cog):
     
     @tasks.loop(seconds=1)
     async def tick(self):
-        """async def botInVoice(guild:discord.Guild, botId:int) -> bool:
-            member=guild.get_member(botId)
+        async def botInVoice(guild: discord.Guild, botId: int) -> bool:
+            member = guild.get_member(botId)
             if member is None:
                 try:
                     member=await guild.fetch_member(botId)
                 except discord.NotFound:
+                    printLog("warning", f"Member {botId} not found.")
                     return False
-                except discord.HTTPException:
+                except discord.HTTPException as e:
+                    printLog("warning", f"Could not fetch member {botId}: {e}")
                     return False
-            return member.voice is not None and member.voice.channel is not None"""
-        async def botInVoice(guild: discord.Guild, botId: int) -> bool:
-            member=guild.get_member(botId)
-            member=await guild.fetch_member(botId)
-            if member is None:
-                member=await guild.fetch_member(botId)
-            printLog("debug",member)
-            if member is None:
-                printLog("warning", f"Member {botId} not found in guild cache.")
-                return False
             if member.voice is None:
                 printLog("debug", f"Member {botId} has no voice state.")
                 return False
             if member.voice.channel is None:
-                printLog("debug", f"Member {botId} is not in a voice channel.")
                 return False
 
             printLog("debug",f"Member {botId} is in voice channel {member.voice.channel.name}")
             return True
 
-        if self.guild==None:
-            try:
-                self.guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
-                if self.guild is None:
-                    self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
-            except Exception as e:
-                printLog("warning","Could not get guild.")
-                return
+        
+        self.guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
+        if self.guild is None:
+            self.guild=await self.bot.fetch_guild(FUNLOCK_SERVER_ID)
+        
         if not self.autoUpdate:
             return
 
@@ -111,6 +99,15 @@ class ChildStarter(commands.Cog):
             if not await botInVoice(self.guild,BOT_ID) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and self.running["M"][0]==1:
                 self.bot.stop_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][0]=0
+
+    @commands.Cog.listener()
+    async def on_voice_state_update(self, member, before, after):
+        printLog(
+            "debug",
+            f"VOICE UPDATE: {member.id} | "
+            f"Before: {before.channel} | "
+            f"After: {after.channel}"
+        )
 
 async def setup(bot):
     await bot.add_cog(ChildStarter(bot))
