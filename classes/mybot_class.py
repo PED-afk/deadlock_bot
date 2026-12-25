@@ -103,6 +103,10 @@ class MyBot(commands.Bot):
             return newItems
         
         def opsysCheck():
+            """
+            True if linux
+            False otherwise
+            """
             import platform
             try:
                 platform.freedesktop_os_release()

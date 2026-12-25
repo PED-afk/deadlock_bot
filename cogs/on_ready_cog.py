@@ -152,7 +152,7 @@ class Ready(commands.Cog):
         editMesTask=asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
-        if True:
+        if False:
             here=CHANNEL_IDS.GHOUL_CATCHER_ID
             channel=self.bot.get_channel(here)
             if channel is None:
