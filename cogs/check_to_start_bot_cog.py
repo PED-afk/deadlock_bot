@@ -50,13 +50,13 @@ class ChildStarter(commands.Cog):
                 try:
                     member=await guild.fetch_member(botId)
                 except discord.NotFound:
-                    printLog("warning", f"Member {botId} not found.")
+                    #printLog("warning", f"Member {botId} not found.")
                     return False
                 except discord.HTTPException as e:
-                    printLog("warning", f"Could not fetch member {botId}: {e}")
+                    #printLog("warning", f"Could not fetch member {botId}: {e}")
                     return False
             if member.voice is None:
-                printLog("debug", f"Member {botId} has no voice state.")
+                #printLog("debug", f"Member {botId} has no voice state.")
                 return False
             if member.voice.channel is None:
                 return False
