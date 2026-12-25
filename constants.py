@@ -1,6 +1,8 @@
 
 import discord
 from pathlib import Path
+from own_utils import chooseFaceFromCategory
+from classes.bot_faces import Faces
 
 BASE = Path(__file__).parent
 SECOND_BASE=BASE.parent / "second_deadlock_bot"
@@ -79,6 +81,7 @@ class CHANNEL_IDS():
     LOUNGE_CHANNEL_ID=1510049700416327753
     
     JUST_ZIPLINE_ID=1520781404315848736
+    GHOUL_CATCHER_ID=1585828078393757807
     PA_ID=1535310773684019201
     LOBBY_CODES_ID=1515295871028432977
     CURIOSITY_ID=1544085021156184214
@@ -333,7 +336,7 @@ FLOOR_PLAN_MESSAGE=("Here are the channels and what they are used for!\n"
                     "  - #6# When you want to play with others this is where you put your in-game lobby codes.\n"
                     "  - #7# Share your builds.\n"
                     "  - #8# You seek knowledge or want to share some of yours? You can do it here.\n"
-                    "  - #9# You can share your videos, clips, and pictures here.\n"
+                    "  - #9# You can share your videos, clips, and pictures here. End of game scoreboards are welcome too! "+chooseFaceFromCategory(Faces.wink)+"\n"
                     "  - #10# Share whatever you made.\n"
                     "  - #11# Suggestions/changes about the server or our bot go here.\n"
                     "- Miss Shelly's Workshop\n"
@@ -356,6 +359,12 @@ RULES_MESSAGE=("1. Good Vibes. Positive coms. No bitching. It's a game, Have **`
                 )
 RULES_MESSAGE_ID=1554150097887957173
 
+GHOUL_CATCHER_MESSAGE=("Don't send messages here!"
+                       "This channel is here to catch compromised/\"hacked\" (and maybe in the future? botted) accounts.\n"
+                       "\n"
+                       "-# Unnecessary? Probably... Are we limited by text channel numbers or is it bothering anyone? No, so it is here.\n"
+                       )
+GHOUL_CATCHER_MESSAGE_ID=None
 
 PRIVATE_MESSAGE_CONTENT=(
     "### Hello friend! Welcome to the Funlock server!"
@@ -425,6 +434,31 @@ class LOBBY_CODE_FUN_MESSAGES():
 
 
 MAX_MONEY_SECURE_AFTER_GAME=500
+
+
+HOLIDAYS={
+    "xmas":{
+        "MESSAGE":"Merry Christmas!",
+        "DATE":{
+            "START":"yyyy-12-24 16:00:00",
+            "END":"yyyy-12-26 23:59:59"
+        }
+    },
+    "new_year":{
+        "MESSAGE":"Happy New Year!",
+        "DATE":{
+            "START":"yyyy-01-01 00:00:00",
+            "END":"yyyy-01-01 01:00:00"
+        }
+    },
+    "easter":{
+        "MESSAGE":"",
+        "DATE":{
+            "START":"yyyy-12-24 16:00:00",
+            "END":"yyyy-12-26 23:59:59"
+        }
+    }
+}
 
 
 

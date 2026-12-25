@@ -239,6 +239,8 @@ def formatedCurTime():
     """
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
+def date_to_timestamp(date_str):
+    return datetime.strptime(date_str, DATE_FORMAT).timestamp()
 
 def add_time_offset(amount: int, unit: str) -> str:
     """
@@ -366,6 +368,7 @@ async def removeRoleFromEveryone(bot:commands.Bot,roleID:int,guildID:int=FUNLOCK
             printLog("error",f"Missing permissions for {member.name}")
         except discord.HTTPException as e:
             printLog("error",f"Failed to remove role from {member.name}: {e}")
+
 
 
 

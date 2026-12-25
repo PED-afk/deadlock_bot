@@ -152,10 +152,12 @@ class Ready(commands.Cog):
         editMesTask=asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
-        """channel=self.bot.get_channel(1524176375903420466)
-        if channel is None:
-            channel=await self.bot.fetch_channel(1524176375903420466)
-        await channel.send("New message!")"""
+        if True:
+            here=CHANNEL_IDS.GHOUL_CATCHER_ID
+            channel=self.bot.get_channel(here)
+            if channel is None:
+                channel=await self.bot.fetch_channel(here)
+            await channel.send("New message!")
 
         #thess were needed once
         """
