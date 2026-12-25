@@ -5,8 +5,8 @@ import discord
 from discord.ext import commands, tasks
 
 from debug import printLog, printLogToDc
-from deadlock_bot.my_constants import SuggestionForum
-from deadlock_bot.my_constants import CHANNEL_IDS
+from my_constants import SuggestionForum
+from my_constants import CHANNEL_IDS
 
 
 #for suggestions channel

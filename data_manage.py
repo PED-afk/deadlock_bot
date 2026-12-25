@@ -1,7 +1,7 @@
 
 
 
-from deadlock_bot.my_constants import APP_NAME
+from my_constants import APP_NAME
 
 from pathlib import Path
 from platformdirs import user_data_dir

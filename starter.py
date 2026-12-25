@@ -11,7 +11,7 @@ from pathlib import Path
 
 from debug import setupFolders, writeLog, printLog, clean, readback
 from classes.file_paths import BotPaths
-from deadlock_bot.my_constants import SECOND_BASE, BOT_FLAGS
+from my_constants import SECOND_BASE, BOT_FLAGS
 
 from data_manage import deep_save_json, deep_load_json
 
@@ -28,7 +28,7 @@ process=None
 shouldrestart=1
 fromrestart=0
 BASE=Path(__file__).parent
-bot_file=BASE / "discord_deadlock_bot.py"
+bot_file=BASE / "discord_py"
 
 
 raspberry_update_name="deadlock_bot_update"

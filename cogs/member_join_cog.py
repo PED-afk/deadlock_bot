@@ -6,7 +6,7 @@ import time
 import random
 
 from own_utils import chooseFaceFromCategory
-from deadlock_bot.my_constants import CHANNEL_IDS, PRIVATE_MESSAGE_CONTENT
+from my_constants import CHANNEL_IDS, PRIVATE_MESSAGE_CONTENT
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces

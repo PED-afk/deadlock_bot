@@ -9,8 +9,8 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from deadlock_bot.my_constants import BOT_MESSAGES
-from deadlock_bot.my_constants import WAIT_BEFORE_JOIN_CHECK
+from my_constants import BOT_MESSAGES
+from my_constants import WAIT_BEFORE_JOIN_CHECK
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces

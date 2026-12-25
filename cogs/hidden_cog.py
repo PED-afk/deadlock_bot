@@ -9,11 +9,11 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand, format_duration, cleanChannel, getUserById
-from deadlock_bot.my_constants import CHANNEL_IDS, SPECIALCHARACTERS
+from my_constants import CHANNEL_IDS, SPECIALCHARACTERS
 from user_bot_interaction import interact, getInteractValue, getGlobalInteractValue
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
-from deadlock_bot.my_constants import USER_CLEVER, FUNLOCK_SERVER_ID, BASE
+from my_constants import USER_CLEVER, FUNLOCK_SERVER_ID, BASE
 from classes.bot_faces import Faces
 from debug import setupFolders
 

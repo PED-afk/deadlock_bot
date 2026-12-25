@@ -10,8 +10,8 @@ from discord.ext import commands
 import inspect
 import discord
 
-from deadlock_bot.my_constants import BASE
-from deadlock_bot.my_constants import CHANNEL_IDS
+from my_constants import BASE
+from my_constants import CHANNEL_IDS
 from classes.dc_colors import Colors
 from classes.file_paths import BotPaths
 

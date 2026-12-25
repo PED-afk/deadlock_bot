@@ -9,9 +9,9 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from deadlock_bot.my_constants import MAX_MESSAGE_LEN, MAX_PLAYLIST_PER_USER, MAX_PLAYLIST_PER_USER_HARD
-from deadlock_bot.my_constants import SPECIALCHARACTERS
-from deadlock_bot.my_constants import PLAYLIST_PAGE_LEN
+from my_constants import MAX_MESSAGE_LEN, MAX_PLAYLIST_PER_USER, MAX_PLAYLIST_PER_USER_HARD
+from my_constants import SPECIALCHARACTERS
+from my_constants import PLAYLIST_PAGE_LEN
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces

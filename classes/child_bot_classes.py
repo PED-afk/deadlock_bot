@@ -10,7 +10,7 @@ from pathlib import Path
 
 from classes.file_paths import BotPaths
 from data_manage import load_json, save_json, deep_load_txt, deep_load_json, load_txt, deep_save_json, deep_save_txt
-from deadlock_bot.my_constants import APP_NAME
+from my_constants import APP_NAME
 from debug import printLog
 
 

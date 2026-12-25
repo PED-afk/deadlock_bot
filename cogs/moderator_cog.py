@@ -5,7 +5,7 @@ import time
 from datetime import datetime, timezone, timedelta
 
 from own_utils import chooseFaceFromCategory, canUseCommand, format_duration
-from deadlock_bot.my_constants import HANDPICKED_SUP_USER_IDS, FUNLOCK_SERVER_ID, BOT_ROLE, ME, MOD_ROLE, MAX_MODERATABLE_MESSAGE_AGE_HOUR, AUTODELETE_TIME_SECONDS
+from my_constants import HANDPICKED_SUP_USER_IDS, FUNLOCK_SERVER_ID, BOT_ROLE, ME, MOD_ROLE, MAX_MODERATABLE_MESSAGE_AGE_HOUR, AUTODELETE_TIME_SECONDS
 from debug import printLogToDc, printLog
 from classes.bot_faces import Faces
 

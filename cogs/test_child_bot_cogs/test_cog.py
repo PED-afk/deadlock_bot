@@ -6,8 +6,8 @@ import datetime
 from own_utils import chooseFaceFromCategory, canUseCommand, removeRoleFromEveryone
 from debug import printLogToDc, printLog
 from classes.bot_faces import Faces
-from deadlock_bot.my_constants import CHANNEL_IDS, ROLES
-from deadlock_bot.my_constants import CUSTOM_MATCH_ORGANIZE_MESSAGE, FUNLOCK_SERVER_ID, CUSTOM_MATCH_REMINDER_MESSAGE,CUSTOM_MATCH_REMINDER_MESSAGE_BORDER
+from my_constants import CHANNEL_IDS, ROLES
+from my_constants import CUSTOM_MATCH_ORGANIZE_MESSAGE, FUNLOCK_SERVER_ID, CUSTOM_MATCH_REMINDER_MESSAGE,CUSTOM_MATCH_REMINDER_MESSAGE_BORDER
 from data_manage import deep_save_txt
 from classes.file_paths import BotPaths
 

@@ -4,8 +4,8 @@ from discord.ext import commands, tasks
 import aiohttp
 
 from own_utils import chooseFaceFromCategory
-from deadlock_bot.my_constants import HERO_ID_MAP, RANK_NAMES, RANK_COLORS
-from deadlock_bot.my_constants import CHANNEL_IDS
+from my_constants import HERO_ID_MAP, RANK_NAMES, RANK_COLORS
+from my_constants import CHANNEL_IDS
 
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces

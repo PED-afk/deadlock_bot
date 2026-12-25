@@ -6,10 +6,10 @@ from discord.ext import commands, tasks
 
 from data_manage import save_json, deep_load_txt, deep_save_txt
 from debug import printLog, printLogToDc
-from deadlock_bot.my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
-from deadlock_bot.my_constants import CHANNEL_IDS
-from deadlock_bot.my_constants import MAX_MONEY_SECURE_AFTER_GAME
-from deadlock_bot.my_constants import SECOND_BASE
+from my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
+from my_constants import CHANNEL_IDS
+from my_constants import MAX_MONEY_SECURE_AFTER_GAME
+from my_constants import SECOND_BASE
 from classes.file_paths import BotPaths
 
 import time

@@ -5,7 +5,7 @@ import asyncio
 
 from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand, stopActiveChildren
 from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt, deep_load_json
-from deadlock_bot.my_constants import ME, BOT_FLAGS
+from my_constants import ME, BOT_FLAGS
 from debug import printLog
 
 from classes.file_paths import BotPaths

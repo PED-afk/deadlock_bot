@@ -5,15 +5,15 @@ import discord
 from discord.ext import commands, tasks
 
 from debug import printLog, printLogToDc, writeLog
-from deadlock_bot.my_constants import CHANNEL_IDS
+from my_constants import CHANNEL_IDS
 from own_utils import chooseFaceFromCategory, cleanChannel
 from data_manage import load_txt, deep_save_json, deep_load_json
-from deadlock_bot.my_constants import ME
-from deadlock_bot.my_constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_IN_NAMETAG_CHANNEL
-from deadlock_bot.my_constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
-from deadlock_bot.my_constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
-from deadlock_bot.my_constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
-from deadlock_bot.my_constants import BOT_MESSAGES, BOT_FLAGS
+from my_constants import ME
+from my_constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_IN_NAMETAG_CHANNEL
+from my_constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
+from my_constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
+from my_constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
+from my_constants import BOT_MESSAGES, BOT_FLAGS
 from classes.file_paths import BotPaths
 
 

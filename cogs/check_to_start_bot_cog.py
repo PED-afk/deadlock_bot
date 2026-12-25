@@ -3,7 +3,7 @@
 import discord
 from discord.ext import commands, tasks
 
-from deadlock_bot.my_constants import MUSIC_BOT_IDS, FUNLOCK_SERVER_ID, BOT_ID
+from my_constants import MUSIC_BOT_IDS, FUNLOCK_SERVER_ID, BOT_ID
 from classes.file_paths import BotPaths
 from own_utils import canUseCommand, getUserById
 from debug import printLog, printLogToDc
