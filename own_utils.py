@@ -237,7 +237,7 @@ def formatedCurTime():
     """
     Returns the current time in Year-Month-Day Hour:Minute:Second format
     """
-    return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    return datetime.now().strftime(DATE_FORMAT)
 
 def date_to_timestamp(date_str):
     return datetime.strptime(date_str, DATE_FORMAT).timestamp()
