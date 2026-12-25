@@ -9,10 +9,10 @@ import shutil
 import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand, getUserById
-from constants import CHANNEL_IDS, SPECIALCHARACTERS
+from deadlock_bot.my_constants import CHANNEL_IDS, SPECIALCHARACTERS
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
-from constants import USER_CLEVER
+from deadlock_bot.my_constants import USER_CLEVER
 from classes.bot_faces import Faces
 from debug import setupFolders
 

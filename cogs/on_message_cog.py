@@ -4,11 +4,11 @@
 import discord
 from discord.ext import commands, tasks
 
-from constants import BOT_SECRET_NICKNAMES
-from constants import AUTODELETE_TRESHOLD, MIN_TIME_BETWEEN_SHH_UPDATE_SECONDS
-from constants import DEGEN_TIMER_RESET_MESSAGES, DEGEN_TIMER_ASK_MESSAGES, THANKING_MESSAGES, DEGEN_TIMER_RESET_MESSAGES_HALF
-from constants import FUN_POLICE_MESSAGES
-from constants import CHANNEL_IDS, ROLES
+from deadlock_bot.my_constants import BOT_SECRET_NICKNAMES
+from deadlock_bot.my_constants import AUTODELETE_TRESHOLD, MIN_TIME_BETWEEN_SHH_UPDATE_SECONDS
+from deadlock_bot.my_constants import DEGEN_TIMER_RESET_MESSAGES, DEGEN_TIMER_ASK_MESSAGES, THANKING_MESSAGES, DEGEN_TIMER_RESET_MESSAGES_HALF
+from deadlock_bot.my_constants import FUN_POLICE_MESSAGES
+from deadlock_bot.my_constants import CHANNEL_IDS, ROLES
 
 from own_utils import chooseFaceFromCategory, canUseCommand, getShhValue, updateShh, userHasRoleById
 from user_bot_interaction import interact, getGlobalInteractValue, getInteractValue, wasGreeted, botGreets

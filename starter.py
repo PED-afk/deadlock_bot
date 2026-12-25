@@ -11,7 +11,7 @@ from pathlib import Path
 
 from debug import setupFolders, writeLog, printLog, clean, readback
 from classes.file_paths import BotPaths
-from constants import SECOND_BASE, BOT_FLAGS
+from deadlock_bot.my_constants import SECOND_BASE, BOT_FLAGS
 
 from data_manage import deep_save_json, deep_load_json
 

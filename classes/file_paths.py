@@ -1,5 +1,5 @@
 
-from constants import BASE
+from deadlock_bot.my_constants import BASE
 from pathlib import Path
 
 class BotPaths():

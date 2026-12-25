@@ -6,11 +6,11 @@ from datetime import datetime, timedelta
 import time
 from dateutil.relativedelta import relativedelta
 
-from constants import ME, BOT_ROLE, MOD_ROLE
-from constants import DATE_FORMAT
-from constants import CHANNEL_IDS
-from constants import BOT_ID, ME
-from constants import FUNLOCK_SERVER_ID
+from deadlock_bot.my_constants import ME, BOT_ROLE, MOD_ROLE
+from deadlock_bot.my_constants import DATE_FORMAT
+from deadlock_bot.my_constants import CHANNEL_IDS
+from deadlock_bot.my_constants import BOT_ID
+from deadlock_bot.my_constants import FUNLOCK_SERVER_ID
 from debug import printLog, printLogToDc
 from classes.bot_faces import Faces
 from classes.dc_colors import Colors

@@ -6,7 +6,7 @@ import cmudict
 
 
 from debug import printLog
-from constants import LOBBY_CODE_FUN_MESSAGES
+from deadlock_bot.my_constants import LOBBY_CODE_FUN_MESSAGES
 from own_utils import chooseFaceFromCategory
 from classes.bot_faces import Faces
 

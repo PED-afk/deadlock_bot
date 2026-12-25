@@ -6,7 +6,7 @@ import time
 
 from own_utils import chooseFaceFromCategory, canUseCommand, colorTextForDc
 from debug import printLog
-from constants import VOICE_CHANNEL_CAT_NAME_PREFIX
+from deadlock_bot.my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
 from classes.dc_colors import Colors
 
 #commands to control the timer function

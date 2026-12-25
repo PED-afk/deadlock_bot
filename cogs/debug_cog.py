@@ -5,7 +5,7 @@ import asyncio
 
 from own_utils import canUseCommand
 from debug import readback, clean, printLog, printLogToDc
-from constants import CUSTOM_MATCH_REMINDER_MESSAGE_BORDER,CUSTOM_MATCH_REMINDER_MESSAGE
+from deadlock_bot.my_constants import CUSTOM_MATCH_REMINDER_MESSAGE_BORDER,CUSTOM_MATCH_REMINDER_MESSAGE
 
 from classes.button import Button, MultButton
 

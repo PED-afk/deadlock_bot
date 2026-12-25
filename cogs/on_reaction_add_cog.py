@@ -5,8 +5,8 @@ import discord
 from discord.ext import commands, tasks
 
 from debug import printLog, printLogToDc
-from constants import COLORED_ROLES, WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID
-from constants import ROLES
+from deadlock_bot.my_constants import COLORED_ROLES, WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID
+from deadlock_bot.my_constants import ROLES
 
 #if reaction is added or removed from message
 #moved here so main file is cleaner

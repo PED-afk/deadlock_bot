@@ -8,9 +8,9 @@ import random
 
 from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand, getDictStr, colorTextForDc, colorTextForDcRainbow
 from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt
-from constants import ME, BOT_ROLE
-from constants import DATE_FORMAT
-from constants import CHANNEL_IDS, SPECIALCHARACTERS
+from deadlock_bot.my_constants import ME, BOT_ROLE
+from deadlock_bot.my_constants import DATE_FORMAT
+from deadlock_bot.my_constants import CHANNEL_IDS, SPECIALCHARACTERS
 from pi_specific import getAll
 from debug import printLog, printLogToDc
 from data_manage import load_json

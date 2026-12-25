@@ -5,9 +5,9 @@ from discord.ext import commands, tasks
 import random
 
 from own_utils import chooseFaceFromCategory, canUseCommand, countdown_dates, add_auto_message, add_duration_string, add_time_offset
-from constants import WHO_AM_I_ROLES
-from constants import DATE_FORMAT
-from constants import CHANNEL_IDS
+from deadlock_bot.my_constants import WHO_AM_I_ROLES
+from deadlock_bot.my_constants import DATE_FORMAT
+from deadlock_bot.my_constants import CHANNEL_IDS
 from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
 from data_manage import save_json

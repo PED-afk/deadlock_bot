@@ -4,7 +4,7 @@ from discord.ext import commands
 import time
 import random
 
-from constants import BOT_INTERACTION_TIMEOUT, ACCEPTED_GREETS, GREET_RESPONSES, GREET_SEARCH_LIMIT, BOT_SECRET_NICKNAMES
+from deadlock_bot.my_constants import BOT_INTERACTION_TIMEOUT, ACCEPTED_GREETS, GREET_RESPONSES, GREET_SEARCH_LIMIT, BOT_SECRET_NICKNAMES
 from own_utils import chooseFaceFromCategory
 from debug import printLog
 from classes.bot_faces import Faces

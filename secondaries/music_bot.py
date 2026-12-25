@@ -14,9 +14,9 @@ from discord.ext import commands, tasks
 
 from classes.child_bot_classes import Music
 from debug import printLog, printLogToDc
-from constants import CHANNEL_IDS
-from constants import FUNLOCK_SERVER_ID, REMLING_NAMES
-from constants import BOT_MESSAGES
+from deadlock_bot.my_constants import CHANNEL_IDS
+from deadlock_bot.my_constants import FUNLOCK_SERVER_ID, REMLING_NAMES
+from deadlock_bot.my_constants import BOT_MESSAGES
 from classes.file_paths import BotPaths
 
 #Set up the bot with a command prefix
