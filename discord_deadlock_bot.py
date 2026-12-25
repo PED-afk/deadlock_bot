@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 
 from classes.mybot_class import MyBot
 
+from my_constants import ME
+
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()

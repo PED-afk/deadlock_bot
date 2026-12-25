@@ -1,8 +1,6 @@
 
 import discord
 from pathlib import Path
-from own_utils import chooseFaceFromCategory
-from classes.bot_faces import Faces
 
 BASE = Path(__file__).parent
 SECOND_BASE=BASE.parent / "second_deadlock_bot"
@@ -336,7 +334,7 @@ FLOOR_PLAN_MESSAGE=("Here are the channels and what they are used for!\n"
                     "  - #6# When you want to play with others this is where you put your in-game lobby codes.\n"
                     "  - #7# Share your builds.\n"
                     "  - #8# You seek knowledge or want to share some of yours? You can do it here.\n"
-                    "  - #9# You can share your videos, clips, and pictures here. End of game scoreboards are welcome too! "+chooseFaceFromCategory(Faces.wink)+"\n"
+                    "  - #9# You can share your videos, clips, and pictures here. End of game scoreboards are welcome too!\n"
                     "  - #10# Share whatever you made.\n"
                     "  - #11# Suggestions/changes about the server or our bot go here.\n"
                     "- Miss Shelly's Workshop\n"
