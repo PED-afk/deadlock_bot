@@ -13,6 +13,7 @@ from my_constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_
 from my_constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
 from my_constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
 from my_constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
+from my_constants import GHOUL_CATCHER_MESSAGE_ID, GHOUL_CATCHER_MESSAGE
 from my_constants import BOT_MESSAGES, BOT_FLAGS
 from classes.file_paths import BotPaths
 
@@ -147,12 +148,17 @@ class Ready(commands.Cog):
             message=await channel.fetch_message(RULES_MESSAGE_ID)
             await message.edit(content=RULES_MESSAGE)
             printLog("debug","Rules updated.")
+            
+            channel=self.bot.get_channel(CHANNEL_IDS.GHOUL_CATCHER_ID)
+            message=await channel.fetch_message(GHOUL_CATCHER_MESSAGE_ID)
+            await message.edit(content=GHOUL_CATCHER_MESSAGE)
+            printLog("debug","Ghoul message updated.")
             printLog("debug","Message updates done.")
         
         editMesTask=asyncio.create_task(editBotMessages())
 
         #need a message in a channel? use this:
-        if True:
+        if False:
             here=CHANNEL_IDS.GHOUL_CATCHER_ID
             channel=self.bot.get_channel(here)
             if channel is None:

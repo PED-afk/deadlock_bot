@@ -187,6 +187,7 @@ class MyBot(commands.Bot):
         self.ranks=load_json(BotPaths.ranks_file)
 
         self.opSys=opsysCheck()
+        #self.opSys=True
         
         self.dangerousPlayAfter=False
         self.dangerousPlayAfterOverride=False

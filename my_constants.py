@@ -356,12 +356,12 @@ RULES_MESSAGE=("1. Good Vibes. Positive coms. No bitching. It's a game, Have **`
                 )
 RULES_MESSAGE_ID=1554150097887957173
 
-GHOUL_CATCHER_MESSAGE=("Don't send messages here!"
+GHOUL_CATCHER_MESSAGE=("Don't send messages here!\n"
                        "This channel is here to catch compromised/\"hacked\" (and maybe in the future? botted) accounts.\n"
                        "\n"
                        "-# Unnecessary? Probably... Are we limited by text channel numbers or is it bothering anyone? No, so it is here.\n"
                        )
-GHOUL_CATCHER_MESSAGE_ID=None
+GHOUL_CATCHER_MESSAGE_ID=1585844044506992703
 
 PRIVATE_MESSAGE_CONTENT=(
     "### Hello friend! Welcome to the Funlock server!"
