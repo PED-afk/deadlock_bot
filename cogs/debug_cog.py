@@ -4,10 +4,7 @@ from discord.ext import commands, tasks
 import asyncio
 
 from own_utils import canUseCommand
-from debug import readback, clean, printLog, printLogToDc
-from my_constants import CUSTOM_MATCH_REMINDER_MESSAGE_BORDER,CUSTOM_MATCH_REMINDER_MESSAGE
-
-from classes.button import Button, MultButton
+from debug import readback, printLog, printLogToDc
 
 #quess what this is for
 
