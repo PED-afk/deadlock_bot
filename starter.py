@@ -28,26 +28,16 @@ process=None
 shouldrestart=1
 fromrestart=0
 BASE=Path(__file__).parent
-bot_file=BASE / "discord_py"
+bot_file=BASE / "discord_deadlock_bot.py"
 
 
 raspberry_update_name="deadlock_bot_update"
-"""
-with open(BotPaths.restart_file,"w") as f:
-    f.write("1")
-
-with open(BotPaths.lookForUpdates,"w") as f:
-    f.write("1")
-
-with open(BotPaths.update_check_file,"w") as f:
-    f.write("")
-"""
 
 flags=deep_load_json(BotPaths.flagsFile)
 flags[BOT_FLAGS.RESTART]=1
 flags[BOT_FLAGS.RESTARTTYPE]="h"
 flags[BOT_FLAGS.LOOKFORUPDATES]=1
-#flags[BOT_FLAGS.UPDATECHECK]=""
+flags[BOT_FLAGS.HOTBOOT]=0
 deep_save_json(BotPaths.flagsFile,flags)
 
 
@@ -189,9 +179,6 @@ while True:
         with open(BotPaths.pause_file,"r") as f:
             pauseStart=int(f.readline().strip())
             pauseEnd=int(f.readline().strip())
-        #with open(BotPaths.restart_file,"r") as f:
-            #shouldrestart=int(f.readline().strip())
-            #shouldrestartType=f.readline().strip()
         flags=deep_load_json(BotPaths.flagsFile)
         shouldrestart=flags[BOT_FLAGS.RESTART]
         shouldrestartType=flags[BOT_FLAGS.RESTARTTYPE]
@@ -204,8 +191,6 @@ while True:
                 lindistr=None
             
             if shouldrestart:
-                #with open(BotPaths.hotboot_file,"w") as f:
-                    #f.write(str(fromrestart))
                 flags=deep_load_json(BotPaths.flagsFile)
                 flags[BOT_FLAGS.HOTBOOT]=fromrestart
                 deep_save_json(BotPaths.flagsFile,flags)
@@ -216,8 +201,6 @@ while True:
                 else:
                     #runs on linux
                     printLog("info","Running on Linux")
-                    #with open(BotPaths.lookForUpdates,"r") as f:
-                        #tryUpdate=int(f.readline().strip())
                     tryUpdate=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.LOOKFORUPDATES]
 
                     if tryUpdate==1:
@@ -234,14 +217,19 @@ while True:
 
 
                 stdout, stderr = process.communicate()
+                printLog("debug","It's me.")
+                printLog("debug","stdout: ")
                 printLog("debug",stdout)
+                printLog("debug","stderr: ")
                 printLog("debug",stderr)
+                print(stderr)
                 if process.returncode != 0:
                     printLog("starter","Bot crashed!")
-                    printLog("error",stderr) #Python traceback
-                    writeLog("error",stderr,"crash",False,True,"w","starter.py")
+                    writeLog(logType="error",content=stderr,fileName="crash",addNumber=False,addDate=True,writeType="w",fromFile="starter.py",special=True)
+                    printLog("warning","Bot crashed!")
 
                 fromrestart=1
+                exit()
             else:
                 if lindistr==None:
                     exit()

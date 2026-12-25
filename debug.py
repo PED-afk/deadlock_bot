@@ -78,6 +78,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             i += 1
         return
     if addDate:
+        printLog("debug","Writing log file...")
         fullPath=folderPath / (fileName+str(datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))+"."+fileExtention)
         with open(fullPath,writeType) as f:
             f.write(fromFile)
@@ -85,6 +86,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             f.write(fromFunc)
             f.write("\n\n")
             f.write(content)
+        printLog("debug","Done")
         return
     
     fullPath=folderPath / (fileName+"."+fileExtention)

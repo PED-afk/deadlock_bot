@@ -128,7 +128,6 @@ class BOT_FLAGS():
     RESTART="restart"
     RESTARTTYPE="restartType"
     LOOKFORUPDATES="lookForUpdates"
-    #UPDATECHECK="updateCheck"
 
 
 WAIT_BEFORE_JOIN_CHECK=3
