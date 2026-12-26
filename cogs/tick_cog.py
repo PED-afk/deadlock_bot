@@ -54,7 +54,7 @@ class TickTick(commands.Cog):
                     if "act" in ret:
                         for act in ret["act"]:
                             if "c" in act:
-                                channel=self.bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL)
+                                channel=self.bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID)
                                 if channel is None:
                                     printLogToDc(self.bot,"error","channel can't be found.")
                                 message=await channel.send(".")

@@ -85,7 +85,8 @@ class CHANNEL_IDS():
     ROLE_CHANNEL_ID=1543701162581168228
         
     BOTS_CHANNEL_ID=1515333724269445270
-    BOT_DEBUG_CHANNEL=1524176375903420466
+    BOT_DEBUG_CHANNEL_ID=1524176375903420466
+    TEST_CHANNEL_ID=1577319324530647164
     LOUNGE_CHANNEL_ID=1510049700416327753
     
     JUST_ZIPLINE_ID=1520781404315848736
@@ -443,20 +444,21 @@ class LOBBY_CODE_FUN_MESSAGES():
 MAX_MONEY_SECURE_AFTER_GAME=500
 
 
-_EASTER=easter_western(date.today().year).strftime(DATE_FORMAT_DATE)
+_CUR_YEAR=date.today().year
+_EASTER=easter_western(_CUR_YEAR).strftime(DATE_FORMAT_DATE)
 HOLIDAYS={
     "xmas":{
         "MESSAGE":"Merry Christmas @everyone!",
         "DATE":{
-            "START":"yyyy.12.24 20:00:00",
-            "END":"yyyy.12.26 23:59:59"
+            "START":f"{_CUR_YEAR}.12.24 20:00:00",
+            "END":f"{_CUR_YEAR}.12.26 23:59:59"
         }
     },
     "new_year":{
-        "MESSAGE":"Happy New Year @everyone!",
+        "MESSAGE":f"Happy New Year @everyone!\nGood luck and Have fun in {_CUR_YEAR}!",
         "DATE":{
-            "START":"yyyy.01.01 00:00:00",
-            "END":"yyyy.01.01 01:00:00"
+            "START":f"{_CUR_YEAR+1}.01.01 00:00:00",
+            "END":f"{_CUR_YEAR+1}.01.01 01:00:00"
         }
     },
     "easter":{

@@ -19,10 +19,10 @@ class Holiday(commands.Cog):
         self.did_these=deep_load_json(BotPaths.holiday_check_file)
 
     async def cog_load(self):
-        self.tick.start()
+        self.htick.start()
 
     async def cog_unload(self):
-        self.tick.cancel()
+        self.htick.cancel()
 
     @commands.command()
     async def a(self,ctx):
@@ -32,9 +32,11 @@ class Holiday(commands.Cog):
     _hour=1
     interval=_hour*60*60
     @tasks.loop(seconds=interval)
-    async def tick(self):
+    async def htick(self):
         now=datetime.strptime(formatedCurTime(TZ),DATE_FORMAT)
         curYear=now.year
+        curMonth=now.month
+        curDay=now.day
         for key,value in self.__holidays.items():
             if key in self.did_these and self.did_these[key]==curYear:
                 continue

@@ -32,7 +32,7 @@ class Ready(commands.Cog):
     @commands.Cog.listener()
     async def on_ready(self):
         if self.bot.opSys: #skip these running on windows (this assumes we test on windows and run on linux (or other op sys))
-            asyncio.create_task(cleanChannel(self.bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL,None))
+            asyncio.create_task(cleanChannel(self.bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,None))
             #send ME the hostname and ip of the raspberry so errors can be fixed
             import socket
             import getpass

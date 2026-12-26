@@ -164,15 +164,13 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
 async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):
     """
     """
-    from own_utils import colorTextForDc
+    from own_utils import colorTextForDc, getChannelById
     
     extra=getPrintColor(logType)
     
     fromFunction = inspect.currentframe().f_back.f_code.co_name
     
-    channel=bot.get_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL)
-    if channel is None:
-        channel=await bot.fetch_channel(CHANNEL_IDS.BOT_DEBUG_CHANNEL)
+    channel=getChannelById(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID)
     
     if file!=None:
         try:
