@@ -12,14 +12,14 @@ from my_constants import ME
 
 
 #Set up the bot with a command prefix
-intents = discord.Intents.default()
-intents.messages = True
-intents.message_content = True
-intents.voice_states = True
-intents.reactions = True
-intents.members = True
-intents.guilds = True
-intents.presences = True
+intents=discord.Intents.default()
+intents.messages=True
+intents.message_content=True
+intents.voice_states=True
+intents.reactions=True
+intents.members=True
+intents.guilds=True
+intents.presences=True
 
 #later maybe remove help_command=None
 #if do:
