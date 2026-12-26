@@ -457,8 +457,8 @@ HOLIDAYS={
     "new_year":{
         "MESSAGE":f"Happy New Year @everyone!\nGood luck and Have fun in {_CUR_YEAR}!",
         "DATE":{
-            "START":f"{_CUR_YEAR+1}.01.01 00:00:00",
-            "END":f"{_CUR_YEAR+1}.01.01 01:00:00"
+            "START":f"{_CUR_YEAR}.01.01 00:00:00",
+            "END":f"{_CUR_YEAR}.01.01 01:00:00"
         }
     },
     "easter":{
