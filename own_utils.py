@@ -7,7 +7,7 @@ import time
 from dateutil.relativedelta import relativedelta
 
 from my_constants import ME, BOT_ROLE, MOD_ROLE
-from my_constants import DATE_FORMAT
+from my_constants import DATE_FORMAT, TZ
 from my_constants import CHANNEL_IDS
 from my_constants import BOT_ID
 from my_constants import FUNLOCK_SERVER_ID
@@ -215,7 +215,7 @@ async def getDictStr(d: dict, hideSome:bool=False, hideThese:dict={"hidden":"nor
 
 def format_duration(seconds: int) -> str:
     """
-    Turns a second interval into year month etc format leaving out leading zeros.\nReturns a str
+    Turns a second interval into year month etc format leaving out leading zeros. (NOT a date)\nReturns a str
     """
     units=[
         ("year", 365 * 24 * 60 * 60),
@@ -233,10 +233,12 @@ def format_duration(seconds: int) -> str:
             parts.append(f"{value} {name}{'s' if value!=1 else ''}")
     return ", ".join(parts)
 
-def formatedCurTime():
+def formatedCurTime(tz=None) -> str:
     """
-    Returns the current time in Year-Month-Day Hour:Minute:Second format
+    Returns the current time as a str
     """
+    if tz is not None:
+        return datetime.now(tz).strftime(DATE_FORMAT)
     return datetime.now().strftime(DATE_FORMAT)
 
 def date_to_timestamp(date_str):
@@ -246,7 +248,7 @@ def add_time_offset(amount: int, unit: str) -> str:
     """
     returns the curent date + <amount> in <unit>
     """
-    now=datetime.now()
+    now=datetime.now(TZ)
 
     if unit=="day":
         future=now+timedelta(days=amount)
@@ -255,15 +257,15 @@ def add_time_offset(amount: int, unit: str) -> str:
     elif unit=="minute":
         future=now+timedelta(minutes=amount)
     else:
-        raise ValueError("unit must be 'day', 'hour', or 'minute'")
-
+        raise ValueError("Unit must be 'day', 'hour', or 'minute'.")
     return future.strftime(DATE_FORMAT)
 
 def add_duration_string(time_str: str) -> datetime:
+    #time_str is NOT a DATE
     years, months, days = map(int, time_str.split()[0].split("."))
     hours, minutes, seconds = map(int, time_str.split()[1].split(":"))
     
-    now=datetime.now()
+    now=datetime.now(TZ)
     result=now+relativedelta(
         years=years,
         months=months,
@@ -290,6 +292,36 @@ def countdown_dates(target_date: str) -> dict[str, str]:
     }
     return {name: (target - offset).strftime(DATE_FORMAT) for name, offset in offsets.items()}
 
+"""def dateCompare(list1:list[str], op:str, list2:list[str]) -> bool:
+    if op not in ["==","!=",">","<",">=","<="]:
+        printLog("warning",f"Operasion not supported: {op}")
+        return False
+    if len(list1)!=len(list2):
+        printLog("warning",f"Lists are not the same length.")
+        return False
+    for a, b in zip(list1, list2):
+        try:
+            if op=="==":
+                if float(a)!=float(b):
+                    return False
+            elif op=="!=":
+                if float(a)==float(b):
+                    return False
+            elif op==">":
+                if float(a)<=float(b):
+                    return False
+            elif op=="<":
+                if float(a)>=float(b):
+                    return False
+            elif op==">=":
+                if float(a)<float(b):
+                    return False
+            elif op=="<=":
+                if float(a)>float(b):
+                    return False
+        except ValueError:
+            continue
+    return True"""
 
 def add_auto_message(bot:commands.Bot, message:str,where:str,difA:int,difMes:str,date:str):
     if difMes.removesuffix("s") not in ["hour","day","minute","second"]:
@@ -337,13 +369,25 @@ async def cleanChannel(bot:commands.Bot, channelID:int,cleanRange:int):
             pass
     printLog("info",f"Finished deleting all messages in channel: {channelID}")
 
+async def sendToChannel(bot:discord.Client, channelId:int, message:str, file:discord.File=None):
+    channel=await getChannelById(bot,channelId)
+    await channel.send(message,file=file)
+    printLog("log","Sent message to channel.")
 
+async def getChannelById(bot: discord.Client,id: int):
+    channel=bot.get_channel(id)
+    if channel is None:
+        channel=await bot.fetch_channel(id)
+    return channel
 
 async def getUserById(bot:commands.Bot, user_id:int):
     """
     Return a user object found with id
     """
-    return await bot.fetch_user(user_id)
+    user=bot.get_user(user_id)
+    if user is None:
+        user=await bot.fetch_user(user_id)
+    return user
 
 async def userHasRoleById(user:discord.User,roleId:int):
     if any(role.id==roleId for role in user.roles):

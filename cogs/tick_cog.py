@@ -10,7 +10,9 @@ from my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
 from my_constants import CHANNEL_IDS
 from my_constants import MAX_MONEY_SECURE_AFTER_GAME
 from my_constants import SECOND_BASE
+from my_constants import TZ
 from classes.file_paths import BotPaths
+from own_utils import getChannelById
 
 import time
 from datetime import datetime, timedelta
@@ -66,15 +68,15 @@ class TickTick(commands.Cog):
         
         #auto messages
         if len(self.bot.autoMessages)>0:
-            now = datetime.now()
+            now=datetime.now(TZ)
             for key, message in self.bot.autoMessages.items():
                 if not message["done"]:
                     #find channel
                     here=message["toWhere"]
                     if here=="main":
-                        channel=self.bot.get_channel(CHANNEL_IDS.LOUNGE_CHANNEL_ID)
+                        channel=await getChannelById(self.bot,CHANNEL_IDS.LOUNGE_CHANNEL_ID)
                     elif here=="own":
-                        channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
+                        channel=await getChannelById(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID)
                     else:
                         printLog("error",f"Unknown toWhere value: {here}")
                         await printLogToDc(self.bot,"error",f"Unknown toWhere value: {here}")
@@ -128,9 +130,9 @@ class TickTick(commands.Cog):
                 curTime=time.time()//1
                 timerTime=timerTime//1
                 if timerTime-curTime==60:
-                    await self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).send("1 minute remaining on the "+VOICE_CHANNEL_CAT_NAME_PREFIX+"["+name+"] timer.",delete_after=60)
+                    await getChannelById(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID).send("1 minute remaining on the "+VOICE_CHANNEL_CAT_NAME_PREFIX+"["+name+"] timer.",delete_after=60)
                 elif timerTime<=curTime:
-                    await self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).send("Moving people in category "+VOICE_CHANNEL_CAT_NAME_PREFIX+"["+name+"].",delete_after=60)
+                    await getChannelById(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID).send("Moving people in category "+VOICE_CHANNEL_CAT_NAME_PREFIX+"["+name+"].",delete_after=60)
                     for guild in self.bot.guilds:
                         category = discord.utils.get(guild.categories, name=VOICE_CHANNEL_CAT_NAME_PREFIX+"["+name+"]")
                         TARGET=discord.utils.get(category.voice_channels, name="Deadlock ["+name+"]").id

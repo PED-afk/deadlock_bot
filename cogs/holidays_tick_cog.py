@@ -1,0 +1,54 @@
+
+
+import discord
+from discord.ext import commands, tasks
+
+from datetime import datetime
+
+from my_constants import CHANNEL_IDS
+from my_constants import HOLIDAYS, DATE_FORMAT, TZ
+from classes.file_paths import BotPaths
+from own_utils import canUseCommand, formatedCurTime, sendToChannel
+from debug import printLog, printLogToDc
+from data_manage import deep_load_json, deep_save_json
+
+class Holiday(commands.Cog):
+    def __init__(self,bot):
+        self.bot=bot
+        self.__holidays=HOLIDAYS.copy()
+        self.did_these=deep_load_json(BotPaths.holiday_check_file)
+
+    async def cog_load(self):
+        self.tick.start()
+
+    async def cog_unload(self):
+        self.tick.cancel()
+
+    @commands.command()
+    async def a(self,ctx):
+        if not canUseCommand(ctx,0):
+            return
+    
+    _hour=1
+    interval=_hour*60*60
+    @tasks.loop(seconds=interval)
+    async def tick(self):
+        now=datetime.strptime(formatedCurTime(TZ),DATE_FORMAT)
+        curYear=now.year
+        for key,value in self.__holidays.items():
+            if key in self.did_these and self.did_these[key]==curYear:
+                continue
+            start=datetime.strptime(value["DATE"]["START"],DATE_FORMAT)
+            end=datetime.strptime(value["DATE"]["END"],DATE_FORMAT)
+            if start<=now<=end:
+                try:
+                    await sendToChannel(self.bot,CHANNEL_IDS.LOUNGE_CHANNEL_ID,value["MESSAGE"])
+                    self.did_these[key]=curYear
+                    self.save()
+                except Exception as e:
+                    pass
+    def save(self):
+        deep_save_json(BotPaths.holiday_check_file,self.did_these)
+
+async def setup(bot):
+    await bot.add_cog(Holiday(bot))

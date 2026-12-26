@@ -12,6 +12,7 @@ import discord
 
 from my_constants import BASE
 from my_constants import CHANNEL_IDS
+from my_constants import IGNORED__LOG_TYPES
 from classes.dc_colors import Colors
 from classes.file_paths import BotPaths
 
@@ -99,34 +100,68 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
     return
 
 def getPrintColor(logType:str)->str:
-    if logType in ["warning","error","sub_error"]:
-        return Colors.RED
+    logType=logType.removeprefix("sub_")
+    if logType in ["error","sub_error"]:
+        return Colors.RED+Colors.NEGATIVE
+    elif logType in ["warning","sub_warning"]:
+        return Colors.LIGHT_RED+Colors.FAINT
+    elif logType in ["warn_low"]:
+        return Colors.ORANGE+Colors.FAINT
     elif logType in ["debug","sub_debug"]:
         return Colors.YELLOW
     elif logType=="debug2":
-        return Colors.BROWN
-    elif logType=="log":
+        return Colors.YELLOW+Colors.FAINT
+    elif logType in ["log"]:
         return Colors.CYAN
+    elif logType=="log2":
+        return Colors.CYAN+Colors.FAINT
+    elif logType in ["input"]:
+        return Colors.PURPLE
     elif logType in ["info","sub_info"]:
         return Colors.BLUE
+    elif logType in ["info_ext"]:
+        return Colors.BLACK_ON_BLACK
     return ""
 
-def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1):
+def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str="\n"):
     """
     """
-    from own_utils import formatedCurTime
+    from own_utils import formatedCurTime #this here to avoid circle import
+    if not content:
+        return
+    if logType not in IGNORED__LOG_TYPES:
+        return
     extra=getPrintColor(logType)
     extra+=Colors.BOLD
-    #print(extra+f"[{logType.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+Colors.END,flush=True)
     fromFunction=""
     frame=inspect.currentframe()
-    for i in range(max(1,depth)):
-        try:
-            frame=frame.f_back
-            fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
-        except Exception as e:
-            break
-    print(Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True)
+    if depth!=0:
+        for i in range(abs(depth)):
+            try:
+                frame=frame.f_back
+                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
+            except Exception as e:
+                break
+        if depth>0:
+            fromFunction="->".join(reversed((fromFunction.split("<-"))))
+    else:
+        i=0
+        while True:
+            try:
+                frame=frame.f_back
+                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
+                i+=1
+            except Exception as e:
+                break
+    newLines=""
+    while content[0]=="\n":
+        newLines+="\n"
+        content=content.removeprefix("\n")
+    if newLines!="":
+        print(newLines)
+    print(Colors.CLEAR+Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
+
+
 
 
 async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):

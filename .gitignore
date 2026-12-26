@@ -9,3 +9,4 @@ debug/
 user_data.json
 degen_timer.txt
 send_these_at_time_gitignored.json
+test.py

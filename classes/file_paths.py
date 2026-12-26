@@ -3,9 +3,11 @@ from my_constants import BASE
 from pathlib import Path
 
 class BotPaths():
-    #hotboot_file = BASE / "com_files" / "hotBoot.txt"
-    #restart_file = BASE / "com_files" / "restart.txt"
-    #lookForUpdates=BASE / "com_files" / "update.txt"
+    """If the path is just a file name and ext it should only be used in deep saves/loads\n
+    Otherwise (full path) it can be used in normal loads/saves, but we should be moving away from storing changeable data in the folder where git is working.\n
+    (starter.py is not made to handle pushing to git; and without pushing local changes it won't pull)"""
+    
+    
     flagsFile="flags.json"
     
     update_check_file= BASE / "com_files" / "update_check.txt"
@@ -66,6 +68,8 @@ class BotPaths():
     autoOrgLastMentionDate_file="autoOrgLastMention.txt"
     
     exception_file=BASE / "debug" / "exception.txt"
+    
+    holiday_check_file="holidays_year.json"
 
 
     class CHILDREN_BOT_PATHS():

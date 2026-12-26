@@ -18,8 +18,10 @@ def save_json(path:str,data:dict):
     printLog("debug",f"Saved json: {path}")
     
 def load_json(filePath:str):
+    data={}
     with open(filePath,"r", encoding="utf-8") as f:
-        return json.load(f)
+        data=json.load(f)
+    return data
 
 def deep_save_json(name:str,data:dict):
     data_dir = Path(user_data_dir(APP_NAME))
@@ -29,14 +31,12 @@ def deep_save_json(name:str,data:dict):
     printLog("debug",f"Deep saved json: {name}",depth=3)
 
 def deep_load_json(fileName:str):
-    data_dir = Path(user_data_dir(APP_NAME))
-    file_path = data_dir / fileName
-
+    data_dir=Path(user_data_dir(APP_NAME))
+    file_path=data_dir / fileName
     # Load
+    data={}
     if file_path.exists():
-        data = json.loads(file_path.read_text(encoding="utf-8"))
-    else:
-        data = {}
+        data=json.loads(file_path.read_text(encoding="utf-8"))
     return data
 
 

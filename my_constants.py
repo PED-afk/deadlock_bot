@@ -2,6 +2,16 @@
 import discord
 from pathlib import Path
 
+from holidayfyi import easter_western
+from datetime import date, datetime
+
+DATE_FORMAT="%Y.%m.%d %H:%M:%S"
+DATE_FORMAT_DATE="%Y.%m.%d"
+DATE_FORMAT_TIME="%H:%M:%S"
+TZ=datetime.timezone.utc
+
+IGNORED__LOG_TYPES=[]
+
 BASE = Path(__file__).parent
 SECOND_BASE=BASE.parent / "second_deadlock_bot"
 
@@ -190,16 +200,16 @@ IAM_MESSAGE_CONTENT=(
     "\n- If you are usually available to play with (you will be pinged by people looking for players): 🎮"
     "\n- If someone is looking for players and you want to be pinged only if you appear as online: 👻"
     "\n- If you want to get notified if there is a planned custom match happening: 🎭"
-    "\n- If you want to get notifications about all server announcements (\*3): 📢"
+    "\n"r"- If you want to get notifications about all server announcements (\*3): 📢"
     "\n"
     "\n- If you made/make mods for Deadlock: ⚙️"
     "\n"
     "\n- If you know programming: ⌨️"
-    "\n- If you want to help edit the bot's code (\*)(\*2): 🤖"
+    "\n"r"- If you want to help edit the bot's code (\*)(\*2): 🤖"
     "\n"
     "\n-# (*)We will periodically check this role to grant access to the GitHub repository; until we do use `!source` to get the active link to it."
     "\n-# (*2)Getting this role won't necessarily mean you get access, we may deny your 'application'"
-    "\n-# (\*3) By \"default\" we use `@everyone` when an important announcement is posted; for less important announcement, we will use this role to ping you."
+    "\n"r"-# (\*3) By ""\"default\" we use `@everyone` when an important announcement is posted; for less important announcement, we will use this role to ping you."
     )
 
 WHO_AM_I_ROLES={
@@ -433,26 +443,27 @@ class LOBBY_CODE_FUN_MESSAGES():
 MAX_MONEY_SECURE_AFTER_GAME=500
 
 
+_EASTER=easter_western(date.today().year).strftime(DATE_FORMAT_DATE)
 HOLIDAYS={
     "xmas":{
-        "MESSAGE":"Merry Christmas!",
+        "MESSAGE":"Merry Christmas @everyone!",
         "DATE":{
-            "START":"yyyy-12-24 16:00:00",
-            "END":"yyyy-12-26 23:59:59"
+            "START":"yyyy.12.24 20:00:00",
+            "END":"yyyy.12.26 23:59:59"
         }
     },
     "new_year":{
-        "MESSAGE":"Happy New Year!",
+        "MESSAGE":"Happy New Year @everyone!",
         "DATE":{
-            "START":"yyyy-01-01 00:00:00",
-            "END":"yyyy-01-01 01:00:00"
+            "START":"yyyy.01.01 00:00:00",
+            "END":"yyyy.01.01 01:00:00"
         }
     },
     "easter":{
         "MESSAGE":"",
         "DATE":{
-            "START":"yyyy-12-24 16:00:00",
-            "END":"yyyy-12-26 23:59:59"
+            "START":f"{_EASTER} 06:00:00",
+            "END":f"{_EASTER} 23:59:59"
         }
     }
 }
@@ -484,7 +495,6 @@ HOLIDAYS={
 
 
 
-DATE_FORMAT="%Y.%m.%d %H:%M:%S"
 
 
 

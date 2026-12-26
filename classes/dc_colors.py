@@ -32,6 +32,9 @@ class Colors:
     END="\033[0m"
 
     #own finds
+    CLEAR="\033[K"
+    BLACK_ON_BLACK="\033[30;40m"
+    BLACK_ON_BLACK="\033[38;2;0;0;0;48;2;0;0;0m"
     #these dont work in dc formating
     ORANGE="\033[38;2;255;165;0m"
-    ORANGE = "\033[38;5;208m"
+    ORANGE="\033[38;5;208m"

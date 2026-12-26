@@ -3,12 +3,14 @@
 
 import discord
 from discord.ext import commands, tasks
+from pathlib import Path
+from platformdirs import user_data_dir
 
 from debug import printLog, printLogToDc, writeLog
 from my_constants import CHANNEL_IDS
-from own_utils import chooseFaceFromCategory, cleanChannel
+from own_utils import chooseFaceFromCategory, cleanChannel, sendToChannel
 from data_manage import load_txt, deep_save_json, deep_load_json
-from my_constants import ME
+from my_constants import ME, APP_NAME
 from my_constants import WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID, WARNING_MESSAGE_IN_NAMETAG_CHANNEL
 from my_constants import FLOOR_PLAN_MESSAGE, FLOOR_PLAN_MESSAGE_ID, RULES_MESSAGE, RULES_MESSAGE_ID
 from my_constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_NAME
@@ -28,7 +30,6 @@ class Ready(commands.Cog):
         self.bot=bot
 
     @commands.Cog.listener()
-    #@bot.event
     async def on_ready(self):
         if self.bot.opSys: #skip these running on windows (this assumes we test on windows and run on linux (or other op sys))
             asyncio.create_task(cleanChannel(self.bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL,None))
@@ -44,6 +45,7 @@ class Ready(commands.Cog):
             user=await self.bot.fetch_user(ME)
             #await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
             await user.send(f"```ssh {piUser}@{ip}```")
+            await user.send(file=[discord.File(Path(user_data_dir(APP_NAME)) / BotPaths.user_data_file)])
 
             #setup the bot name and profile picture
             guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
@@ -165,21 +167,17 @@ class Ready(commands.Cog):
                 channel=await self.bot.fetch_channel(here)
             await channel.send("New message!")
 
-        #thess were needed once
-        """
-        forum = self.bot.get_channel(1544085021156184214)
+        #add tags to forum
+        if False:
+            forum=self.bot.get_channel(1544085021156184214)
+            if not isinstance(forum, discord.ForumChannel):
+                raise ValueError("The specified channel is not a forum channel.")
 
-        if not isinstance(forum, discord.ForumChannel):
-            raise ValueError("The specified channel is not a forum channel.")
-
-        existing = {tag.name for tag in forum.available_tags}
-
-        for name in ["Tank","Support","Spirit Carry","Gun Carry","Spirit focus","Gun focus","Vitality focus","Lane bully","Assasin","Controll"]:
-            if name in existing:
-                continue
-
-            await forum.create_tag(name=name)
-        """
+            existing={tag.name for tag in forum.available_tags}
+            for name in ["Tank","Support","Spirit Carry","Gun Carry","Spirit focus","Gun focus","Vitality focus","Lane bully","Assasin","Controll"]:
+                if name in existing:
+                    continue
+                await forum.create_tag(name=name)
 
         
         #start the tick task
@@ -202,20 +200,9 @@ class Ready(commands.Cog):
 
         if self.bot.opSys: #skip these running on windows (same as before)
             await asyncio.gather(changeTask, editMesTask)
-
-            """
-            printLog("debug","Starting children.")
-            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-            self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
-            printLog("debug","Started children.")
-            """
-
-
+            
             face=chooseFaceFromCategory("big_eyes")
             hotboot_data=0
-            #with open(BotPaths.hotboot_file,"r") as f:
-                #hotboot_data=int(f.readline().strip())
             hotboot_data=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.HOTBOOT]
             
             channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)

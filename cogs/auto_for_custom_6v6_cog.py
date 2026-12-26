@@ -7,6 +7,7 @@ from own_utils import chooseFaceFromCategory, canUseCommand, removeRoleFromEvery
 from debug import printLogToDc, printLog
 from classes.bot_faces import Faces
 from my_constants import CHANNEL_IDS, ROLES
+from my_constants import TZ
 from my_constants import CUSTOM_MATCH_ORGANIZE_MESSAGE, FUNLOCK_SERVER_ID, CUSTOM_MATCH_REMINDER_MESSAGE,CUSTOM_MATCH_REMINDER_MESSAGE_BORDER
 from data_manage import deep_save_txt
 from classes.file_paths import BotPaths
@@ -49,7 +50,7 @@ class AutoOrganizer(commands.Cog):
         returns the timestamp of the next valid date for a custom match
         """
         
-        now=datetime.datetime.now(datetime.timezone.utc)
+        now=datetime.datetime.now(TZ)
         valid_days=[4, 5, 6]
         #no friday
         valid_days=[5, 6]
@@ -85,7 +86,7 @@ class AutoOrganizer(commands.Cog):
                 return False
         channelID=CHANNEL_IDS.PA_ID
         mentionChannelID=CHANNEL_IDS.LOUNGE_CHANNEL_ID
-        now=int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+        now=int(datetime.datetime.now(TZ).timestamp())
         c=await self.bot.fetch_channel(channelID)
         oldMessageExists=self.bot.organizedMessageID is not None and await message_exists(c,self.bot.organizedMessageID)
         if self.bot.organizedMessageTime is None or self.bot.organizedMessageTime!=self.nextMatchMessageTimeStamp() or not oldMessageExists:
@@ -111,8 +112,8 @@ class AutoOrganizer(commands.Cog):
                 await printLogToDc(self.bot,"error","",BotPaths.exception_file)
         
         # Daily notification at 12:00 UTC
-        today=datetime.datetime.now(datetime.timezone.utc).date()
-        now_utc=datetime.datetime.now(datetime.timezone.utc)
+        today=datetime.datetime.now(TZ).date()
+        now_utc=datetime.datetime.now(TZ)
         
         last_mention_date=self.bot.organizedMessageLastMention
         if now_utc.hour>=12 and last_mention_date!=today.isoformat():
