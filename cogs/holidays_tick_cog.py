@@ -35,11 +35,10 @@ class Holiday(commands.Cog):
     async def htick(self):
         now=datetime.strptime(formatedCurTime(TZ),DATE_FORMAT)
         curYear=now.year
-        curMonth=now.month
-        curDay=now.day
         for key,value in self.__holidays.items():
             if key in self.did_these and self.did_these[key]==curYear:
                 continue
+            #.replace("yyyy",curYear).replace("mm",curMonth).replace("dd",curDay)
             start=datetime.strptime(value["DATE"]["START"],DATE_FORMAT)
             end=datetime.strptime(value["DATE"]["END"],DATE_FORMAT)
             if start<=now<=end:
