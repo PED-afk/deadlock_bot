@@ -1,3 +1,10 @@
+
+
+
+
+
+from debug import printLog
+printLog("log","Importing imports.")
 import subprocess
 import sys
 import time
@@ -9,7 +16,7 @@ import shutil
 
 from pathlib import Path
 
-from debug import setupFolders, writeLog, printLog, clean, readback
+from debug import setupFolders, writeLog, clean, readback
 from classes.file_paths import BotPaths
 from my_constants import SECOND_BASE, BOT_FLAGS
 
@@ -20,6 +27,9 @@ import importlib.util
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 print(module.test())"""
+
+printLog("log","Imports done.")
+
 
 setupFolders()
 
@@ -174,7 +184,10 @@ def update():
         except Exception as e:
             printLog("error",f"Update error {e}")
 
+
+sleepPrintCount=0
 while True:
+    printLog("log","Started starter.py")
     if process is None or process.poll() is not None:
         with open(BotPaths.pause_file,"r") as f:
             pauseStart=int(f.readline().strip())
@@ -183,6 +196,8 @@ while True:
         shouldrestart=flags[BOT_FLAGS.RESTART]
         shouldrestartType=flags[BOT_FLAGS.RESTARTTYPE]
         if shouldrestart==2 and pauseStart<=datetime.now(ZoneInfo("Europe/Berlin")).hour<=pauseEnd:
+            dots="."*(sleepPrintCount%3+1)
+            printLog("log",f"Sleeping{dots}",end="\r")
             time.sleep(1*60) #1 minute
         else:
             try:
@@ -197,7 +212,8 @@ while True:
 
                 if lindistr==None:
                     #runs on windows
-                    process = subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
+                    printLog("info","Running on windows")
+                    process=subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
                 else:
                     #runs on linux
                     printLog("info","Running on Linux")

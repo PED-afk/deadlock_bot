@@ -3,14 +3,14 @@ import discord
 from pathlib import Path
 
 from holidayfyi import easter_western
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 DATE_FORMAT="%Y.%m.%d %H:%M:%S"
 DATE_FORMAT_DATE="%Y.%m.%d"
 DATE_FORMAT_TIME="%H:%M:%S"
-TZ=datetime.timezone.utc
+TZ=timezone.utc
 
-IGNORED__LOG_TYPES=[]
+IGNORED_LOG_TYPES=[]
 
 BASE = Path(__file__).parent
 SECOND_BASE=BASE.parent / "second_deadlock_bot"

@@ -3,7 +3,6 @@
 
 import datetime
 import os
-#import traceback
 from pathlib import Path
 import shutil
 from discord.ext import commands
@@ -12,9 +11,8 @@ import discord
 
 from my_constants import BASE
 from my_constants import CHANNEL_IDS
-from my_constants import IGNORED__LOG_TYPES
+from my_constants import IGNORED_LOG_TYPES
 from classes.dc_colors import Colors
-from classes.file_paths import BotPaths
 
 
 def setupFolders():
@@ -129,7 +127,7 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
     from own_utils import formatedCurTime #this here to avoid circle import
     if not content:
         return
-    if logType not in IGNORED__LOG_TYPES:
+    if logType in IGNORED_LOG_TYPES:
         return
     extra=getPrintColor(logType)
     extra+=Colors.BOLD
@@ -153,10 +151,9 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
                 i+=1
             except Exception as e:
                 break
-    newLines=""
-    while content[0]=="\n":
-        newLines+="\n"
-        content=content.removeprefix("\n")
+    
+    newLines=content[:len(content)-len(content.lstrip("\n"))]
+    content=content.lstrip("\n")
     if newLines!="":
         print(newLines)
     print(Colors.CLEAR+Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
