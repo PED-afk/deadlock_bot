@@ -99,54 +99,57 @@ def enable_ssh():
 
 def update():
     # Try git pull first
-    returnLater=False
-    try:
-        result = subprocess.run(["git", "pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
-        if result.returncode == 0:
-            printLog("log",f"Git pull successful: {result.stdout.strip()}")
-            with open(BotPaths.update_check_file,"a") as f:
-                f.write("\n")
-                f.write("An update was found and applied from github.")
-            returnLater=True
-        else:
-            printLog("warning",f"Git pull failed: {result.stderr.strip()}")
-            with open(BotPaths.update_check_file,"a") as f:
-                f.write("\n")
-                f.write(result.stderr.strip())
+    if not tryedToPullGit:
+        returnLater=False
+        try:
+            result=subprocess.run(["git", "pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
+            tryedToPullGit=True
+            if result.returncode == 0:
+                printLog("log",f"Git pull successful: {result.stdout.strip()}")
+                with open(BotPaths.update_check_file,"a") as f:
+                    f.write("\n")
+                    f.write("An update was found and applied from github.")
+                returnLater=True
+            else:
+                printLog("warning",f"Git pull failed: {result.stderr.strip()}")
+                with open(BotPaths.update_check_file,"a") as f:
+                    f.write("\n")
+                    f.write(result.stderr.strip())
 
-    except Exception as e:
-        printLog("warning",f"Git pull error: {e}\nTrying USB method.")
-        with open(BotPaths.update_check_file,"a") as f:
-            f.write("\n")
-            f.write(str(e))
-
-    #leave this here
-    printLog("info","")
-    printLog("info","Pulling second")
-    printLog("info","")
-    try:
-        from dotenv import load_dotenv
-        load_dotenv()
-        result = subprocess.run(["git", "-C", SECOND_BASE,"pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
-        if result.returncode == 0:
-            printLog("log",f"2nd git pull successful: {result.stdout.strip()}")
+        except Exception as e:
+            printLog("warning",f"Git pull error: {e}\nTrying USB method.")
             with open(BotPaths.update_check_file,"a") as f:
                 f.write("\n")
-                f.write("An update was found and applied from github. (2)")
-        else:
-            printLog("warning",f"Git pull failed: {result.stderr.strip()} (2)")
+                f.write(str(e))
+        
+
+        #leave this here
+        printLog("info","")
+        printLog("info","Pulling second")
+        printLog("info","")
+        try:
+            from dotenv import load_dotenv
+            load_dotenv()
+            result = subprocess.run(["git", "-C", SECOND_BASE,"pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
+            if result.returncode == 0:
+                printLog("log",f"2nd git pull successful: {result.stdout.strip()}")
+                with open(BotPaths.update_check_file,"a") as f:
+                    f.write("\n")
+                    f.write("An update was found and applied from github. (2)")
+            else:
+                printLog("warning",f"Git pull failed: {result.stderr.strip()} (2)")
+                with open(BotPaths.update_check_file,"a") as f:
+                    f.write("\n")
+                    f.write(result.stderr.strip())
+
+        except Exception as e:
+            printLog("warning",f"Git pull error: {e} (2)")
             with open(BotPaths.update_check_file,"a") as f:
                 f.write("\n")
-                f.write(result.stderr.strip())
-
-    except Exception as e:
-        printLog("warning",f"Git pull error: {e} (2)")
-        with open(BotPaths.update_check_file,"a") as f:
-            f.write("\n")
-            f.write(str(e))
-    printLog("info","")
-    printLog("info","Pulling second done")
-    printLog("info","")
+                f.write(str(e))
+        printLog("info","")
+        printLog("info","Pulling second done")
+        printLog("info","")
     
     if returnLater:
         return
@@ -186,6 +189,9 @@ def update():
 
 
 sleepPrintCount=0
+
+#this is so the bot remains functional even if it can't update
+tryedToPullGit=False
 while True:
     printLog("log","Started starter.py")
     if process is None or process.poll() is not None:
