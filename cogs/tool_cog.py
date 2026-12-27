@@ -8,7 +8,7 @@ from own_utils import chooseFaceFromCategory, canUseCommand, countdown_dates, ad
 from my_constants import WHO_AM_I_ROLES
 from my_constants import DATE_FORMAT
 from my_constants import CHANNEL_IDS
-from debug import printLogToDc, printLog
+from debug import printLogToDc
 from classes.file_paths import BotPaths
 from data_manage import save_json
 
@@ -25,7 +25,7 @@ class Tools(commands.Cog):
 
             role=ctx.guild.get_role(role_id)
             if role is None:
-                printLog("error","`ping if online` role not found.")
+                self.bot.logger.printLog("error","`ping if online` role not found.")
                 return
             online_members=[member.mention for member in role.members if member.status == discord.Status.online and member.id!=ctx.author.id]
             mentions="\n".join(online_members)

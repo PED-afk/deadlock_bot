@@ -6,21 +6,19 @@ import platform
 from pathlib import Path
 import random
 
-from own_utils import chooseFaceFromCategory, activeTimerExists, canUseCommand, getDictStr, colorTextForDc, colorTextForDcRainbow
+from own_utils import chooseFaceFromCategory, canUseCommand, getDictStr
 from data_manage import save_json, load_json, load_txt, deep_save_json, deep_save_txt
 from my_constants import ME, BOT_ROLE
 from my_constants import DATE_FORMAT
 from my_constants import CHANNEL_IDS, SPECIALCHARACTERS
 from pi_specific import getAll
-from debug import printLog, printLogToDc
+from debug import printLogToDc
 from data_manage import load_json
 from classes.bot_faces import Faces
 
-from classes.button import Button, MultButton
 from classes.find_rem import FindRem
 from classes.run_home import runHome
 from classes.file_paths import BotPaths
-from classes.dc_colors import Colors
 
 
 #there should be no commands here
@@ -242,7 +240,7 @@ class Unorganized(commands.Cog):
             await ctx.reply("Bot version: "+self.bot.version+" "+self.bot.versionSTR+"\nOS: "+winlin+"\nHardware I'm living on: "+cpu+"\nI've been running for: "+str(hours)+" hours, "+str(minutes)+" minutes and "+str(seconds)+" seconds."+extra)
             if lindistr!=None:
                 await ctx.reply(getAll()+"\n"+lindistr["PRETTY_NAME"],delete_after=30)
-                printLog("info",getAll()+"\n"+lindistr["PRETTY_NAME"])
+                self.bot.logger.printLog("info",getAll()+"\n"+lindistr["PRETTY_NAME"])
                 #await ctx.send("Fun fact: Most likely I'm running on a rasberry pi 5. :D\nLinux dist: "+lindistr["PRETTY_NAME"],delete_after=30)
 
     @commands.command()

@@ -13,11 +13,12 @@ import discord
 from discord.ext import commands, tasks
 
 from classes.child_bot_classes import Music
-from debug import printLog, printLogToDc
+from debug import printLogToDc
 from my_constants import CHANNEL_IDS
 from my_constants import FUNLOCK_SERVER_ID, REMLING_NAMES
 from my_constants import BOT_MESSAGES
 from classes.file_paths import BotPaths
+from logPrinter.logPrinter import Logger
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()
@@ -33,7 +34,7 @@ intents.presences = True
 
 bot_id=int(sys.argv[1])
 if 2<bot_id or bot_id<0:
-    printLog("sub_error",f"ID out of range: {bot_id}")
+    Logger().printLog("sub_error",f"ID out of range: {bot_id}")
     exit()
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
@@ -46,7 +47,7 @@ async def on_ready():
     
     guild=bot.get_guild(FUNLOCK_SERVER_ID)
     name=REMLING_NAMES[f"M{bot.id}"][FUNLOCK_SERVER_ID]
-    printLog("sub_debug",name)
+    bot.logger.printLog("sub_debug",name)
     if guild:
         await guild.me.edit(nick=name)
     tick.start()
@@ -60,10 +61,10 @@ async def on_message(message):
 @tasks.loop(seconds=1)
 async def tick():
     name=BotPaths.CHILDREN_BOT_PATHS.MUSIC
-    #printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
+    #self.bot.logger.printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
     with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(bot.id)+".txt"),"r") as f:
         if f.readline().strip()=='1':
-            printLog("sub_info","Sub stop request recieved. Stopping!")
+            bot.logger.printLog("sub_info","Sub stop request recieved. Stopping!")
             printLogToDc(bot,"sub_debug","Music child stoped.")
             await bot.close()
 

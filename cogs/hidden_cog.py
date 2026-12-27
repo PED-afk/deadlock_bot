@@ -11,9 +11,8 @@ import yt_dlp
 from own_utils import chooseFaceFromCategory, canUseCommand, format_duration, cleanChannel, getUserById
 from my_constants import CHANNEL_IDS, SPECIALCHARACTERS
 from user_bot_interaction import interact, getInteractValue, getGlobalInteractValue
-from debug import printLogToDc, printLog
 from classes.file_paths import BotPaths
-from my_constants import USER_CLEVER, FUNLOCK_SERVER_ID, BASE
+from my_constants import USER_CLEVER, BASE
 from classes.bot_faces import Faces
 from debug import setupFolders
 
@@ -57,10 +56,10 @@ class Hiddens(commands.Cog):
             elapsed=time.monotonic()-start_time
             self.bot.debuge=None
             if error:
-                printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
+                self.bot.logger.printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
                 self.bot.debuge=error
             else:
-                printLog("debug",f"Playback finished after {elapsed:.2f}s")
+                self.bot.logger.printLog("debug",f"Playback finished after {elapsed:.2f}s")
             self.bot.debug=f"{elapsed:.2f}"
             loop.call_soon_threadsafe(finished.set)
 
@@ -69,13 +68,13 @@ class Hiddens(commands.Cog):
         try:
             source=discord.PCMVolumeTransformer(discord.FFmpegPCMAudio(path,before_options="-nostdin",options="-loglevel warning",),volume=max(0.0, min(2.0, volume)))
             vc.play(source, after=after_playing)
-            printLog("debug", f"Started playback: {path}")
+            self.bot.logger.printLog("debug", f"Started playback: {path}")
             await finished.wait()
-            await printLogToDc(self.bot,"debug",self.bot.debug)
+            await self.bot.logger.printLogToDc(self.bot,"debug",self.bot.debug)
             if self.bot.debuge is not None:
-                await printLogToDc(self.bot,"debug",self.bot.debuge)
+                await self.bot.logger.printLogToDc(self.bot,"debug",self.bot.debuge)
         except Exception as e:
-            printLog("error",f"Could not play {path}: {e!r}")
+            self.bot.logger.printLog("error",f"Could not play {path}: {e!r}")
             raise
 
         finally:

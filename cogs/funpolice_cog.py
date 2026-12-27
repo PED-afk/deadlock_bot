@@ -1,20 +1,10 @@
 
 import discord
 from discord.ext import commands, tasks
-import asyncio
-import time
-import random
-import shutil
-
-import yt_dlp
 
 from own_utils import chooseFaceFromCategory, canUseCommand, getUserById
-from my_constants import CHANNEL_IDS, SPECIALCHARACTERS
-from debug import printLogToDc, printLog
-from classes.file_paths import BotPaths
-from my_constants import USER_CLEVER
+from my_constants import SPECIALCHARACTERS
 from classes.bot_faces import Faces
-from debug import setupFolders
 
 #to tell users if their jokes are not very good
 

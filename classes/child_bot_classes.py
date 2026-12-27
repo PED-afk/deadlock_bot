@@ -11,7 +11,7 @@ from pathlib import Path
 from classes.file_paths import BotPaths
 from data_manage import load_json, save_json, deep_load_txt, deep_load_json, load_txt, deep_save_json, deep_save_txt
 from my_constants import APP_NAME
-from debug import printLog
+from logPrinter.logPrinter import Logger
 
 
 class Test(commands.Bot):
@@ -19,7 +19,8 @@ class Test(commands.Bot):
         await self.load_extension("cogs.test_child_bot_cogs.test_cog")
         pass
     
-    def __init__(self, *args, **kwargs):
+    def __init__(self, logger:Logger, *args, **kwargs):
+        self.logger=logger
         super().__init__(*args, **kwargs)
         
         def opsysCheck():
@@ -38,7 +39,7 @@ class Test(commands.Bot):
 
         
     def saveAll(self):
-        printLog("debug","Nothing to save yet.")
+        self.logger.printLog("debug","Nothing to save yet.")
 
 
 
@@ -47,7 +48,8 @@ class Music(commands.Bot):
         await self.load_extension("cogs.music_bot_cogs.music_cog")
         await self.load_extension("cogs.show_errors_cog")
     
-    def __init__(self, id, *args, **kwargs):
+    def __init__(self, logger:Logger, *args, **kwargs):
+        self.logger=logger
         super().__init__(*args, **kwargs)
         
         def opsysCheck():
@@ -75,6 +77,6 @@ class Music(commands.Bot):
 
         
     def saveAll(self):
-        printLog("debug","Nothing to save yet.")
+        self.logger.printLog("debug","Nothing to save yet.")
 
 

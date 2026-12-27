@@ -4,7 +4,7 @@
 import discord
 from discord.ext import commands, tasks
 
-from debug import printLog, printLogToDc
+from debug import printLogToDc
 from my_constants import SuggestionForum
 from my_constants import CHANNEL_IDS
 
@@ -28,17 +28,17 @@ class ThreadMod(commands.Cog):
         tag=discord.utils.get(forum.available_tags, id=SuggestionForum.SuggestionTags.NEW)
 
         if tag is None:
-            printLog("error",f"Tag {SuggestionForum.SuggestionTags.NEW} not found")
+            self.bot.logger.printLog("error",f"Tag {SuggestionForum.SuggestionTags.NEW} not found")
             return
 
         try:
             await thread.edit(applied_tags=[*thread.applied_tags, tag])
-            printLog("info",f"Applied tag: '{tag.name}' to: {(thread.name if len(thread.name)<20 else thread.name[:20]+'...')}")
+            self.bot.logger.printLog("info",f"Applied tag: '{tag.name}' to: {(thread.name if len(thread.name)<20 else thread.name[:20]+'...')}")
         except discord.Forbidden:
-            printLog("error","Bot does not have permission to edit the post.")
+            self.bot.logger.printLog("error","Bot does not have permission to edit the post.")
             printLogToDc(self.bot,"error","Bot does not have permission to edit the post.")
         except discord.HTTPException as e:
-            printLog("error",f"Failed to apply tag: {e}")
+            self.bot.logger.printLog("error",f"Failed to apply tag: {e}")
             printLogToDc(self.bot,"error",f"Failed to apply tag: {e}")
 
     @commands.Cog.listener()
@@ -112,18 +112,18 @@ class ThreadMod(commands.Cog):
                 await after.edit(locked=True,archived=True)
 
             if acc_added:
-                printLog("info", f"Suggestion accepted: {after.name}")
+                self.bot.logger.printLog("info", f"Suggestion accepted: {after.name}")
             elif rej_added:
-                printLog("info", f"Suggestion rejected: {after.name}")
+                self.bot.logger.printLog("info", f"Suggestion rejected: {after.name}")
             elif cant_added:
-                printLog("info", f"Suggestion marked \"can't\": {after.name}")
+                self.bot.logger.printLog("info", f"Suggestion marked \"can't\": {after.name}")
 
         except discord.Forbidden:
-            printLog("error","Bot does not have permission to modify/lock the post.")
+            self.bot.logger.printLog("error","Bot does not have permission to modify/lock the post.")
             printLogToDc(self.bot,"error","Bot does not have permission to modify/lock the post.")
 
         except discord.HTTPException as e:
-            printLog("error", f"Discord API error: {e}")
+            self.bot.logger.printLog("error", f"Discord API error: {e}")
 
 
 

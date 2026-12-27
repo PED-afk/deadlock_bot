@@ -6,7 +6,6 @@ from discord.ext import commands, tasks
 from my_constants import MUSIC_BOT_IDS, FUNLOCK_SERVER_ID, BOT_ID
 from classes.file_paths import BotPaths
 from own_utils import canUseCommand, getUserById
-from debug import printLog, printLogToDc
 
 
 class ChildStarter(commands.Cog):
@@ -38,8 +37,8 @@ class ChildStarter(commands.Cog):
     async def getAutoChildren(self,ctx):
         if not await canUseCommand(ctx,0):
             return
-        await printLogToDc(self.bot,"debug",str(self.autoUpdate))
-        printLog("debug",str(self.autoUpdate))
+        await self.bot.logger.printLogToDc(self.bot,"debug",str(self.autoUpdate))
+        self.bot.logger.printLog("debug",str(self.autoUpdate))
         await ctx.message.delete()
     
     @tasks.loop(seconds=1)
@@ -50,18 +49,18 @@ class ChildStarter(commands.Cog):
                 try:
                     member=await guild.fetch_member(botId)
                 except discord.NotFound:
-                    #printLog("warning", f"Member {botId} not found.")
+                    #self.bot.logger.printLog("warning", f"Member {botId} not found.")
                     return False
                 except discord.HTTPException as e:
-                    #printLog("warning", f"Could not fetch member {botId}: {e}")
+                    #self.bot.logger.printLog("warning", f"Could not fetch member {botId}: {e}")
                     return False
             if member.voice is None:
-                #printLog("debug", f"Member {botId} has no voice state.")
+                #self.bot.logger.printLog("debug", f"Member {botId} has no voice state.")
                 return False
             if member.voice.channel is None:
                 return False
 
-            printLog("debug",f"Member {botId} is in voice channel {member.voice.channel.name}")
+            self.bot.logger.printLog("debug",f"Member {botId} is in voice channel {member.voice.channel.name}")
             return True
 
         
@@ -74,17 +73,17 @@ class ChildStarter(commands.Cog):
 
         #start new bot if prev is busy
         if await botInVoice(self.guild,BOT_ID):
-            printLog("debug","Main in voice.")
+            self.bot.logger.printLog("debug","Main in voice.")
             if not await botInVoice(self.guild,MUSIC_BOT_IDS.M0):
-                printLog("debug","Starting 1st music child.")
+                self.bot.logger.printLog("debug","Starting 1st music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][0]=1
             if await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M1):
-                printLog("debug","Starting 2nd music child.")
+                self.bot.logger.printLog("debug","Starting 2nd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][1]=1
             if await botInVoice(self.guild,MUSIC_BOT_IDS.M0) and await botInVoice(self.guild,MUSIC_BOT_IDS.M1) and not await botInVoice(self.guild,MUSIC_BOT_IDS.M2):
-                printLog("debug","Starting 3rd music child.")
+                self.bot.logger.printLog("debug","Starting 3rd music child.")
                 self.bot.start_other(BotPaths.CHILDREN_BOT_PATHS.MUSIC)
                 self.running["M"][2]=1
         
@@ -102,7 +101,7 @@ class ChildStarter(commands.Cog):
 
     @commands.Cog.listener()
     async def on_voice_state_update(self, member, before, after):
-        printLog(
+        self.bot.logger.printLog(
             "debug",
             f"VOICE UPDATE: {member.id} | "
             f"Before: {before.channel} | "

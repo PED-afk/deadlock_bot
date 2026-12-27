@@ -5,9 +5,8 @@ import asyncio
 import time
 
 from own_utils import chooseFaceFromCategory, canUseCommand, colorTextForDc
-from debug import printLog
+from logPrinter.logPrinter import _Colors
 from my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
-from classes.dc_colors import Colors
 
 #commands to control the timer function
 #moved here from main file
@@ -49,7 +48,7 @@ class Timer(commands.Cog):
                             if member.bot:
                                 continue
                             if member.global_name=="PurpleEarthDragon":
-                                names.append(colorTextForDc(member.global_name,Colors.PURPLE)+" "+chooseFaceFromCategory("love"))
+                                names.append(colorTextForDc(member.global_name,_Colors.PURPLE)+" "+chooseFaceFromCategory("love"))
                             else:
                                 names.append(member.global_name)
                 

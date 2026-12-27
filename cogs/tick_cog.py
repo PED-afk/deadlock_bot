@@ -5,7 +5,7 @@ import discord
 from discord.ext import commands, tasks
 
 from data_manage import save_json, deep_load_txt, deep_save_txt
-from debug import printLog, printLogToDc
+from debug import printLogToDc
 from my_constants import VOICE_CHANNEL_CAT_NAME_PREFIX
 from my_constants import CHANNEL_IDS
 from my_constants import MAX_MONEY_SECURE_AFTER_GAME
@@ -43,14 +43,14 @@ class TickTick(commands.Cog):
                 module.main({"b":self.bot,"d":"t"})
                 if self.bot.tsnskwii==-1:
                     ret=module.main({"s":self.bot.tsnskwii})
-                    printLog("info",f"Returned: {ret}")
+                    self.bot.logger.printLog("info",f"Returned: {ret}")
                     self.bot.tsnskwii=int(deep_load_txt(ret["f"],ret["a"]))
                     if self.bot.tsnskwii==-1:
                         self.bot.tsnskwii=0
                         deep_save_txt(ret["f"],str(self.bot.tsnskwii),ret["a"])
                 else:
                     ret=module.main({"s":self.bot.tsnskwii})
-                    printLog("info",f"Returned: {ret}")
+                    self.bot.logger.printLog("info",f"Returned: {ret}")
                     if "act" in ret:
                         for act in ret["act"]:
                             if "c" in act:
@@ -78,7 +78,7 @@ class TickTick(commands.Cog):
                     elif here=="own":
                         channel=await getChannelById(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID)
                     else:
-                        printLog("error",f"Unknown toWhere value: {here}")
+                        self.bot.logger.printLog("error",f"Unknown toWhere value: {here}")
                         await printLogToDc(self.bot,"error",f"Unknown toWhere value: {here}")
                         self.bot.autoMessages[key]["done"]=True
                         save_json(BotPaths.autoMessage_file_gitignored,self.bot.autoMessages)
@@ -105,7 +105,7 @@ class TickTick(commands.Cog):
                         #approx: 365 days per year
                         difference=timedelta(days=365*amount)
                     else:
-                        printLog("error",f"Unknown measurement: {measurement}")
+                        self.bot.logger.printLog("error",f"Unknown measurement: {measurement}")
                         await printLogToDc(self.bot,"error",f"Unknown measurement: {measurement}")
                         self.bot.autoMessages[key]["done"]=True
                         save_json(BotPaths.autoMessage_file_gitignored,self.bot.autoMessages)

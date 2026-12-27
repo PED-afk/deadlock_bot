@@ -4,9 +4,6 @@ import discord
 from discord.ext import commands, tasks
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from my_constants import CHANNEL_IDS
-from debug import printLogToDc, printLog
-from classes.file_paths import BotPaths
 from classes.shop_views import ChooseShopCategory
 
 #tools for everyone

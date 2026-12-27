@@ -9,11 +9,11 @@ from discord.ext import commands
 import inspect
 import discord
 
-from my_constants import BASE
+from my_constants import BASE, IGNORED_LOG_TYPES
 from my_constants import CHANNEL_IDS
-from my_constants import IGNORED_LOG_TYPES
-from classes.dc_colors import Colors
 
+from logPrinter.logPrinter import _getPrintColor, Logger
+logger=Logger(IGNORED_LOG_TYPES)
 
 def setupFolders():
     """
@@ -77,7 +77,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             i += 1
         return
     if addDate:
-        printLog("debug","Writing log file...")
+        logger.printLog("debug","Writing log file...")
         fullPath=folderPath / (fileName+str(datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))+"."+fileExtention)
         with open(fullPath,writeType) as f:
             f.write(fromFile)
@@ -85,7 +85,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             f.write(fromFunc)
             f.write("\n\n")
             f.write(content)
-        printLog("debug","Done")
+        logger.printLog("debug","Done")
         return
     
     fullPath=folderPath / (fileName+"."+fileExtention)
@@ -97,81 +97,15 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
         f.write(content)
     return
 
-def getPrintColor(logType:str)->str:
-    logType=logType.removeprefix("sub_")
-    if logType in ["error","sub_error"]:
-        return Colors.RED+Colors.NEGATIVE
-    elif logType in ["warning","sub_warning"]:
-        return Colors.LIGHT_RED+Colors.FAINT
-    elif logType in ["warn_low"]:
-        return Colors.ORANGE+Colors.FAINT
-    elif logType in ["debug","sub_debug"]:
-        return Colors.YELLOW
-    elif logType=="debug2":
-        return Colors.YELLOW+Colors.FAINT
-    elif logType in ["log"]:
-        return Colors.CYAN
-    elif logType=="log2":
-        return Colors.CYAN+Colors.FAINT
-    elif logType in ["input"]:
-        return Colors.PURPLE
-    elif logType in ["info","sub_info"]:
-        return Colors.BLUE
-    elif logType in ["info_ext"]:
-        return Colors.BLACK_ON_BLACK
-    return ""
-
-def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str="\n"):
-    """
-    """
-    from own_utils import formatedCurTime #this here to avoid circle import
-    if not content:
-        return
-    if logType in IGNORED_LOG_TYPES:
-        return
-    extra=getPrintColor(logType)
-    extra+=Colors.BOLD
-    fromFunction=""
-    frame=inspect.currentframe()
-    if depth!=0:
-        for i in range(abs(depth)):
-            try:
-                frame=frame.f_back
-                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
-            except Exception as e:
-                break
-        if depth>0:
-            fromFunction="->".join(reversed((fromFunction.split("<-"))))
-    else:
-        i=0
-        while True:
-            try:
-                frame=frame.f_back
-                fromFunction+=("<-" if i!=0 else "")+frame.f_code.co_name
-                i+=1
-            except Exception as e:
-                break
-    
-    newLines=content[:len(content)-len(content.lstrip("\n"))]
-    content=content.lstrip("\n")
-    if newLines!="":
-        print(newLines)
-    print(Colors.CLEAR+Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(Colors.END if not colorAll else "")+f"  {content}"+(Colors.END if colorAll else ""),flush=True,end=end)
-
-
-
 
 async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):
     """
     """
     from own_utils import colorTextForDc, getChannelById
-    
-    extra=getPrintColor(logType)
-    
+    extra=_getPrintColor(logType)
     fromFunction = inspect.currentframe().f_back.f_code.co_name
     
     channel=getChannelById(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID)
-    
     if file!=None:
         try:
             sendFile=discord.File(file)
@@ -181,7 +115,7 @@ async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,
                 sendFile.filename=fileName+"."+oldFileExtention
             await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
         except Exception as e:
-            printLog("error",e)
+            logger.printLog("error",e)
             await printLogToDc(bot,"error",e)
     else:
         await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")

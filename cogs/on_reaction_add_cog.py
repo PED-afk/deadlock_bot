@@ -4,7 +4,6 @@
 import discord
 from discord.ext import commands, tasks
 
-from debug import printLog, printLogToDc
 from my_constants import COLORED_ROLES, WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID
 from my_constants import ROLES
 
@@ -25,12 +24,12 @@ class ReactionAddRemove(commands.Cog):
         elif payload.message_id==self.bot.organizedMessageID:
             lookingAt="customMatch"
         else:
-            printLog("event","User reacted to other message")
+            self.bot.logger.printLog("event","User reacted to other message")
             return
 
         # Ignore the bot reacting to the message
         if payload.user_id==self.bot.user.id:
-            printLog("event","Reaction added by bot")
+            self.bot.logger.printLog("event","Reaction added by bot")
             return
         
         role_id=None
@@ -48,19 +47,19 @@ class ReactionAddRemove(commands.Cog):
             role_id=ROLES.CUSTOM_MATCH_PART
         
         if role_id is None:
-            printLog("event","Can't find role ID.")
+            self.bot.logger.printLog("event","Can't find role ID.")
             return
         guild=self.bot.get_guild(payload.guild_id)
         if guild is None:
-            printLog("event","Can't find guild.")
+            self.bot.logger.printLog("event","Can't find guild.")
             return
         member=guild.get_member(payload.user_id)
         role=guild.get_role(role_id)
         if member is None or role is None:
-            printLog("event","Can't find member or role")
+            self.bot.logger.printLog("event","Can't find member or role")
             return
         await member.add_roles(role)
-        printLog("event","Role added successfuly")
+        self.bot.logger.printLog("event","Role added successfuly")
 
 
     @commands.Cog.listener()

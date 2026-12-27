@@ -3,7 +3,6 @@ import discord
 from discord.ext import commands, tasks
 
 from own_utils import chooseFaceFromCategory, canUseCommand
-from debug import printLogToDc, printLog
 from classes.bot_faces import Faces
 
 #fun little commands but they aren't hidden

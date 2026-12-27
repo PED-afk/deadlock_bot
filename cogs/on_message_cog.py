@@ -136,7 +136,7 @@ class OnMessage(commands.Cog):
 
         #was the bot greeted by a user after a long enough time
         #reply to the greet
-        greetAmount=await wasGreeted(message,self.bot.user.id)
+        greetAmount=await wasGreeted(self.bot,message,self.bot.user.id)
         if greetAmount!=0 and time.time()>=self.bot.user_data[idSTR]["hidden"]["greetMessageCD"]:
             self.bot.user_data[idSTR]["hidden"]["messageCD"]=time.time()+self.bot.greetCD
             await message.reply(botGreets(greetAmount,message.author.mention))

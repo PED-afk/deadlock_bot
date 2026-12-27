@@ -6,7 +6,6 @@ import random
 
 from my_constants import BOT_INTERACTION_TIMEOUT, ACCEPTED_GREETS, GREET_RESPONSES, GREET_SEARCH_LIMIT, BOT_SECRET_NICKNAMES
 from own_utils import chooseFaceFromCategory
-from debug import printLog
 from classes.bot_faces import Faces
 
 def checkPastInteractions(data:dict) -> dict:
@@ -62,7 +61,7 @@ def getGlobalInteractValue(bot:commands.Bot,interact_type:str) -> int:
     return value
 
 
-async def wasGreeted(message,id) -> int:
+async def wasGreeted(bot,message,id) -> int:
     wasReference=False
     referenced=None
     if message.reference and message.reference.message_id:
@@ -77,7 +76,7 @@ async def wasGreeted(message,id) -> int:
         #idk if I want to create an alg to decide if a greet message was for the bot or someone else
         async for msg in message.channel.history(limit=GREET_SEARCH_LIMIT, before=message):
             previous_message=msg.content
-            printLog("info",previous_message)
+            bot.logger.printLog("info",previous_message)
     #if any(i in ACCEPTED_GREETS for i in previous_message.split(" ")):
     #dont use
     #message can contain stuff we check for but is not a great

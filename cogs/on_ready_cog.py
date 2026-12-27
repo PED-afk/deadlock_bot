@@ -6,7 +6,7 @@ from discord.ext import commands, tasks
 from pathlib import Path
 from platformdirs import user_data_dir
 
-from debug import printLog, printLogToDc, writeLog
+from debug import printLogToDc, writeLog
 from my_constants import CHANNEL_IDS
 from own_utils import chooseFaceFromCategory, cleanChannel, sendToChannel
 from data_manage import load_txt, deep_save_json, deep_load_json
@@ -57,46 +57,46 @@ class Ready(commands.Cog):
                 pfp_files=list(BotPaths.pfp_folder.glob("*.jpg"))
                 if pfp_files:
                     pfp_path=random.choice(pfp_files)
-                    printLog("info",f"Chosen PFP: `{pfp_path}`.")
+                    self.bot.logger.printLog("info",f"Chosen PFP: `{pfp_path}`.")
                     try:
                         with pfp_path.open("rb") as f:
                             await self.bot.user.edit(avatar=f.read())
-                        printLog("info",f"Changed PFP to `{pfp_path.name}`.")
+                        self.bot.logger.printLog("info",f"Changed PFP to `{pfp_path.name}`.")
                     except Exception as e:
-                        printLog("error",f"Exception {type(e).__name__} when changing profile picture.")
+                        self.bot.logger.printLog("error",f"Exception {type(e).__name__} when changing profile picture.")
                     
                     #change name(role) color accordingly
                     botRole=guild.get_role(ROLES.BOT_ROLE_NOT_AUTO_CREATED)
                     if botRole is not None:
                         find=pfp_path.name.lower()
                         rgb=next((self.bot.characters[i]["color"] for i in self.bot.characters if i.lower().removeprefix("the ").split(" ")[0] in find),None)
-                        printLog("debug","rgb variable assigned.")
+                        self.bot.logger.printLog("debug","rgb variable assigned.")
                         if rgb is None:
-                            printLog("error",f"Couldn't find color to match profile picture {pfp_path.name}.")
+                            self.bot.logger.printLog("error",f"Couldn't find color to match profile picture {pfp_path.name}.")
                             await printLogToDc(self.bot,"error",f"Couldn't find color to match profile picture {pfp_path.name}.")
                             rgb=[200,0,200]
                         color=discord.Color.from_rgb(*rgb)
-                        printLog("debug","Changing role color.")
+                        self.bot.logger.printLog("debug","Changing role color.")
                         try:
                             await botRole.edit(color=color)
-                            printLog("info","Changed role color.")
+                            self.bot.logger.printLog("info","Changed role color.")
                         except Exception as e:
-                            printLog("error",f"Exception {type(e).__name__} when changing role color.")
+                            self.bot.logger.printLog("error",f"Exception {type(e).__name__} when changing role color.")
                     else:
-                        printLog("error","Couldn't find bot role.")
+                        self.bot.logger.printLog("error","Couldn't find bot role.")
                 else:
-                    printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
-                printLog("debug","PFP update done.")
+                    self.bot.logger.printLog("error",f"No .jpg files found in `{BotPaths.pfp_folder}`.")
+                self.bot.logger.printLog("debug","PFP update done.")
             
             changeTask=asyncio.create_task(changePFP())
 
 
-        printLog("info",f"Bot connected as {self.bot.user}")
+        self.bot.logger.printLog("info",f"Bot connected as {self.bot.user}")
 
         guild = self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).guild
         self.bot.tree.copy_global_to(guild=guild)
         await self.bot.tree.sync(guild=guild)
-        printLog("debug","Synced tree.")
+        self.bot.logger.printLog("debug","Synced tree.")
 
         #print debug about updates
         #something is broken here
@@ -109,23 +109,23 @@ class Ready(commands.Cog):
 
         async def editBotMessages():
             #edit bot created messages
-            printLog("debug","Updating bot messages.")
+            self.bot.logger.printLog("debug","Updating bot messages.")
             channel=self.bot.get_channel(CHANNEL_IDS.ROLE_CHANNEL_ID)
             message=await channel.fetch_message(COLOR_CHOOSER_MESSAGE_ID)
             await message.edit(content=COLOR_CHOOSER_MESSAGE_CONTENT)
             for i in COLORED_ROLES:
                 await message.add_reaction(COLORED_ROLES[i]["emoji"])
-            printLog("debug","Colors updated.")
+            self.bot.logger.printLog("debug","Colors updated.")
 
             message=await channel.fetch_message(IAM_MESSAGE_ID)
             await message.edit(content=IAM_MESSAGE_CONTENT)
             for i in WHO_AM_I_ROLES:
                 await message.add_reaction(WHO_AM_I_ROLES[i]["emoji"])
-            printLog("debug","WhoamI updated.")
+            self.bot.logger.printLog("debug","WhoamI updated.")
 
             message=await channel.fetch_message(WARNING_MESSAGE_IN_NAMETAG_CHANNEL_ID)
             await message.edit(content=WARNING_MESSAGE_IN_NAMETAG_CHANNEL.replace("@",self.bot.user.mention).replace(" #",self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).mention))
-            printLog("debug","Warning updated.")
+            self.bot.logger.printLog("debug","Warning updated.")
 
             channel=self.bot.get_channel(CHANNEL_IDS.FLOOR_PLAN_CHANNEL_ID)
             message=await channel.fetch_message(FLOOR_PLAN_MESSAGE_ID)
@@ -144,18 +144,18 @@ class Ready(commands.Cog):
             cont=cont.replace("#1#",self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID).mention)
             cont=cont.replace("#0#",self.bot.get_channel(CHANNEL_IDS.JUST_ZIPLINE_ID).mention)
             await message.edit(content=cont)
-            printLog("debug","Floorplan updated.")
+            self.bot.logger.printLog("debug","Floorplan updated.")
             
             channel=self.bot.get_channel(CHANNEL_IDS.RULES_CHANNEL_ID)
             message=await channel.fetch_message(RULES_MESSAGE_ID)
             await message.edit(content=RULES_MESSAGE)
-            printLog("debug","Rules updated.")
+            self.bot.logger.printLog("debug","Rules updated.")
             
             channel=self.bot.get_channel(CHANNEL_IDS.GHOUL_CATCHER_ID)
             message=await channel.fetch_message(GHOUL_CATCHER_MESSAGE_ID)
             await message.edit(content=GHOUL_CATCHER_MESSAGE)
-            printLog("debug","Ghoul message updated.")
-            printLog("debug","Message updates done.")
+            self.bot.logger.printLog("debug","Ghoul message updated.")
+            self.bot.logger.printLog("debug","Message updates done.")
         
         editMesTask=asyncio.create_task(editBotMessages())
 
@@ -185,7 +185,7 @@ class Ready(commands.Cog):
         cog=self.bot.get_cog("tick_cog")
         if cog and not cog.tick.is_running():
             cog.tick.start()
-        printLog("debug","Tick cog checked.")
+        self.bot.logger.printLog("debug","Tick cog checked.")
         
         if not self.bot.opSys: #skip this on linux (we want this when testing)
             a=""
@@ -219,7 +219,7 @@ class Ready(commands.Cog):
 
             
         #this is last in on_ready()
-        printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
+        self.bot.logger.printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
         
         
 

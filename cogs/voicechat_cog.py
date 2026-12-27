@@ -8,20 +8,18 @@ import shutil
 
 import yt_dlp
 
-from own_utils import chooseFaceFromCategory, canUseCommand
+from own_utils import canUseCommand
 from my_constants import MAX_MESSAGE_LEN, MAX_PLAYLIST_PER_USER, MAX_PLAYLIST_PER_USER_HARD
 from my_constants import SPECIALCHARACTERS
 from my_constants import PLAYLIST_PAGE_LEN
-from debug import printLogToDc, printLog
+from debug import printLogToDc
 from classes.file_paths import BotPaths
-from classes.bot_faces import Faces
 
 from classes.page_buttons import PageButton
 
 #commands to controll playing music/audio in voicechat
 
 class PlayList():
-    #printLog("Info","Playlist reset.")
     PL_name=None
     queue=None
     userID=None
@@ -59,18 +57,18 @@ class VoiceChat(commands.Cog):
         def after_playing(error):
             elapsed=time.monotonic()-start_time
             if error:
-                printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
+                self.bot.logger.printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
             else:
-                printLog("debug",f"Playback finished after {elapsed:.2f}s")
+                self.bot.logger.printLog("debug",f"Playback finished after {elapsed:.2f}s")
             loop.call_soon_threadsafe(finished.set)
         source=None
         try:
             source=discord.PCMVolumeTransformer(discord.FFmpegPCMAudio(path,before_options="-nostdin",options="-loglevel warning",),volume=max(0.0, min(2.0, volume)))
             vc.play(source, after=after_playing)
-            printLog("debug", f"Started playback: {path}")
+            self.bot.logger.printLog("debug", f"Started playback: {path}")
             await finished.wait()
         except Exception as e:
-            printLog("error",f"Could not play {path}: {e!r}")
+            self.bot.logger.printLog("error",f"Could not play {path}: {e!r}")
             raise
         finally:
             if source is not None:
@@ -92,7 +90,7 @@ class VoiceChat(commands.Cog):
             if ctx.author.voice==None:
                 await ctx.reply("You must be in a voice channel so I know which channel to join.")
             else:
-                printLog("debug","Trying to join.")
+                self.bot.logger.printLog("debug","Trying to join.")
                 channel=ctx.author.voice.channel
                 await channel.connect()
                 if silently!=0:
@@ -147,24 +145,24 @@ class VoiceChat(commands.Cog):
                 return ydl.extract_info(url, download=False)
         def after_playing(error):
             if error:
-                printLog("error",f"Playback error: {error}")
+                self.bot.logger.printLog("error",f"Playback error: {error}")
             
             if self.curentPlayList.supressLastAfterPlay or self.bot.dangerousPlayAfterOverride:
-                printLog("info","Supressed or dangerouse overode.")
+                self.bot.logger.printLog("info","Supressed or dangerouse overode.")
                 self.curentPlayList.supressLastAfterPlay=False
                 self.bot.dangerousPlayAfterOverride=False
                 self.bot.dangerousPlayAfter=False
                 return
             if self.curentPlayList.queue==None:
                 self.bot.dangerousPlayAfter=False
-                printLog("info","Queue is none.")
+                self.bot.logger.printLog("info","Queue is none.")
                 return
             
-            printLog("info","Attempting to play next.")
+            self.bot.logger.printLog("info","Attempting to play next.")
             self.curentPlayList.curIDX+=1
             if self.curentPlayList.curIDX==len(self.curentPlayList.queue):
                 self.curentPlayList=PlayList()
-                printLog("info","End of playlist.")
+                self.bot.logger.printLog("info","End of playlist.")
                 self.bot.dangerousPlayAfter=False
                 return
             nextUrl=self.curentPlayList.queue[self.curentPlayList.curIDX]
@@ -221,7 +219,7 @@ class VoiceChat(commands.Cog):
         for i in self.bot.user_data[str(ctx.author.id)]["playlists"]:
             curMsgLen=len(msg)+len(f"\n{i}")+len(extra)
             if curMsgLen>=MAX_MESSAGE_LEN:
-                printLog("info",f"message longer than limit:{curMsgLen}/{MAX_MESSAGE_LEN}")
+                self.bot.logger.printLog("info",f"message longer than limit:{curMsgLen}/{MAX_MESSAGE_LEN}")
                 break
             msg+=f"\n{i}"
         msg+=extra
@@ -270,11 +268,11 @@ class VoiceChat(commands.Cog):
             title=info.get("title", "Unknown title")
             curMsgLen=len(msg)+len(f"\n{title}")+len(extra)
             if curMsgLen>=MAX_MESSAGE_LEN:
-                printLog("info",f"message longer than limit:{curMsgLen}/{MAX_MESSAGE_LEN}")
+                self.bot.logger.printLog("info",f"message longer than limit:{curMsgLen}/{MAX_MESSAGE_LEN}")
                 break
             msg+=f"\n{title}"
         msg+=extra
-        await ctx.reply(msg,ephemeral=True, view=PageButton(ctx,name,page,[0,len(urls)//PLAYLIST_PAGE_LEN]))
+        await ctx.reply(msg,ephemeral=True, view=PageButton(self.bot,ctx,name,page,[0,len(urls)//PLAYLIST_PAGE_LEN]))
         await msgToDelete.delete()
         
     @commands.command()
@@ -352,7 +350,7 @@ class VoiceChat(commands.Cog):
             await ctx.reply("You are not the user who started this playlist.\nThe playlist must end or the user must stop it.")
             return
         
-        #printLog("info","stopPL reset")
+        #self.bot.logger.printLog("info","stopPL reset")
         self.curentPlayList=PlayList()
         self.curentPlayList.supressLastAfterPlay=True
         await ctx.reply("Stoping playlist.")

@@ -3,7 +3,7 @@
 import discord
 from discord.ext import commands
 
-from debug import printLog,printLogToDc
+from debug import printLogToDc
 
 from classes.shop import Shop
 
@@ -87,7 +87,7 @@ class ChooseShopItem(discord.ui.View):
 
         c=0
         for item in self.bot.items:
-            #printLog("debug",str(item.tier)+"; "+str(self.tier)+"; "+str(item.type)+"; "+str(self.itemType))
+            #self.bot.logger.printLog("debug",str(item.tier)+"; "+str(self.tier)+"; "+str(item.type)+"; "+str(self.itemType))
             if item.tier==self.tier and item.type==self.itemType:
                 button=discord.ui.Button(label=item.name,style=discord.ButtonStyle.primary,row=c//5)
                 c+=1

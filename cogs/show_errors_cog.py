@@ -5,10 +5,7 @@ import asyncio
 import time
 import random
 
-from own_utils import chooseFaceFromCategory
-from debug import printLogToDc, printLog
-from classes.file_paths import BotPaths
-from classes.bot_faces import Faces
+from debug import printLogToDc
 
 #tell people (who need to know) about things going wrong
 

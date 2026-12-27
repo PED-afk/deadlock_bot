@@ -1,13 +1,16 @@
 
 
 
-from my_constants import APP_NAME
+from my_constants import APP_NAME, IGNORED_LOG_TYPES
 
 from pathlib import Path
 from platformdirs import user_data_dir
 import json
 import time
-from debug import printLog
+
+from logPrinter.logPrinter import Logger
+logger=Logger(IGNORED_LOG_TYPES)
+
 
 
 
@@ -15,7 +18,7 @@ from debug import printLog
 def save_json(path:str,data:dict):
     with open(path,"w", encoding="utf-8") as f:
         return json.dump(data,f,indent=4,ensure_ascii=False)
-    printLog("debug",f"Saved json: {path}")
+    logger.printLog("debug",f"Saved json: {path}")
     
 def load_json(filePath:str):
     data={}
@@ -28,7 +31,7 @@ def deep_save_json(name:str,data:dict):
     data_dir.mkdir(parents=True, exist_ok=True)
     file_path = data_dir / name
     file_path.write_text(json.dumps(data), encoding="utf-8")
-    printLog("debug",f"Deep saved json: {name}",depth=3)
+    logger.printLog("debug",f"Deep saved json: {name}",depth=3)
 
 def deep_load_json(fileName:str):
     data_dir=Path(user_data_dir(APP_NAME))
@@ -72,7 +75,7 @@ def deep_load_txt(fileName:str,appName:str=""):
         with open(file_path,"r") as f:
             data=f.readline().strip()
     else:
-        printLog("error",f"File doesn't exist. {file_path}")
+        logger.printLog("error",f"File doesn't exist. {file_path}")
         if fallback==0:
             data = time.time()
         else:
@@ -87,7 +90,7 @@ def deep_save_txt(name:str,data:str,appName:str=""):
     data_dir.mkdir(parents=True, exist_ok=True)
     file_path = data_dir / name
     file_path.write_text(data, encoding="utf-8")
-    printLog("debug",f"Deep saved txt: {name}",depth=3)
+    logger.printLog("debug",f"Deep saved txt: {name}",depth=3)
 
     
 

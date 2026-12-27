@@ -4,7 +4,6 @@ from discord.ext import commands, tasks
 import datetime
 
 from own_utils import chooseFaceFromCategory, canUseCommand, removeRoleFromEveryone
-from debug import printLogToDc, printLog
 from classes.bot_faces import Faces
 from my_constants import CHANNEL_IDS, ROLES
 from my_constants import TZ
@@ -81,7 +80,7 @@ class AutoOrganizer(commands.Cog):
                 return False
             except discord.HTTPException as e:
                 if e.status>=500:
-                    printLog("error",f"Discord server error checking message: {e}")
+                    self.bot.logger.printLog("error",f"Discord server error checking message: {e}")
                     raise
                 return False
         channelID=CHANNEL_IDS.PA_ID
@@ -103,13 +102,13 @@ class AutoOrganizer(commands.Cog):
                     self.bot.organizedMessageID=message.id
                     deep_save_txt(BotPaths.autoOrgID_file,str(self.bot.organizedMessageID))
                     await removeRoleFromEveryone(self.bot,ROLES.CUSTOM_MATCH_PART)
-                    printLog("debug","Sent new customs message.")
-                    await printLogToDc(self.bot,"debug","Sent new customs message.")
+                    self.bot.logger.printLog("debug","Sent new customs message.")
+                    await self.bot.logger.printLogToDc(self.bot,"debug","Sent new customs message.")
             except Exception as e:
                 import traceback
                 with open(BotPaths.exception_file, "w") as f:
                     traceback.print_exc(file=f)
-                await printLogToDc(self.bot,"error","",BotPaths.exception_file)
+                await self.bot.logger.printLogToDc(self.bot,"error","",BotPaths.exception_file)
         
         # Daily notification at 12:00 UTC
         today=datetime.datetime.now(TZ).date()
@@ -131,7 +130,7 @@ class AutoOrganizer(commands.Cog):
                 import traceback
                 with open(BotPaths.exception_file, "w") as f:
                     traceback.print_exc(file=f)
-                await printLogToDc(self.bot, "error", "", BotPaths.exception_file)
+                await self.bot.logger.printLogToDc(self.bot, "error", "", BotPaths.exception_file)
 
 async def setup(bot):
     await bot.add_cog(AutoOrganizer(bot))

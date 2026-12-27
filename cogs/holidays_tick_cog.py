@@ -9,7 +9,6 @@ from my_constants import CHANNEL_IDS
 from my_constants import HOLIDAYS, DATE_FORMAT, TZ
 from classes.file_paths import BotPaths
 from own_utils import canUseCommand, formatedCurTime, sendToChannel
-from debug import printLog, printLogToDc
 from data_manage import deep_load_json, deep_save_json
 
 class Holiday(commands.Cog):

@@ -11,9 +11,10 @@ from my_constants import DATE_FORMAT, TZ
 from my_constants import CHANNEL_IDS
 from my_constants import BOT_ID
 from my_constants import FUNLOCK_SERVER_ID
-from debug import printLog, printLogToDc
+from my_constants import IGNORED_LOG_TYPES
+from debug import printLogToDc
 from classes.bot_faces import Faces
-from classes.dc_colors import Colors
+from logPrinter.logPrinter import _Colors
 
 BOTFACES=Faces
 
@@ -29,11 +30,11 @@ def activeTimerExists(bot:commands.Bot):
 def stopActiveChildren(bot:commands.Bot):
     for name in bot.childIdCounts:
         if bot.childIdCounts[name]>0:
-            printLog("debug",f"Child count in {name}: {bot.childIdCounts[name]}.")
+            bot.logger.printLog("debug",f"Child count in {name}: {bot.childIdCounts[name]}.")
             for i in range(bot.childIdCounts[name]):
                 bot.stop_other(name)
-                printLog("debug","Stoped child.")
-    printLog("debug","Stoped all children.")
+                bot.logger.printLog("debug","Stoped child.")
+    bot.logger.printLog("debug","Stoped all children.")
 
 def getShhValue(id:int,data) -> float:
     finValue=0
@@ -56,30 +57,30 @@ def updateShh(data:dict)->dict:
 
 def colorTextForDc(text:str,color:str,putCodeBlock:bool=True):
     """
-    color must be something from Colors.`var`
+    color must be something from _Colors.`var`
     """
     extra=""
     begin=""
     if putCodeBlock:
         extra="\n```"
         begin="ansi\n"
-    return extra+begin+color+text+Colors.END+extra
+    return extra+begin+color+text+_Colors.END+extra
 
 def colorTextForDcRainbow(text:str,blockLength:int=1):
     if blockLength<1:
         raise ValueError("BlockLength must be at least 1")
     
     final=""
-    rainColors=[Colors.RED,Colors.YELLOW,Colors.GREEN,Colors.BLUE,Colors.PURPLE]
+    rain_Colors=[_Colors.RED,_Colors.YELLOW,_Colors.GREEN,_Colors.BLUE,_Colors.PURPLE]
     colorIDX=0
     for letter in text:
         if letter==" ":
             #colorIDX=0 #lookes bad
             final+=letter
             continue
-        final+=colorTextForDc(letter,rainColors[(colorIDX//blockLength)%len(rainColors)],False)
+        final+=colorTextForDc(letter,rain_Colors[(colorIDX//blockLength)%len(rain_Colors)],False)
         colorIDX+=1
-    return "```ansi\n"+final+Colors.END+"\n```"
+    return "```ansi\n"+final+_Colors.END+"\n```"
 
 def chooseFaceFromCategory(category:str|list[str]) -> str:
     """
@@ -294,10 +295,10 @@ def countdown_dates(target_date: str) -> dict[str, str]:
 
 """def dateCompare(list1:list[str], op:str, list2:list[str]) -> bool:
     if op not in ["==","!=",">","<",">=","<="]:
-        printLog("warning",f"Operasion not supported: {op}")
+        bot.logger.printLog("warning",f"Operasion not supported: {op}")
         return False
     if len(list1)!=len(list2):
-        printLog("warning",f"Lists are not the same length.")
+        bot.logger.printLog("warning",f"Lists are not the same length.")
         return False
     for a, b in zip(list1, list2):
         try:
@@ -363,16 +364,16 @@ async def cleanChannel(bot:commands.Bot, channelID:int,cleanRange:int):
         try:
             await msg.delete()
         except discord.Forbidden:
-            printLog("error","I don't have permission to delete this messages.")
+            bot.logger.printLog("error","I don't have permission to delete this messages.")
             break
         except discord.HTTPException:
             pass
-    printLog("info",f"Finished deleting all messages in channel: {channelID}")
+    bot.logger.printLog("info",f"Finished deleting all messages in channel: {channelID}")
 
 async def sendToChannel(bot:discord.Client, channelId:int, message:str, file:discord.File=None):
     channel=await getChannelById(bot,channelId)
     await channel.send(message,file=file)
-    printLog("log","Sent message to channel.")
+    bot.logger.printLog("log","Sent message to channel.")
 
 async def getChannelById(bot: discord.Client,id: int):
     channel=bot.get_channel(id)
@@ -397,21 +398,21 @@ async def userHasRoleById(user:discord.User,roleId:int):
 async def removeRoleFromEveryone(bot:commands.Bot,roleID:int,guildID:int=FUNLOCK_SERVER_ID):
     guild=bot.get_guild(guildID)
     if guild is None:
-        printLog("error","Guild not found")
+        bot.logger.printLog("error","Guild not found")
         return
     role=guild.get_role(roleID)
     if role is None:
-        printLog("error","Role not found")
+        bot.logger.printLog("error","Role not found")
         return
     
     for member in role.members:
         try:
             await member.remove_roles(role)
-            printLog("error",f"Removed role from {member.name}")
+            bot.logger.printLog("error",f"Removed role from {member.name}")
         except discord.Forbidden:
-            printLog("error",f"Missing permissions for {member.name}")
+            bot.logger.printLog("error",f"Missing permissions for {member.name}")
         except discord.HTTPException as e:
-            printLog("error",f"Failed to remove role from {member.name}: {e}")
+            bot.logger.printLog("error",f"Failed to remove role from {member.name}: {e}")
 
 
 

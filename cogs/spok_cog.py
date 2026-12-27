@@ -7,9 +7,6 @@ from own_utils import chooseFaceFromCategory
 from my_constants import HERO_ID_MAP, RANK_NAMES, RANK_COLORS
 from my_constants import CHANNEL_IDS
 
-from classes.file_paths import BotPaths
-from classes.bot_faces import Faces
-
 #stuff "made" by spooks
 #moved here so main file is cleaner
 
