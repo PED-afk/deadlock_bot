@@ -7,6 +7,7 @@ from pathlib import Path
 from platformdirs import user_data_dir
 
 from debug import printLogToDc, writeLog
+from logPrinter.logPrinter import Logger
 from my_constants import CHANNEL_IDS
 from own_utils import chooseFaceFromCategory, cleanChannel, sendToChannel
 from data_manage import load_txt, deep_save_json, deep_load_json
@@ -17,6 +18,7 @@ from my_constants import CHANNEL_IDS, ROLES, FUNLOCK_SERVER_ID, BOT_SERVER_SPEC_
 from my_constants import WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID, IAM_MESSAGE_CONTENT, COLOR_CHOOSER_MESSAGE_CONTENT, COLORED_ROLES
 from my_constants import GHOUL_CATCHER_MESSAGE_ID, GHOUL_CATCHER_MESSAGE
 from my_constants import BOT_MESSAGES, BOT_FLAGS
+from my_constants import FUNLOCK_SERVER_ID
 from classes.file_paths import BotPaths
 
 
@@ -28,6 +30,7 @@ import random
 class Ready(commands.Cog):
     def __init__(self,bot):
         self.bot=bot
+        self.logger=self.bot.logger
 
     @commands.Cog.listener()
     async def on_ready(self):
@@ -45,7 +48,15 @@ class Ready(commands.Cog):
             user=await self.bot.fetch_user(ME)
             #await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
             await user.send(f"```ssh {piUser}@{ip}```")
-            await user.send(file=[discord.File(Path(user_data_dir(APP_NAME)) / BotPaths.user_data_file)])
+            await user.send(file=discord.File(Path(user_data_dir(APP_NAME)) / BotPaths.user_data_file))
+            """collect=""
+            for guild in self.bot.guilds:
+                if guild.id==FUNLOCK_SERVER_ID:
+                    for channel in guild.channels:
+                        if str(channel.type) not in ("voice", "category"):
+                            collect+=f"Name: {channel.name} | ID: {channel.id} | Type: {channel.type}\n"
+            for i in range(len(collect)//2000+1):
+                await user.send(collect[i*2000:(i+1)*2000])"""
 
             #setup the bot name and profile picture
             guild=self.bot.get_guild(FUNLOCK_SERVER_ID)

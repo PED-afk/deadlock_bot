@@ -30,7 +30,7 @@ intents.presences=True
 
 #idk if we want this because the auto help looks somewhat bad (ours is not better either)
 #and we have more controll over custom with `help_command=None`
-bot=MyBot(command_prefix='!', intents=intents,help_command=None,logger=logger)
+bot=MyBot(command_prefix='!', intents=intents, help_command=None,logger=logger)
 
 
 load_dotenv()
