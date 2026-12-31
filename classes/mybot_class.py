@@ -68,8 +68,8 @@ class MyBot(commands.Bot):
 
 
         self.bootTime=time.time()//1
-        self.version="0.15.7"
-        self.versionSTR="Multiply"
+        self.version="0.16.0"
+        self.versionSTR="New year, New me"
 
 
 
