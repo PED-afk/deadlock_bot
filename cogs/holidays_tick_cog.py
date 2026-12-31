@@ -3,7 +3,8 @@
 import discord
 from discord.ext import commands, tasks
 
-from datetime import datetime
+import asyncio
+from datetime import datetime, timedelta, timezone
 
 from my_constants import CHANNEL_IDS
 from my_constants import HOLIDAYS, DATE_FORMAT, TZ
@@ -18,6 +19,9 @@ class Holiday(commands.Cog):
         self.did_these=deep_load_json(BotPaths.holiday_check_file)
 
     async def cog_load(self):
+        now=datetime.now()
+        next_hour=(now+timedelta(hours=1)).replace(minute=0,second=0,microsecond=0)
+        await asyncio.sleep((next_hour-now).total_seconds())
         self.htick.start()
 
     async def cog_unload(self):

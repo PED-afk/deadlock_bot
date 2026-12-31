@@ -18,8 +18,9 @@ from logPrinter.logPrinter import Logger
 
 
 class MyBot(commands.Bot):
-    def __init__(self, logger:Logger, *args, **kwargs):
+    def __init__(self, logger:Logger,doAll:bool=False, *args, **kwargs):
         self.logger=logger
+        self.__DOALL=doAll
         super().__init__(*args, **kwargs)
         
         def loadItemsProper(items:list[str])->list[DeadlockItem]:
@@ -117,8 +118,7 @@ class MyBot(commands.Bot):
 
         self.ranks=load_json(BotPaths.ranks_file)
 
-        self.opSys=opsysCheck()
-        #self.opSys=True
+        self.opSys=(opsysCheck() if not self.__DOALL else False)
         
         self.dangerousPlayAfter=False
         self.dangerousPlayAfterOverride=False
