@@ -12,7 +12,7 @@ import discord
 from my_constants import BASE, IGNORED_LOG_TYPES
 from my_constants import CHANNEL_IDS
 
-from logPrinter.logPrinter import _getPrintColor, Logger
+from logPrinter.logPrinter import _getPrintColor, Logger, _Colors
 logger=Logger(IGNORED_LOG_TYPES)
 
 def setupFolders():
@@ -101,11 +101,11 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
 async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):
     """
     """
-    from own_utils import colorTextForDc, getChannelById
+    from own_utils import colorTextForDc, sendToChannel
     extra=_getPrintColor(logType)
     fromFunction = inspect.currentframe().f_back.f_code.co_name
     
-    channel=getChannelById(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID)
+    sendFile=None
     if file!=None:
         try:
             sendFile=discord.File(file)
@@ -113,12 +113,12 @@ async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,
             oldFileExtention=oldFileName.split(".")[-1]
             if fileName!=None:
                 sendFile.filename=fileName+"."+oldFileExtention
-            await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```",file=sendFile)
+            await sendToChannel(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,"```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",_Colors.BLUE,False)+f"  {content}"+"\n```",sendFile)
         except Exception as e:
             logger.printLog("error",e)
             await printLogToDc(bot,"error",e)
     else:
-        await channel.send("```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",Colors.BLUE,False)+f"  {content}"+"\n```")
+        await sendToChannel(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,"```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",_Colors.BLUE,False)+f"  {content}"+"\n```",sendFile)
 
 def readback(what:str="all",deleteAfter:bool=False)->str:
     """

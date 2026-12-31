@@ -33,7 +33,6 @@ intents.presences=True
 doAll=True
 bot=MyBot(command_prefix='!', intents=intents, help_command=None,logger=logger, doAll=doAll)
 
-
 load_dotenv()
 bot.run(os.getenv("DISCORD_TOKEN"))
 

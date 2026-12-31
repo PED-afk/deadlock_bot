@@ -20,6 +20,8 @@ from my_constants import GHOUL_CATCHER_MESSAGE_ID, GHOUL_CATCHER_MESSAGE
 from my_constants import BOT_MESSAGES, BOT_FLAGS
 from my_constants import FUNLOCK_SERVER_ID
 from classes.file_paths import BotPaths
+from classes.mybot_class import MyBot
+from logPrinter.logPrinter import Logger
 
 
 import asyncio
@@ -29,34 +31,38 @@ import random
 
 class Ready(commands.Cog):
     def __init__(self,bot):
-        self.bot=bot
-        self.logger=self.bot.logger
+        self.bot:MyBot=bot
+        self.logger:Logger=self.bot.logger
 
     @commands.Cog.listener()
     async def on_ready(self):
+        self.logger.printLog("debug","on_ready started")
         if self.bot.opSys: #skip these running on windows (this assumes we test on windows and run on linux (or other op sys))
-            asyncio.create_task(cleanChannel(self.bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,None))
+            #asyncio.create_task(cleanChannel(self.bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,None))
             #send ME the hostname and ip of the raspberry so errors can be fixed
-            import socket
-            import getpass
-            hostname=socket.gethostname()
-            s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-            s.connect(("8.8.8.8", 80))
-            ip=s.getsockname()[0]
-            s.close()
-            piUser=getpass.getuser()
-            user=await self.bot.fetch_user(ME)
-            #await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
-            await user.send(f"```ssh {piUser}@{ip}```")
-            await user.send(file=discord.File(Path(user_data_dir(APP_NAME)) / BotPaths.user_data_file))
-            """collect=""
-            for guild in self.bot.guilds:
-                if guild.id==FUNLOCK_SERVER_ID:
-                    for channel in guild.channels:
-                        if str(channel.type) not in ("voice", "category"):
-                            collect+=f"Name: {channel.name} | ID: {channel.id} | Type: {channel.type}\n"
-            for i in range(len(collect)//2000+1):
-                await user.send(collect[i*2000:(i+1)*2000])"""
+            if self.bot.opSysTrue:
+                import socket
+                import getpass
+                hostname=socket.gethostname()
+                s=socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                s.connect(("8.8.8.8", 80))
+                ip=s.getsockname()[0]
+                s.close()
+                piUser=getpass.getuser()
+                user=await self.bot.fetch_user(ME)
+                #await user.send(f"hostname: ```{hostname}```\nIP: ```{ip}```\nPi user: ```{piUser}```")
+                await user.send(f"```ssh {piUser}@{ip}```")
+                await user.send(file=discord.File(Path(user_data_dir(APP_NAME)) / BotPaths.user_data_file))
+                
+            if False:
+                collect=""
+                for guild in self.bot.guilds:
+                    if guild.id==FUNLOCK_SERVER_ID:
+                        for channel in guild.channels:
+                            if str(channel.type) not in ("voice", "category"):
+                                collect+=f"Name: {channel.name} | ID: {channel.id} | Type: {channel.type}\n"
+                for i in range(len(collect)//2000+1):
+                    await user.send(collect[i*2000:(i+1)*2000])
 
             #setup the bot name and profile picture
             guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
@@ -104,7 +110,7 @@ class Ready(commands.Cog):
 
         self.bot.logger.printLog("info",f"Bot connected as {self.bot.user}")
 
-        guild = self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID).guild
+        guild=self.bot.get_guild(FUNLOCK_SERVER_ID)
         self.bot.tree.copy_global_to(guild=guild)
         await self.bot.tree.sync(guild=guild)
         self.bot.logger.printLog("debug","Synced tree.")
@@ -198,7 +204,7 @@ class Ready(commands.Cog):
             cog.tick.start()
         self.bot.logger.printLog("debug","Tick cog checked.")
         
-        if not self.bot.opSys: #skip this on linux (we want this when testing)
+        if not self.bot.opSysTrue: #skip this on linux (we want this when testing)
             a=""
             for command in self.bot.commands:
                 cogName=command.cog.qualified_name if command.cog else "No Cog"
@@ -206,31 +212,29 @@ class Ready(commands.Cog):
                 s=f"- {cogName}: {commandName}"
                 a+=s+"\n"
             writeLog("log",a,"all_commands",False,False,"w","discord_deadlock_self.bot.py","on_ready",True)
-            #exit()
 
 
         if self.bot.opSys: #skip these running on windows (same as before)
             await asyncio.gather(changeTask, editMesTask)
             
             face=chooseFaceFromCategory("big_eyes")
-            hotboot_data=0
-            hotboot_data=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.HOTBOOT]
+            hotboot_data=deep_load_json(BotPaths.flagsFile).setdefault(BOT_FLAGS.HOTBOOT,0)
             
-            channel=self.bot.get_channel(CHANNEL_IDS.BOTS_CHANNEL_ID)
-            if channel:
-                if hotboot_data==0:
-                    await channel.send(BOT_MESSAGES.MAIN["COLD"]+face)
-                else:
-                    await channel.send(BOT_MESSAGES.MAIN["HOT"]+face)
-            await channel.send("Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
+            if hotboot_data==0:
+                await sendToChannel(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID,BOT_MESSAGES.MAIN["COLD"]+face)
+            else:
+                await sendToChannel(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID,BOT_MESSAGES.MAIN["HOT"]+face)
+            await sendToChannel(self.bot,CHANNEL_IDS.BOTS_CHANNEL_ID,"Running bot version: "+self.bot.version+"\n"+self.bot.versionSTR)
+            self.logger.printLog("debug","Startup messages sent.")
         else:
             await asyncio.gather(editMesTask)
+            self.logger.printLog("debug","Task gathered.")
 
 
 
             
         #this is last in on_ready()
-        self.bot.logger.printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finnished)")
+        self.bot.logger.printLog("info",f"Bot running version: {self.bot.version}\t(on_ready finished)")
         
         
 

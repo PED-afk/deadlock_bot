@@ -36,7 +36,7 @@ class MyBot(commands.Bot):
         
         def opsysCheck():
             """
-            True if linux
+            True if linux\n
             False otherwise
             """
             import platform
@@ -118,7 +118,8 @@ class MyBot(commands.Bot):
 
         self.ranks=load_json(BotPaths.ranks_file)
 
-        self.opSys=(opsysCheck() if not self.__DOALL else False)
+        self.opSys=(True if self.__DOALL else opsysCheck())
+        self.opSysTrue=opsysCheck()
         
         self.dangerousPlayAfter=False
         self.dangerousPlayAfterOverride=False
@@ -164,7 +165,7 @@ class MyBot(commands.Bot):
         pass
     sys.path.insert(0, str(SECOND_BASE))
     async def setup_hook(self):
-        if self.opSys:
+        if self.opSysTrue:
             await self.load_extension("cogs.auto_for_custom_6v6_cog")
         await self.load_extension("cogs.check_to_start_bot_cog")
         await self.load_extension("cogs.debug_cog")
@@ -244,5 +245,4 @@ class MyBot(commands.Bot):
         deep_save_json(BotPaths.poor_taste_leaderboard_file,self.poorTasteLeaderboard)
         
         deep_save_txt(BotPaths.brain_sync_file,str(self.brainSyncCounter))
-
 
