@@ -1,8 +1,7 @@
 
 
 
-
-from debug import printLog
+from logPrinter import printLog
 printLog("log","Importing imports.")
 import subprocess
 import sys
