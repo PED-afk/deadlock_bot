@@ -47,11 +47,12 @@ class Holiday(commands.Cog):
                     self.did_these[key]=curYear
                     self.save()
                 except Exception as e:
-                    pass
+                    self.bot.logger.printLog("error",e)
+                    print(e)
 
     @htick.before_loop
     async def before_htick(self):
-        now=datetime.now()
+        now=datetime.now(TZ)
         next_hour=(now+timedelta(hours=1)).replace(minute=0,second=0,microsecond=0)
         await asyncio.sleep((next_hour-now).total_seconds())
     
