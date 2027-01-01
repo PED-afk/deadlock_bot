@@ -191,7 +191,7 @@ class MyBot(commands.Bot):
         #await self.load_extension("cogs.spok_cog")
         #await self.load_extension("cogs.priority_cog")
 
-        await self.load_extension("external_cogs.debug_cog")
+        #await self.load_extension("external_cogs.debug_cog")
     
     def start_other(self,name:str):
         """
