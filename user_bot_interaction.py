@@ -7,7 +7,7 @@ import random
 from my_constants import BOT_INTERACTION_TIMEOUT, ACCEPTED_GREETS, GREET_RESPONSES, GREET_SEARCH_LIMIT, BOT_SECRET_NICKNAMES
 from own_utils import chooseFaceFromCategory
 from classes.bot_faces import Faces
-from logPrinter import printLog
+from debug import printLog
 
 def checkPastInteractions(data:dict) -> dict:
     newTimes={}

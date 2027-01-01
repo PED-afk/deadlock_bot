@@ -4,7 +4,7 @@ import re
 import requests
 import cmudict
 
-from logPrinter import printLog
+from debug import printLog
 from my_constants import LOBBY_CODE_FUN_MESSAGES
 from own_utils import chooseFaceFromCategory
 from classes.bot_faces import Faces

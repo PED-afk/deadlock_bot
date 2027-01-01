@@ -11,7 +11,7 @@ from my_constants import HOLIDAYS, DATE_FORMAT, TZ
 from classes.file_paths import BotPaths
 from own_utils import canUseCommand, formatedCurTime, sendToChannel
 from data_manage import deep_load_json, deep_save_json
-from logPrinter import printLog
+from debug import printLog
 
 class Holiday(commands.Cog):
     def __init__(self,bot):

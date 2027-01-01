@@ -15,7 +15,7 @@ from classes.file_paths import BotPaths
 from my_constants import USER_CLEVER, BASE
 from classes.bot_faces import Faces
 from debug import setupFolders, printLogToDc
-from logPrinter import printLog
+from debug import printLog
 
 #"hidden" commands (they are not listed in bot_help; KEEP IT THIS WAY)
 #"a secret for everyone"

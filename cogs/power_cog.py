@@ -9,7 +9,7 @@ from my_constants import ME, BOT_FLAGS
 
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
-from logPrinter import printLog
+from debug import printLog
 
 #"power setting" commands
 

@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 
 from classes.mybot_class import MyBot
 
-from logPrinter import printLog
+from debug import printLog
 
 
 

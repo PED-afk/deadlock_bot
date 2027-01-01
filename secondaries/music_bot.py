@@ -18,7 +18,7 @@ from my_constants import CHANNEL_IDS
 from my_constants import FUNLOCK_SERVER_ID, REMLING_NAMES
 from my_constants import BOT_MESSAGES
 from classes.file_paths import BotPaths
-from logPrinter import printLog
+from debug import printLog
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()

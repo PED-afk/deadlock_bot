@@ -13,7 +13,7 @@ from my_constants import SECOND_BASE
 from my_constants import TZ
 from classes.file_paths import BotPaths
 from own_utils import getChannelById
-from logPrinter import printLog
+from debug import printLog
 
 import time
 from datetime import datetime, timedelta

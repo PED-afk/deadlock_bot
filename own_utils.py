@@ -11,10 +11,8 @@ from my_constants import DATE_FORMAT, TZ
 from my_constants import CHANNEL_IDS
 from my_constants import BOT_ID
 from my_constants import FUNLOCK_SERVER_ID
-from debug import printLogToDc
+from debug import printLogToDc, printLog, _Colors
 from classes.bot_faces import Faces
-from logPrinter import _Colors
-from logPrinter import printLog
 
 BOTFACES=Faces
 

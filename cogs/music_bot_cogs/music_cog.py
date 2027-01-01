@@ -11,7 +11,7 @@ from my_constants import BOT_MESSAGES
 from my_constants import WAIT_BEFORE_JOIN_CHECK
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
-from logPrinter import printLog
+from debug import printLog
 
 #commands to controll playing music/audio in voicechat
 

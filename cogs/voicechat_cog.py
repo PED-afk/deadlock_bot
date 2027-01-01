@@ -13,7 +13,7 @@ from my_constants import PLAYLIST_PAGE_LEN
 from debug import printLogToDc
 from classes.file_paths import BotPaths
 from classes.page_buttons import PageButton
-from logPrinter import printLog
+from debug import printLog
 
 #commands to controll playing music/audio in voicechat
 

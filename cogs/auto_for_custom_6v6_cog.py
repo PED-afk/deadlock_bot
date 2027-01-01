@@ -11,7 +11,7 @@ from my_constants import TZ
 from my_constants import CUSTOM_MATCH_ORGANIZE_MESSAGE, FUNLOCK_SERVER_ID, CUSTOM_MATCH_REMINDER_MESSAGE,CUSTOM_MATCH_REMINDER_MESSAGE_BORDER
 from data_manage import deep_save_txt
 from classes.file_paths import BotPaths
-from logPrinter import printLog
+from debug import printLog
 
 #automated funtionality for custom matches on the weekend
 

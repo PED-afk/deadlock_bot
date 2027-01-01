@@ -11,7 +11,7 @@ from my_constants import CHANNEL_IDS
 from debug import printLogToDc
 from classes.file_paths import BotPaths
 from data_manage import save_json
-from logPrinter import printLog
+from debug import printLog
 
 #tools for everyone
 

@@ -19,7 +19,7 @@ from classes.bot_faces import Faces
 from classes.find_rem import FindRem
 from classes.run_home import runHome
 from classes.file_paths import BotPaths
-from logPrinter import printLog
+from debug import printLog
 
 
 #there should be no commands here

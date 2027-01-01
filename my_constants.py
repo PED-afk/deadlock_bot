@@ -10,6 +10,8 @@ DATE_FORMAT_DATE="%Y.%m.%d"
 DATE_FORMAT_TIME="%H:%M:%S"
 TZ=timezone.utc
 
+IGNORED_LOG_TYPES=[]
+
 BASE = Path(__file__).parent
 SECOND_BASE=BASE.parent / "second_deadlock_bot"
 

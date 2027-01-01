@@ -6,7 +6,7 @@ from discord.ext import commands, tasks
 
 from my_constants import COLORED_ROLES, WHO_AM_I_ROLES, COLOR_CHOOSER_MESSAGE_ID, IAM_MESSAGE_ID
 from my_constants import ROLES
-from logPrinter import printLog
+from debug import printLog
 
 #if reaction is added or removed from message
 #moved here so main file is cleaner

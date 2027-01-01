@@ -5,7 +5,7 @@ from discord.ext import commands, tasks
 from own_utils import chooseFaceFromCategory
 from my_constants import CHANNEL_IDS, PRIVATE_MESSAGE_CONTENT
 from classes.bot_faces import Faces
-from logPrinter import printLog
+from debug import printLog
 
 #what to do when someone new joins
 

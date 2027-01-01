@@ -7,7 +7,7 @@ from discord.ext import commands, tasks
 from debug import printLogToDc
 from my_constants import SuggestionForum
 from my_constants import CHANNEL_IDS
-from logPrinter import printLog
+from debug import printLog
 
 
 #for suggestions channel

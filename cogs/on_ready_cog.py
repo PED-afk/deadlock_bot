@@ -20,7 +20,7 @@ from my_constants import BOT_MESSAGES, BOT_FLAGS
 from my_constants import FUNLOCK_SERVER_ID
 from classes.file_paths import BotPaths
 from classes.mybot_class import MyBot
-from logPrinter import printLog
+from debug import printLog
 
 
 import asyncio

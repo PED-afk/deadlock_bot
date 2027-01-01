@@ -6,7 +6,7 @@ from discord.ext import commands
 from debug import printLogToDc
 
 from classes.shop import Shop
-from logPrinter import printLog
+from debug import printLog
 
 
 

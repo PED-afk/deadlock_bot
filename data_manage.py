@@ -8,7 +8,7 @@ from platformdirs import user_data_dir
 import json
 import time
 
-from logPrinter import printLog
+from debug import printLog
 
 
 

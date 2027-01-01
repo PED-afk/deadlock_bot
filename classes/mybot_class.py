@@ -14,7 +14,7 @@ from classes.item import DeadlockItem
 from data_manage import load_json, save_json, deep_load_txt, deep_load_json, load_txt, deep_save_json, deep_save_txt
 from my_constants import GREET_CD, MESSAGE_CD, SECOND_BASE, TIMER_LENGTH_MINUTE
 from my_constants import APP_NAME
-from logPrinter import printLog
+from debug import printLog
 
 
 class MyBot(commands.Bot):
