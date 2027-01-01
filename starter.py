@@ -96,6 +96,7 @@ def enable_ssh():
         printLog("info","SSH could not be enabled.")
 
 def update():
+    tryedToPullGit=False
     # Try git pull first
     if not tryedToPullGit:
         returnLater=False
@@ -199,7 +200,6 @@ def update():
 sleepPrintCount=0
 
 #this is so the bot remains functional even if it can't update
-tryedToPullGit=False
 while True:
     printLog("log","Started starter.py")
     if process is None or process.poll() is not None:
