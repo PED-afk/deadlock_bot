@@ -2,10 +2,8 @@
 
 
 
-from logPrinter.logPrinter import Logger
-from my_constants import IGNORED_LOG_TYPES
-logger=Logger(IGNORED_LOG_TYPES)
-logger.printLog("log","Importing imports.")
+from debug import printLog
+printLog("log","Importing imports.")
 import subprocess
 import sys
 import time
@@ -29,7 +27,7 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 print(module.test())"""
 
-logger.printLog("log","Imports done.")
+printLog("log","Imports done.")
 
 
 setupFolders()
@@ -57,26 +55,26 @@ pauseStart=4
 pauseEnd=12
 
 def install_requirements():
-    logger.printLog("info","Installing and updating requirements...")
+    printLog("info","Installing and updating requirements...")
     req_file = BASE / "requirements.txt"
     if req_file.exists():
         result=subprocess.run([sys.executable, "-m", "pip", "install", "--upgrade", "-r", str(req_file)],capture_output=True,text=True)
         """
-        logger.printLog("debug2","\n###########\n")
-        logger.printLog("debug2",result.stdout)
-        logger.printLog("debug2",result.stderr)
-        logger.printLog("debug2","\n###########\n")
+        printLog("debug2","\n###########\n")
+        printLog("debug2",result.stdout)
+        printLog("debug2",result.stderr)
+        printLog("debug2","\n###########\n")
         """
     else:
-        logger.printLog("warning","requirements file does not exist. This should never happen.")
-    logger.printLog("info","Installed requirements!")
+        printLog("warning","requirements file does not exist. This should never happen.")
+    printLog("info","Installed requirements!")
 
 def enable_ssh():
     enabled=subprocess.run(["systemctl", "is-enabled", "ssh"],capture_output=True,text=True).stdout.strip()
     active=subprocess.run(["systemctl", "is-active", "ssh"],capture_output=True,text=True).stdout.strip()
 
     if enabled=="enabled" and active=="active":
-        logger.printLog("info", "SSH is already enabled and running.")
+        printLog("info", "SSH is already enabled and running.")
         with open(BotPaths.update_check_file, "a") as f:
             f.write("\nSSH was already enabled and running.")
         
@@ -91,12 +89,12 @@ def enable_ssh():
         with open(BotPaths.update_check_file,"a") as f:
             f.write("\n")
             f.write("SSH was enabled.")
-        logger.printLog("info","SSH enabled and started.")
+        printLog("info","SSH enabled and started.")
     else:
         with open(BotPaths.update_check_file,"a") as f:
             f.write("\n")
             f.write("SSH could not be enabled.")
-        logger.printLog("info","SSH could not be enabled.")
+        printLog("info","SSH could not be enabled.")
 
 def update():
     # Try git pull first
@@ -106,51 +104,61 @@ def update():
             result=subprocess.run(["git", "pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
             tryedToPullGit=True
             if result.returncode == 0:
-                logger.printLog("log",f"Git pull successful: {result.stdout.strip()}")
+                printLog("log",f"Git pull successful: {result.stdout.strip()}")
                 with open(BotPaths.update_check_file,"a") as f:
                     f.write("\n")
                     f.write("An update was found and applied from github.")
                 returnLater=True
             else:
-                logger.printLog("warning",f"Git pull failed: {result.stderr.strip()}")
+                printLog("warning",f"Git pull failed: {result.stderr.strip()}")
                 with open(BotPaths.update_check_file,"a") as f:
                     f.write("\n")
                     f.write(result.stderr.strip())
 
         except Exception as e:
-            logger.printLog("warning",f"Git pull error: {e}\nTrying USB method.")
+            printLog("warning",f"Git pull error: {e}\nTrying USB method.")
             with open(BotPaths.update_check_file,"a") as f:
                 f.write("\n")
                 f.write(str(e))
+
+        try:
+            result=subprocess.run(["git", "pull"],cwd=Path(__file__).resolve().parent / "logPrinter",capture_output=True,text=True,check=True)
+            print("Git pull successful:")
+            print(result.stdout)
+        except subprocess.CalledProcessError as e:
+            print("Git pull failed:")
+            print(e.stderr)
+        except FileNotFoundError:
+            print("Git executable not found.")
         
 
         #leave this here
-        logger.printLog("info","")
-        logger.printLog("info","Pulling second")
-        logger.printLog("info","")
+        printLog("info","")
+        printLog("info","Pulling second")
+        printLog("info","")
         try:
             from dotenv import load_dotenv
             load_dotenv()
             result = subprocess.run(["git", "-C", SECOND_BASE,"pull"],cwd=Path(__file__).resolve().parent,capture_output=True, text=True, timeout=30)
             if result.returncode == 0:
-                logger.printLog("log",f"2nd git pull successful: {result.stdout.strip()}")
+                printLog("log",f"2nd git pull successful: {result.stdout.strip()}")
                 with open(BotPaths.update_check_file,"a") as f:
                     f.write("\n")
                     f.write("An update was found and applied from github. (2)")
             else:
-                logger.printLog("warning",f"Git pull failed: {result.stderr.strip()} (2)")
+                printLog("warning",f"Git pull failed: {result.stderr.strip()} (2)")
                 with open(BotPaths.update_check_file,"a") as f:
                     f.write("\n")
                     f.write(result.stderr.strip())
 
         except Exception as e:
-            logger.printLog("warning",f"Git pull error: {e} (2)")
+            printLog("warning",f"Git pull error: {e} (2)")
             with open(BotPaths.update_check_file,"a") as f:
                 f.write("\n")
                 f.write(str(e))
-        logger.printLog("info","")
-        logger.printLog("info","Pulling second done")
-        logger.printLog("info","")
+        printLog("info","")
+        printLog("info","Pulling second done")
+        printLog("info","")
     
     if returnLater:
         return
@@ -186,7 +194,7 @@ def update():
                 f.write("\n")
                 f.write("An update was found and applied from USB.")
         except Exception as e:
-            logger.printLog("error",f"Update error {e}")
+            printLog("error",f"Update error {e}")
 
 
 sleepPrintCount=0
@@ -194,7 +202,7 @@ sleepPrintCount=0
 #this is so the bot remains functional even if it can't update
 tryedToPullGit=False
 while True:
-    logger.printLog("log","Started starter.py")
+    printLog("log","Started starter.py")
     if process is None or process.poll() is not None:
         with open(BotPaths.pause_file,"r") as f:
             pauseStart=int(f.readline().strip())
@@ -204,7 +212,7 @@ while True:
         shouldrestartType=flags[BOT_FLAGS.RESTARTTYPE]
         if shouldrestart==2 and pauseStart<=datetime.now(ZoneInfo("Europe/Berlin")).hour<=pauseEnd:
             dots="."*(sleepPrintCount%3+1)
-            logger.printLog("log",f"Sleeping{dots}",end="\r")
+            printLog("log",f"Sleeping{dots}",end="\r")
             time.sleep(1*60) #1 minute
         else:
             try:
@@ -219,11 +227,11 @@ while True:
 
                 if lindistr==None:
                     #runs on windows
-                    logger.printLog("info","Running on windows")
+                    printLog("info","Running on windows")
                     process=subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
                 else:
                     #runs on linux
-                    logger.printLog("info","Running on Linux")
+                    printLog("info","Running on Linux")
                     tryUpdate=deep_load_json(BotPaths.flagsFile)[BOT_FLAGS.LOOKFORUPDATES]
 
                     if tryUpdate==1:
@@ -233,23 +241,23 @@ while True:
                     #start ssh so can acces from other machines to fix errors
                     enable_ssh()
                     
-                    logger.printLog("info","")
-                    logger.printLog("info","Starting bot...")
-                    logger.printLog("info","")
+                    printLog("info","")
+                    printLog("info","Starting bot...")
+                    printLog("info","")
                     process=subprocess.Popen([sys.executable, bot_file],stderr=subprocess.PIPE,text=True)
 
 
                 stdout, stderr = process.communicate()
-                logger.printLog("debug","It's me.")
-                logger.printLog("debug","stdout: ")
-                logger.printLog("debug",stdout)
-                logger.printLog("debug","stderr: ")
-                logger.printLog("debug",stderr)
+                printLog("debug","It's me.")
+                printLog("debug","stdout: ")
+                printLog("debug",stdout)
+                printLog("debug","stderr: ")
+                printLog("debug",stderr)
                 print(stderr)
                 if process.returncode != 0:
-                    logger.printLog("starter","Bot crashed!")
+                    printLog("starter","Bot crashed!")
                     writeLog(logType="error",content=stderr,fileName="crash",addNumber=False,addDate=True,writeType="w",fromFile="starter.py",special=True)
-                    logger.printLog("warning","Bot crashed!")
+                    printLog("warning","Bot crashed!")
 
                 fromrestart=1
                 exit()

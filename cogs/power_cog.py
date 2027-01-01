@@ -9,6 +9,7 @@ from my_constants import ME, BOT_FLAGS
 
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
+from logPrinter import printLog
 
 #"power setting" commands
 
@@ -33,7 +34,7 @@ class Power(commands.Cog):
                 flags[BOT_FLAGS.RESTART]=0
                 flags[BOT_FLAGS.RESTARTTYPE]="h"
                 deep_save_json(BotPaths.flagsFile,flags)
-                self.bot.logger.printLog("debug","Stoping children.")
+                printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
         else:
@@ -58,7 +59,7 @@ class Power(commands.Cog):
                 flags[BOT_FLAGS.RESTART]=0
                 flags[BOT_FLAGS.RESTARTTYPE]="r"
                 deep_save_json(BotPaths.flagsFile,flags)
-                self.bot.logger.printLog("debug","Stoping children.")
+                printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 await self.bot.close()
         else:
@@ -79,12 +80,12 @@ class Power(commands.Cog):
         if versionNumWasUpdated==None:
             await ctx.reply("-# Did you update the version number?")
         else:
-            self.bot.logger.printLog("debug","Starting restart from update.")
+            printLog("debug","Starting restart from update.")
         await self.restartFunc(ctx,"save",1)
 
     async def restartFunc(self,ctx,save:str="save",tryUpdate:int=0):
         if await canUseCommand(ctx,2):
-            self.bot.logger.printLog("debug","Writing if we should update.")
+            printLog("debug","Writing if we should update.")
             #with open(BotPaths.lookForUpdates,"w") as f:
                 #f.write(str(tryUpdate))
             flags=deep_load_json(BotPaths.flagsFile)
@@ -94,7 +95,7 @@ class Power(commands.Cog):
             if activeTimerExists(self.bot):
                 await ctx.reply("Sorry, I can't restart now, there is at least 1 active timer.")
             else:
-                self.bot.logger.printLog("debug","Stoping children.")
+                printLog("debug","Stoping children.")
                 stopActiveChildren(self.bot)
                 if ctx.guild.voice_client:
                     await ctx.guild.voice_client.disconnect()
@@ -106,7 +107,7 @@ class Power(commands.Cog):
                 flags[BOT_FLAGS.RESTART]=1
                 deep_save_json(BotPaths.flagsFile,flags)
                 await ctx.reply("Shuting down.\nBe right back!\n"+chooseFaceFromCategory("blush_happy")+("\n-# Warning! I will not look for updates from any source! (use `!update`)" if tryUpdate!=1 else ""),delete_after=20)
-                self.bot.logger.printLog("debug","Closing bot.")
+                printLog("debug","Closing bot.")
                 await self.bot.close()
     
     @commands.command()

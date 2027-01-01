@@ -11,6 +11,7 @@ from my_constants import HOLIDAYS, DATE_FORMAT, TZ
 from classes.file_paths import BotPaths
 from own_utils import canUseCommand, formatedCurTime, sendToChannel
 from data_manage import deep_load_json, deep_save_json
+from logPrinter import printLog
 
 class Holiday(commands.Cog):
     def __init__(self,bot):
@@ -47,7 +48,7 @@ class Holiday(commands.Cog):
                     self.did_these[key]=curYear
                     self.save()
                 except Exception as e:
-                    self.bot.logger.printLog("error",e)
+                    printLog("error",e)
                     print(e)
 
     @htick.before_loop

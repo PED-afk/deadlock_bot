@@ -11,6 +11,7 @@ from my_constants import TZ
 from my_constants import CUSTOM_MATCH_ORGANIZE_MESSAGE, FUNLOCK_SERVER_ID, CUSTOM_MATCH_REMINDER_MESSAGE,CUSTOM_MATCH_REMINDER_MESSAGE_BORDER
 from data_manage import deep_save_txt
 from classes.file_paths import BotPaths
+from logPrinter import printLog
 
 #automated funtionality for custom matches on the weekend
 
@@ -81,7 +82,7 @@ class AutoOrganizer(commands.Cog):
                 return False
             except discord.HTTPException as e:
                 if e.status>=500:
-                    self.bot.logger.printLog("error",f"Discord server error checking message: {e}")
+                    printLog("error",f"Discord server error checking message: {e}")
                     raise
                 return False
         channelID=CHANNEL_IDS.PA_ID
@@ -103,7 +104,7 @@ class AutoOrganizer(commands.Cog):
                     self.bot.organizedMessageID=message.id
                     deep_save_txt(BotPaths.autoOrgID_file,str(self.bot.organizedMessageID))
                     await removeRoleFromEveryone(self.bot,ROLES.CUSTOM_MATCH_PART)
-                    self.bot.logger.printLog("debug","Sent new customs message.")
+                    printLog("debug","Sent new customs message.")
                     await printLogToDc(self.bot,"debug","Sent new customs message.")
             except Exception as e:
                 import traceback

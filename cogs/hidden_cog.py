@@ -14,7 +14,8 @@ from user_bot_interaction import interact, getInteractValue, getGlobalInteractVa
 from classes.file_paths import BotPaths
 from my_constants import USER_CLEVER, BASE
 from classes.bot_faces import Faces
-from debug import setupFolders
+from debug import setupFolders, printLogToDc
+from logPrinter import printLog
 
 #"hidden" commands (they are not listed in bot_help; KEEP IT THIS WAY)
 #"a secret for everyone"
@@ -56,10 +57,10 @@ class Hiddens(commands.Cog):
             elapsed=time.monotonic()-start_time
             self.bot.debuge=None
             if error:
-                self.bot.logger.printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
+                printLog("error",f"Playback error after {elapsed:.2f}s: {error!r}")
                 self.bot.debuge=error
             else:
-                self.bot.logger.printLog("debug",f"Playback finished after {elapsed:.2f}s")
+                printLog("debug",f"Playback finished after {elapsed:.2f}s")
             self.bot.debug=f"{elapsed:.2f}"
             loop.call_soon_threadsafe(finished.set)
 
@@ -68,13 +69,13 @@ class Hiddens(commands.Cog):
         try:
             source=discord.PCMVolumeTransformer(discord.FFmpegPCMAudio(path,before_options="-nostdin",options="-loglevel warning",),volume=max(0.0, min(2.0, volume)))
             vc.play(source, after=after_playing)
-            self.bot.logger.printLog("debug", f"Started playback: {path}")
+            printLog("debug", f"Started playback: {path}")
             await finished.wait()
-            await self.bot.logger.printLogToDc(self.bot,"debug",self.bot.debug)
+            await printLogToDc(self.bot,"debug",self.bot.debug)
             if self.bot.debuge is not None:
-                await self.bot.logger.printLogToDc(self.bot,"debug",self.bot.debuge)
+                await printLogToDc(self.bot,"debug",self.bot.debuge)
         except Exception as e:
-            self.bot.logger.printLog("error",f"Could not play {path}: {e!r}")
+            printLog("error",f"Could not play {path}: {e!r}")
             raise
 
         finally:

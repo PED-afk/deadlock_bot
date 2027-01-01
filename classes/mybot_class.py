@@ -14,12 +14,11 @@ from classes.item import DeadlockItem
 from data_manage import load_json, save_json, deep_load_txt, deep_load_json, load_txt, deep_save_json, deep_save_txt
 from my_constants import GREET_CD, MESSAGE_CD, SECOND_BASE, TIMER_LENGTH_MINUTE
 from my_constants import APP_NAME
-from logPrinter.logPrinter import Logger
+from logPrinter import printLog
 
 
 class MyBot(commands.Bot):
-    def __init__(self, logger:Logger,doAll:bool=False, *args, **kwargs):
-        self.logger=logger
+    def __init__(self,doAll:bool=False, *args, **kwargs):
         self.__DOALL=doAll
         super().__init__(*args, **kwargs)
         
@@ -204,13 +203,13 @@ class MyBot(commands.Bot):
                 f.write('0')
             subprocess.Popen([sys.executable, fullPath,str(self.childIdCounts[name])],start_new_session=True)
             self.childExists.append(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name])+".txt"))
-            self.logger.printLog("debug",f"Started child {name+str(self.childIdCounts[name])}.")
+            printLog("debug",f"Started child {name+str(self.childIdCounts[name])}.")
             self.childIdCounts[name]+=1
         else:
-            self.logger.printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name])}' was not found.")
+            printLog("warning",f"Child bot named '{name+str(self.childIdCounts[name])}' was not found.")
         
     def stop_other(self,name:str):
-        self.logger.printLog("debug",f"Stopping child: '{name+str(self.childIdCounts[name]-1)}'")
+        printLog("debug",f"Stopping child: '{name+str(self.childIdCounts[name]-1)}'")
         fullPath=BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(self.childIdCounts[name]-1)+".txt")
         if Path(fullPath).is_file():
             while True:
@@ -218,20 +217,20 @@ class MyBot(commands.Bot):
                     skip=False
                     with open(fullPath,"r") as f:
                         if f.readline().strip()=="1":
-                            self.logger.printLog("warning",f"Child '{name+str(self.childIdCounts[name]-1)}' was already stopped.")
+                            printLog("warning",f"Child '{name+str(self.childIdCounts[name]-1)}' was already stopped.")
                             skip=True
                     if not skip:
                         with open(fullPath,"w") as f:
                             f.write('1')
-                            self.logger.printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
+                            printLog("debug",f"Stoped child {name+str(self.childIdCounts[name]-1)}.")
                             if self.childIdCounts[name]<0:
                                 self.childIdCounts[name]=0
                     self.childIdCounts[name]-=1
                     break
                 except Exception as e:
-                    self.logger.printLog("warning",f"Exception when stoping child: {type(e).__name__}")
+                    printLog("warning",f"Exception when stoping child: {type(e).__name__}")
             return
-        self.logger.printLog("warning",f"No child with name '{name+str(self.childIdCounts[name]-1)}' is running.")
+        printLog("warning",f"No child with name '{name+str(self.childIdCounts[name]-1)}' is running.")
         
     def saveAll(self):
         cog=self.get_cog("Holiday")

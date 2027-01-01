@@ -18,7 +18,7 @@ from my_constants import CHANNEL_IDS
 from my_constants import FUNLOCK_SERVER_ID, REMLING_NAMES
 from my_constants import BOT_MESSAGES
 from classes.file_paths import BotPaths
-from logPrinter.logPrinter import Logger
+from logPrinter import printLog
 
 #Set up the bot with a command prefix
 intents = discord.Intents.default()
@@ -34,7 +34,7 @@ intents.presences = True
 
 bot_id=int(sys.argv[1])
 if 2<bot_id or bot_id<0:
-    Logger().printLog("sub_error",f"ID out of range: {bot_id}")
+    printLog("sub_error",f"ID out of range: {bot_id}")
     exit()
 bot=Music(id=bot_id,command_prefix='?', intents=intents,help_command=None)
 
@@ -61,7 +61,7 @@ async def on_message(message):
 @tasks.loop(seconds=1)
 async def tick():
     name=BotPaths.CHILDREN_BOT_PATHS.MUSIC
-    #self.bot.logger.printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
+    #printLog("sub_debug",f"Reading {(name+str(bot.id)+'.txt')}")
     with open(BotPaths.CHILDREN_BOT_PATHS.COMS_FOLDER / (name+str(bot.id)+".txt"),"r") as f:
         if f.readline().strip()=='1':
             bot.logger.printLog("sub_info","Sub stop request recieved. Stopping!")

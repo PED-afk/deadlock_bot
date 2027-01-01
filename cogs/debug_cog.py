@@ -4,7 +4,7 @@ from discord.ext import commands, tasks
 import asyncio
 
 from own_utils import canUseCommand
-from debug import readback
+from debug import readback, printLogToDc
 
 #quess what this is for
 
@@ -50,7 +50,7 @@ class Debug(commands.Cog):
             ]
             await ctx.reply('\n'.join(botcommands))
         if await canUseCommand(ctx,2):
-            await self.bot.logger.printLogToDc(self.bot,"dump",readback(what,delAfter))
+            await printLogToDc(self.bot,"dump",readback(what,delAfter))
 
     @commands.command()
     async def ping(self, ctx):

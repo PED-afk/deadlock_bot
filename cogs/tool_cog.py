@@ -11,6 +11,7 @@ from my_constants import CHANNEL_IDS
 from debug import printLogToDc
 from classes.file_paths import BotPaths
 from data_manage import save_json
+from logPrinter import printLog
 
 #tools for everyone
 
@@ -25,7 +26,7 @@ class Tools(commands.Cog):
 
             role=ctx.guild.get_role(role_id)
             if role is None:
-                self.bot.logger.printLog("error","`ping if online` role not found.")
+                printLog("error","`ping if online` role not found.")
                 return
             online_members=[member.mention for member in role.members if member.status == discord.Status.online and member.id!=ctx.author.id]
             mentions="\n".join(online_members)

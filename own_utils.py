@@ -11,10 +11,10 @@ from my_constants import DATE_FORMAT, TZ
 from my_constants import CHANNEL_IDS
 from my_constants import BOT_ID
 from my_constants import FUNLOCK_SERVER_ID
-from my_constants import IGNORED_LOG_TYPES
 from debug import printLogToDc
 from classes.bot_faces import Faces
-from logPrinter.logPrinter import _Colors
+from logPrinter import _Colors
+from logPrinter import printLog
 
 BOTFACES=Faces
 
@@ -30,11 +30,11 @@ def activeTimerExists(bot:commands.Bot):
 def stopActiveChildren(bot:commands.Bot):
     for name in bot.childIdCounts:
         if bot.childIdCounts[name]>0:
-            bot.logger.printLog("debug",f"Child count in {name}: {bot.childIdCounts[name]}.")
+            printLog("debug",f"Child count in {name}: {bot.childIdCounts[name]}.")
             for i in range(bot.childIdCounts[name]):
                 bot.stop_other(name)
-                bot.logger.printLog("debug","Stoped child.")
-    bot.logger.printLog("debug","Stoped all children.")
+                printLog("debug","Stoped child.")
+    printLog("debug","Stoped all children.")
 
 def getShhValue(id:int,data) -> float:
     finValue=0
@@ -295,10 +295,10 @@ def countdown_dates(target_date: str) -> dict[str, str]:
 
 """def dateCompare(list1:list[str], op:str, list2:list[str]) -> bool:
     if op not in ["==","!=",">","<",">=","<="]:
-        bot.logger.printLog("warning",f"Operasion not supported: {op}")
+        printLog("warning",f"Operasion not supported: {op}")
         return False
     if len(list1)!=len(list2):
-        bot.logger.printLog("warning",f"Lists are not the same length.")
+        printLog("warning",f"Lists are not the same length.")
         return False
     for a, b in zip(list1, list2):
         try:
@@ -364,16 +364,16 @@ async def cleanChannel(bot:commands.Bot, channelID:int,cleanRange:int):
         try:
             await msg.delete()
         except discord.Forbidden:
-            bot.logger.printLog("error","I don't have permission to delete this messages.")
+            printLog("error","I don't have permission to delete this messages.")
             break
         except discord.HTTPException:
             pass
-    bot.logger.printLog("info",f"Finished deleting all messages in channel: {channelID}")
+    printLog("info",f"Finished deleting all messages in channel: {channelID}")
 
 async def sendToChannel(bot:discord.Client, channelId:int, message:str, file:discord.File=None):
     channel=await getChannelById(bot,channelId)
     await channel.send(message,file=file)
-    bot.logger.printLog("log","Sent message to channel.")
+    printLog("log","Sent message to channel.")
 
 async def getChannelById(bot: discord.Client,id: int):
     channel=bot.get_channel(id)
@@ -398,21 +398,21 @@ async def userHasRoleById(user:discord.User,roleId:int):
 async def removeRoleFromEveryone(bot:commands.Bot,roleID:int,guildID:int=FUNLOCK_SERVER_ID):
     guild=bot.get_guild(guildID)
     if guild is None:
-        bot.logger.printLog("error","Guild not found")
+        printLog("error","Guild not found")
         return
     role=guild.get_role(roleID)
     if role is None:
-        bot.logger.printLog("error","Role not found")
+        printLog("error","Role not found")
         return
     
     for member in role.members:
         try:
             await member.remove_roles(role)
-            bot.logger.printLog("error",f"Removed role from {member.name}")
+            printLog("error",f"Removed role from {member.name}")
         except discord.Forbidden:
-            bot.logger.printLog("error",f"Missing permissions for {member.name}")
+            printLog("error",f"Missing permissions for {member.name}")
         except discord.HTTPException as e:
-            bot.logger.printLog("error",f"Failed to remove role from {member.name}: {e}")
+            printLog("error",f"Failed to remove role from {member.name}: {e}")
 
 
 

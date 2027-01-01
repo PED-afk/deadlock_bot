@@ -9,11 +9,11 @@ from discord.ext import commands
 import inspect
 import discord
 
-from my_constants import BASE, IGNORED_LOG_TYPES
+from my_constants import BASE
 from my_constants import CHANNEL_IDS
 
-from logPrinter.logPrinter import _getPrintColor, Logger, _Colors
-logger=Logger(IGNORED_LOG_TYPES)
+from logPrinter import _getPrintColor, _Colors
+from logPrinter import printLog
 
 def setupFolders():
     """
@@ -77,7 +77,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             i += 1
         return
     if addDate:
-        logger.printLog("debug","Writing log file...")
+        printLog("debug","Writing log file...")
         fullPath=folderPath / (fileName+str(datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S"))+"."+fileExtention)
         with open(fullPath,writeType) as f:
             f.write(fromFile)
@@ -85,7 +85,7 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
             f.write(fromFunc)
             f.write("\n\n")
             f.write(content)
-        logger.printLog("debug","Done")
+        printLog("debug","Done")
         return
     
     fullPath=folderPath / (fileName+"."+fileExtention)
@@ -96,7 +96,6 @@ def writeLog(logType:str, content:any, fileName:str, addNumber:bool=True, addDat
         f.write("\n\n")
         f.write(content)
     return
-
 
 async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,fileName:str=None):
     """
@@ -115,7 +114,7 @@ async def printLogToDc(bot:commands.Bot,logType:str, content:str, file:str=None,
                 sendFile.filename=fileName+"."+oldFileExtention
             await sendToChannel(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,"```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",_Colors.BLUE,False)+f"  {content}"+"\n```",sendFile)
         except Exception as e:
-            logger.printLog("error",e)
+            printLog("error",e)
             await printLogToDc(bot,"error",e)
     else:
         await sendToChannel(bot,CHANNEL_IDS.BOT_DEBUG_CHANNEL_ID,"```ansi\n"+colorTextForDc(f"[{logType.upper()}]",extra,False)+colorTextForDc(f" [{fromFunction.upper()}]",_Colors.BLUE,False)+f"  {content}"+"\n```",sendFile)

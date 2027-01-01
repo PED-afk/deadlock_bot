@@ -8,9 +8,8 @@ from dotenv import load_dotenv
 
 from classes.mybot_class import MyBot
 
-from my_constants import IGNORED_LOG_TYPES
-from logPrinter.logPrinter import Logger
-logger=Logger(IGNORED_LOG_TYPES)
+from logPrinter import printLog
+
 
 
 #Set up the bot with a command prefix
@@ -31,7 +30,7 @@ intents.presences=True
 #idk if we want this because the auto help looks somewhat bad (ours is not better either)
 #and we have more controll over custom with `help_command=None`
 doAll=True
-bot=MyBot(command_prefix='!', intents=intents, help_command=None,logger=logger, doAll=doAll)
+bot=MyBot(command_prefix='!', intents=intents, help_command=None, doAll=doAll)
 
 load_dotenv()
 bot.run(os.getenv("DISCORD_TOKEN"))

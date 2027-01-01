@@ -19,6 +19,7 @@ from classes.bot_faces import Faces
 from classes.find_rem import FindRem
 from classes.run_home import runHome
 from classes.file_paths import BotPaths
+from logPrinter import printLog
 
 
 #there should be no commands here
@@ -240,7 +241,7 @@ class Unorganized(commands.Cog):
             await ctx.reply("Bot version: "+self.bot.version+" "+self.bot.versionSTR+"\nOS: "+winlin+"\nHardware I'm living on: "+cpu+"\nI've been running for: "+str(hours)+" hours, "+str(minutes)+" minutes and "+str(seconds)+" seconds."+extra)
             if lindistr!=None:
                 await ctx.reply(getAll()+"\n"+lindistr["PRETTY_NAME"],delete_after=30)
-                self.bot.logger.printLog("info",getAll()+"\n"+lindistr["PRETTY_NAME"])
+                printLog("info",getAll()+"\n"+lindistr["PRETTY_NAME"])
                 #await ctx.send("Fun fact: Most likely I'm running on a rasberry pi 5. :D\nLinux dist: "+lindistr["PRETTY_NAME"],delete_after=30)
 
     @commands.command()

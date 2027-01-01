@@ -3,8 +3,6 @@ import discord
 from discord.ext import commands, tasks
 import asyncio
 import time
-import random
-import shutil
 
 import yt_dlp
 
@@ -13,6 +11,7 @@ from my_constants import BOT_MESSAGES
 from my_constants import WAIT_BEFORE_JOIN_CHECK
 from classes.file_paths import BotPaths
 from classes.bot_faces import Faces
+from logPrinter import printLog
 
 #commands to controll playing music/audio in voicechat
 
@@ -54,18 +53,18 @@ class Music(commands.Cog):
         def after_playing(error):
             elapsed=time.monotonic()-start_time
             if error:
-                self.bot.logger.printLog("sub_error",f"Playback error after {elapsed:.2f}s: {error!r}")
+                printLog("sub_error",f"Playback error after {elapsed:.2f}s: {error!r}")
             else:
-                self.bot.logger.printLog("sub_debug",f"Playback finished after {elapsed:.2f}s")
+                printLog("sub_debug",f"Playback finished after {elapsed:.2f}s")
             loop.call_soon_threadsafe(finished.set)
         source=None
         try:
             source=discord.PCMVolumeTransformer(discord.FFmpegPCMAudio(path,before_options="-nostdin",options="-loglevel warning",),volume=max(0.0, min(2.0, volume)))
             vc.play(source, after=after_playing)
-            self.bot.logger.printLog("sub_debug", f"Started playback: {path}")
+            printLog("sub_debug", f"Started playback: {path}")
             await finished.wait()
         except Exception as e:
-            self.bot.logger.printLog("sub_error",f"Could not play {path}: {type(e).__name__}{e!r}")
+            printLog("sub_error",f"Could not play {path}: {type(e).__name__}{e!r}")
             raise
         finally:
             if source is not None:
@@ -81,7 +80,7 @@ class Music(commands.Cog):
 
     @commands.command()
     async def join(self,ctx,silently:int=0):
-        self.bot.logger.printLog("sub_debug","Join command in sub bot")
+        printLog("sub_debug","Join command in sub bot")
         if not await canUseCommand(ctx,2,True,True):
             return
         await asyncio.sleep(self.bot.id*WAIT_BEFORE_JOIN_CHECK)
@@ -99,7 +98,7 @@ class Music(commands.Cog):
                     return
                 await self.play_sound(ctx,str(BotPaths.sounds_folder / BotPaths.vcSounds.JOIN_REM),volume=0.2)
             except asyncio.TimeoutError:
-                self.bot.logger.printLog("sub_error","Sub bot join timeout")
+                printLog("sub_error","Sub bot join timeout")
 
     @commands.command()
     async def leave(self,ctx):
@@ -148,24 +147,24 @@ class Music(commands.Cog):
         
         def after_playing(error):
             if error:
-                self.bot.logger.printLog("sub_error",f"Playback error: {error}")
+                printLog("sub_error",f"Playback error: {error}")
             
             if self.curentPlayList.supressLastAfterPlay or self.bot.dangerousPlayAfterOverride:
-                self.bot.logger.printLog("info","Supressed or dangerous overode.")
+                printLog("info","Supressed or dangerous overode.")
                 self.curentPlayList.supressLastAfterPlay=False
                 self.bot.dangerousPlayAfterOverride=False
                 self.bot.dangerousPlayAfter=False
                 return
             if self.curentPlayList.queue==None:
                 self.bot.dangerousPlayAfter=False
-                self.bot.logger.printLog("info","Queue is none.")
+                printLog("info","Queue is none.")
                 return
             
-            self.bot.logger.printLog("info","Attempting to play next.")
+            printLog("info","Attempting to play next.")
             self.curentPlayList.curIDX+=1
             if self.curentPlayList.curIDX==len(self.curentPlayList.queue):
                 self.curentPlayList=PlayList()
-                self.bot.logger.printLog("info","End of playlist.")
+                printLog("info","End of playlist.")
                 self.bot.dangerousPlayAfter=False
                 return
             nextUrl=self.curentPlayList.queue[self.curentPlayList.curIDX]
@@ -261,7 +260,7 @@ class Music(commands.Cog):
             await ctx.reply("You are not the user who started this playlist.\nThe playlist must end or the user must stop it.")
             return
         
-        #self.bot.logger.printLog("info","stopPL reset")
+        #printLog("info","stopPL reset")
         self.curentPlayList=PlayList()
         self.curentPlayList.supressLastAfterPlay=True
         await ctx.reply("Stoping playlist.")

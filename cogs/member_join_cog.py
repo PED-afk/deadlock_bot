@@ -5,6 +5,7 @@ from discord.ext import commands, tasks
 from own_utils import chooseFaceFromCategory
 from my_constants import CHANNEL_IDS, PRIVATE_MESSAGE_CONTENT
 from classes.bot_faces import Faces
+from logPrinter import printLog
 
 #what to do when someone new joins
 
@@ -29,7 +30,7 @@ class MemberJoin(commands.Cog):
 
             await member.send("Welcome!",embed=embed)
         except discord.Forbidden:
-            self.bot.logger.printLog("exception",f"Couldn't DM {member} — their DMs may be disabled.")
+            printLog("exception",f"Couldn't DM {member} — their DMs may be disabled.")
 
 async def setup(bot):
     await bot.add_cog(MemberJoin(bot))

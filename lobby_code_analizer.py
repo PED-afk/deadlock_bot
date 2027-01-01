@@ -4,9 +4,7 @@ import re
 import requests
 import cmudict
 
-from my_constants import IGNORED_LOG_TYPES
-from logPrinter.logPrinter import Logger
-logger=Logger(IGNORED_LOG_TYPES)
+from logPrinter import printLog
 from my_constants import LOBBY_CODE_FUN_MESSAGES
 from own_utils import chooseFaceFromCategory
 from classes.bot_faces import Faces
@@ -94,7 +92,7 @@ def analyze_string(s):
 
     #Validate input
     if not isValidCode(s):
-        logger.printLog("warning","Invalid input: must be exactly 5 letters/numbers.")
+        printLog("warning","Invalid input: must be exactly 5 letters/numbers.")
         return -1
 
     #Count repeated characters
