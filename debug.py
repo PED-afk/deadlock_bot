@@ -8,6 +8,7 @@ import shutil
 from discord.ext import commands
 import inspect
 import discord
+import sys
 
 from my_constants import BASE, IGNORED_LOG_TYPES
 from my_constants import CHANNEL_IDS
@@ -282,8 +283,8 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
     content=content.lstrip("\n")
     if newLines!="":
         print(newLines)
-    print(_Colors.CLEAR+_Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(_Colors.END if not colorAll else "")+f"  {content}"+(_Colors.END if colorAll else ""),flush=True,end=end)
-    print(_Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(_Colors.END if not colorAll else "")+f"  {content}"+(_Colors.END if colorAll else ""),flush=True,end=end)
+    clear=_Colors.CLEAR if sys.stdout.isatty() else ""
+    print(clear+_Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(_Colors.END if not colorAll else "")+f"  {content}"+(_Colors.END if colorAll else ""),flush=True,end=end)
 
 
 
