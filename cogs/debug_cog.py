@@ -4,7 +4,7 @@ from discord.ext import commands, tasks
 import asyncio
 
 from own_utils import canUseCommand
-from debug import readback, printLogToDc
+from debug import readback, printLogToDc, printLog
 
 #quess what this is for
 
@@ -17,6 +17,7 @@ class Debug(commands.Cog):
         senderID=ctx.author.id
         if await canUseCommand(ctx,2):
             await ctx.send("TEST:\nNothing to test.\n.=.",delete_after=10)
+            printLog("debug","Test print")
             #await ctx.reply(colorTextForDc("color?",Colors.PURPLE))
             #await ctx.reply(colorTextForDcRainbow("Rainbow with looooooooooooooooooooooooooooong text"))
             #await ctx.reply(colorTextForDcRainbow("Rainbow with looooooooooooooooooooooooooooong text and more letters the same",3))
