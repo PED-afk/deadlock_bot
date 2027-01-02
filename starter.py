@@ -120,16 +120,6 @@ def update():
             with open(BotPaths.update_check_file,"a") as f:
                 f.write("\n")
                 f.write(str(e))
-
-        try:
-            result=subprocess.run(["git", "pull"],cwd=Path(__file__).resolve().parent / "logPrinter",capture_output=True,text=True,check=True)
-            print("Git pull successful:")
-            print(result.stdout)
-        except subprocess.CalledProcessError as e:
-            print("Git pull failed:")
-            print(e.stderr)
-        except FileNotFoundError:
-            print("Git executable not found.")
         
 
         #leave this here
