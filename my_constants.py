@@ -473,7 +473,13 @@ HOLIDAYS={
 
 
 
-
+#BOT_NOT_WORK
+"""
+# **Note for people looking to use the bot:**
+Currently the bot does **NOT** work!
+Until this message is removed any message indicating otherwise is because of testing or temporary and limited reenabling on an other device.
+Thank you for your patience and understanding!
+"""
 
 
 
