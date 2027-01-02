@@ -283,6 +283,7 @@ def printLog(logType:str, content:any, colorAll:bool=False, depth:int=1, end:str
     if newLines!="":
         print(newLines)
     print(_Colors.CLEAR+_Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(_Colors.END if not colorAll else "")+f"  {content}"+(_Colors.END if colorAll else ""),flush=True,end=end)
+    print(_Colors.DARK_GRAY+formatedCurTime()+" "+extra+f"[{logType.upper()}]"+f"\t[{fromFunction.upper()}]"+(_Colors.END if not colorAll else "")+f"  {content}"+(_Colors.END if colorAll else ""),flush=True,end=end)
 
 
 
